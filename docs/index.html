@@ -90,7 +90,13 @@ document.getElementById("rchips").addEventListener("click", function(e){
 });
 document.getElementById("q").addEventListener("input", function(e){ q = e.target.value; render(); });
 fetch("jobs.json?"+Date.now()).then(function(r){return r.json()}).then(function(d){
-  d.jobs = d.jobs.filter(function(j){return !SKIP.test(j.school+" "+j.title)});
+  d.jobs.forEach(function(j){ j.title = j.title.replace(/\s*\d{4}[.\-]\d{2}[.\-]\d{2}\s*\/\s*[^\/]+$/,"").replace(/^\[[^\]]*(연구|과학|진흥|기술)[^\]]*\]\s*/,"").replace(/^\(수정\)\s*/,"").trim(); });
+  var seen = {};
+  d.jobs = d.jobs.filter(function(j){
+    if(SKIP.test(j.school+" "+j.title)) return false;
+    var k = j.school.replace(/\s+/g,"") + "|" + j.title.replace(/\s+/g,"");
+    if(seen[k]) return false; seen[k] = 1; return true;
+  });
   d.jobs.forEach(function(j){j.region = region(j)});
   data = d;
   document.getElementById("upd").textContent = "마지막 업데이트: " + d.updated + " · " + d.jobs.length + "건";
