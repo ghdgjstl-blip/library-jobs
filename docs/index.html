@@ -160,6 +160,12 @@ $("qx").addEventListener("click", function(){q=""; $("q").value=""; render(); $(
 $("onlyNew").addEventListener("change", function(e){onlyNew=e.target.checked; render();});
 fetch("jobs.json?"+Date.now()).then(function(r){return r.json()}).then(function(d){
   d.jobs.forEach(function(j){ j.title = j.title.replace(/\s*\d{4}[.\-]\d{2}[.\-]\d{2}\s*\/\s*[^\/]+$/,"").replace(/^\[[^\]]*(연구|과학|진흥|기술)[^\]]*\]\s*/,"").replace(/^\(수정\)\s*/,"").trim(); });
+  d.jobs.forEach(function(j){
+    if(j.school.indexOf("충남대 문헌정보학과")===0){
+      var m = /([가-힣A-Za-z]+(?:대학교|대학|도서관|재단|시|군))/.exec(j.title.replace(/^\[[^\]]*\]\s*/,""));
+      j.src = j.school; j.school = m ? m[1] : "사서 공고 모음";
+    }
+  });
   var seen = {};
   d.jobs = d.jobs.filter(function(j){
     if(SKIP.test(j.school+" "+j.title)) return false;
