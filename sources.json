@@ -313,5 +313,20 @@
     }
    }
   ]
+ },
+ {
+  "name": "NST 출연연 통합 채용공고",
+  "mode": "nationwide",
+  "category": "정출연·연구소",
+  "selector": "a[href*='selectBbsNttView']",
+  "org_pat": ".",
+  "urls": [
+   "https://www.nst.re.kr/www/selectBbsNttList.do?bbsNo=19&key=61&pageIndex=1",
+   "https://www.nst.re.kr/www/selectBbsNttList.do?bbsNo=19&key=61&pageIndex=2",
+   "https://www.nst.re.kr/www/selectBbsNttList.do?bbsNo=19&key=61&pageIndex=3",
+   "https://www.nst.re.kr/www/selectBbsNttList.do?bbsNo=19&key=61&pageIndex=4",
+   "https://www.nst.re.kr/www/selectBbsNttList.do?bbsNo=19&key=61&pageIndex=5",
+   "https://www.nst.re.kr/www/selectBbsNttList.do?bbsNo=19&key=61&pageIndex=6"
+  ]
  }
 ]
