@@ -1,31 +1,16 @@
 [
-  {"name": "배재대학교",
-   "urls": ["https://invite.pcu.ac.kr/JB01.do?method=jb0101"],
-   "title_from_row": true},
-
-  {"name": "목원대학교",
-   "urls": [
-     "https://www.mokwon.ac.kr/kr/html/sub06/0601.html?mode=L&GotoPage=1",
-     "https://www.mokwon.ac.kr/kr/html/sub06/0601.html?mode=L&GotoPage=2",
-     "https://www.mokwon.ac.kr/kr/html/sub06/0604.html?mode=L&GotoPage=1"],
-   "check_detail": true},
-
-  {"name": "KAIST",
-   "urls": [
-     "https://www.kaist.ac.kr/kr/html/footer/0814.html?mode=L&GotoPage=1",
-     "https://www.kaist.ac.kr/kr/html/footer/0814.html?mode=L&GotoPage=2"],
-   "check_detail": true},
-
-  {"name": "한남대학교",
-   "urls": [
-     "https://hannam.ac.kr/kor/community/community_01_1.html?pPageNo=1&pRowCount=30",
-     "https://hannam.ac.kr/kor/community/community_01_1.html?pPageNo=2&pRowCount=30"],
-   "check_detail": true},
-
-  {"name": "우송대학교",
-   "urls": ["https://www.wsu.ac.kr/board/index.jsp?code=community0101"],
-   "check_detail": true},
-
-  {"name": "충남대 문헌정보학과(사서 공고 모음)",
-   "urls": ["https://lis.cnu.ac.kr/lis/notice/notice-job.do"]}
+ { "name": "배재대학교", "urls": [ "https://invite.pcu.ac.kr/JB01.do?method=jb0101" ], "title_from_row": true },
+ { "name": "목원대학교", "urls": [ "https://www.mokwon.ac.kr/kr/html/sub06/0601.html?mode=L&GotoPage=1", "https://www.mokwon.ac.kr/kr/html/sub06/0601.html?mode=L&GotoPage=2", "https://www.mokwon.ac.kr/kr/html/sub06/0604.html?mode=L&GotoPage=1" ], "check_detail": true },
+ { "name": "KAIST", "urls": [ "https://www.kaist.ac.kr/kr/html/footer/0814.html?mode=L&GotoPage=1", "https://www.kaist.ac.kr/kr/html/footer/0814.html?mode=L&GotoPage=2" ], "check_detail": true },
+ { "name": "한남대학교", "urls": [ "https://hannam.ac.kr/kor/community/community_01_1.html?pPageNo=1&pRowCount=30", "https://hannam.ac.kr/kor/community/community_01_1.html?pPageNo=2&pRowCount=30" ], "check_detail": true },
+ { "name": "우송대학교", "urls": [ "https://www.wsu.ac.kr/board/index.jsp?code=community0101" ], "check_detail": true },
+ { "name": "충남대 문헌정보학과(사서 공고 모음)", "urls": [ "https://lis.cnu.ac.kr/lis/notice/notice-job.do" ] },
+ { "name": "정책브리핑 채용정보(나라일터)", "mode": "nationwide", "category": "국공립·공공", "selector": "a[href*='recruitInfoView']", "urls": [ "https://www.korea.kr/archive/recruitInfoList.do?srchWord=%EC%82%AC%EC%84%9C&pageIndex=1", "https://www.korea.kr/archive/recruitInfoList.do?srchWord=%EC%82%AC%EC%84%9C&pageIndex=2", "https://www.korea.kr/archive/recruitInfoList.do?srchWord=%EC%82%AC%EC%84%9C&pageIndex=3", "https://www.korea.kr/archive/recruitInfoList.do?srchWord=%EB%8F%84%EC%84%9C%EA%B4%80&pageIndex=1", "https://www.korea.kr/archive/recruitInfoList.do?srchWord=%EB%8F%84%EC%84%9C%EA%B4%80&pageIndex=2" ] },
+ { "name": "알리오플러스(공공기관)", "mode": "nationwide", "category": "공기업·연구소", "selector": "a[href*='informationRecruitDtl']", "urls": [
+ { "url": "https://www.alioplus.go.kr/news/recruitList.do", "data": { "idx": "", "pageNo": "1", "searchStDt": "", "searchEndDt": "", "searchCont": "사서" } },
+ { "url": "https://www.alioplus.go.kr/news/recruitList.do", "data": { "idx": "", "pageNo": "2", "searchStDt": "", "searchEndDt": "", "searchCont": "사서" } },
+ { "url": "https://www.alioplus.go.kr/news/recruitList.do", "data": { "idx": "", "pageNo": "1", "searchStDt": "", "searchEndDt": "", "searchCont": "도서관" } },
+ { "url": "https://www.alioplus.go.kr/news/recruitList.do", "data": { "idx": "", "pageNo": "2", "searchStDt": "", "searchEndDt": "", "searchCont": "도서관" } },
+ { "url": "https://www.alioplus.go.kr/news/recruitList.do", "data": { "idx": "", "pageNo": "1", "searchStDt": "", "searchEndDt": "", "searchCont": "문헌정보" } } ] },
+ { "name": "사서잡", "mode": "nationwide", "category": "사서잡", "selector": "a[href*='bo_table=guin']", "urls": [ "https://www.xn--hz2b19jvj93s.com/bbs/board.php?bo_table=guin", "https://www.xn--hz2b19jvj93s.com/bbs/board.php?bo_table=guin&page=2" ] }
 ]
