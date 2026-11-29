@@ -4,45 +4,110 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>전국 사서 채용공고</title>
+<meta name="description" content="대학·공공도서관·공기업·정출연 연구소의 사서/행정직 채용공고를 매일 모아 보여줍니다.">
 <style>
-:root{--bg:#fafaf8;--card:#fff;--tx:#1d1d1b;--mut:#6b6b66;--bd:#e3e3de;--ac:#2f5d50;--new:#c2410c}
-@media (prefers-color-scheme:dark){:root{--bg:#161615;--card:#20201e;--tx:#ececE8;--mut:#9a9a94;--bd:#33332f;--ac:#7fc4ae;--new:#fb923c}}
+:root{
+  --bg:#f6f5f1;--card:#fff;--tx:#1b1b19;--mut:#6c6b65;--bd:#e6e4dc;--ac:#2f5d50;--acbg:#e5efeb;
+  --new:#d9480f;--shadow:0 1px 2px rgba(20,20,10,.05),0 4px 14px rgba(20,20,10,.04);
+  --c-univ:#2563eb;--c-pub:#15803d;--c-corp:#b45309;--c-inst:#7c3aed;--c-job:#0f766e;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#121211;--card:#1c1c1a;--tx:#ecebe6;--mut:#9b9a93;--bd:#2d2d29;--ac:#86cdb5;--acbg:#1f2f2a;
+  --new:#ff9a62;--shadow:none;
+  --c-univ:#7ea8ff;--c-pub:#6fd08c;--c-corp:#f0b45c;--c-inst:#b79bff;--c-job:#5fd0c4;
+}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.5}
-main{max-width:760px;margin:0 auto;padding:28px 16px 60px}
-h1{font-size:22px;margin:0 0 4px}
-.sub{color:var(--mut);font-size:13px;margin-bottom:14px}
-.q{width:100%;padding:9px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font-size:14px;margin-bottom:12px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
-.chip{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:5px 12px;border-radius:99px;font-size:13px;cursor:pointer}
-.chip.on{background:var(--ac);border-color:var(--ac);color:var(--bg)}
-a.card{display:block;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;margin-bottom:8px;text-decoration:none;color:inherit}
-a.card:hover{border-color:var(--ac)}
-.meta{font-size:12px;color:var(--mut);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.school{color:var(--ac);font-weight:600}
-.tag{border:1px solid var(--bd);border-radius:6px;padding:0 6px;font-size:11px}
-.t{margin-top:3px;font-size:15px}
-.new{color:var(--new);font-weight:700}
-.empty,.err{color:var(--mut);font-size:13px;padding:20px 0}
-.err{border-top:1px solid var(--bd);margin-top:20px;padding-top:12px}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.5}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+header{padding:34px 0 18px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--ac)}
+h1{font-size:26px;line-height:1.25;margin:6px 0 8px;letter-spacing:-.02em}
+.lead{color:var(--mut);font-size:14px;margin:0}
+.stats{display:flex;gap:18px;margin-top:16px;flex-wrap:wrap}
+.stat b{display:block;font-size:22px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--mut)}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--bd);padding:12px 0 10px}
+.search{position:relative}
+.search input{width:100%;padding:11px 38px 11px 40px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);font-size:15px;outline:none;transition:border-color .15s,box-shadow .15s}
+.search input:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--acbg)}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--mut)}
+.search button{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--mut);font-size:18px;cursor:pointer;display:none;padding:4px 8px}
+.row{display:flex;align-items:center;gap:10px;margin-top:10px}
+.lab{flex:none;width:30px;font-size:11px;font-weight:700;color:var(--mut)}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0;flex:1}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:5px 12px;border-radius:99px;font-size:13px;cursor:pointer;white-space:nowrap;transition:all .12s}
+.chip:hover{border-color:var(--ac)}
+.chip em{font-style:normal;color:var(--mut);margin-left:4px;font-variant-numeric:tabular-nums}
+.chip.on{background:var(--ac);border-color:var(--ac);color:var(--bg);font-weight:600}
+.chip.on em{color:inherit;opacity:.8}
+.chip.zero{opacity:.4}
+.toggle{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut);cursor:pointer;user-select:none;margin-top:10px}
+.toggle input{accent-color:var(--ac)}
+.count{font-size:13px;color:var(--mut);margin:16px 2px 10px}
+.card{display:block;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px 16px;margin-bottom:10px;text-decoration:none;color:inherit;box-shadow:var(--shadow);border-left:4px solid var(--cc,var(--bd));transition:transform .12s,border-color .12s}
+.card:hover{transform:translateY(-1px);border-color:var(--cc,var(--ac))}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.org{font-size:13px;font-weight:700;color:var(--cc,var(--ac));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.date{flex:none;font-size:12px;color:var(--mut)}
+.title{font-size:16px;font-weight:600;line-height:1.45;margin:5px 0 9px;letter-spacing:-.01em;word-break:keep-all}
+.tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tag{font-size:11.5px;padding:2px 9px;border-radius:99px;background:var(--acbg);color:var(--ac);font-weight:600}
+.tag.cat{background:color-mix(in srgb,var(--cc) 14%,transparent);color:var(--cc)}
+.tag.reg{background:transparent;border:1px solid var(--bd);color:var(--mut);font-weight:500}
+.new{font-size:11px;font-weight:800;color:#fff;background:var(--new);border-radius:6px;padding:1px 6px;letter-spacing:.03em}
+.go{margin-left:auto;font-size:12px;color:var(--mut)}
+.card:hover .go{color:var(--cc,var(--ac))}
+.empty{text-align:center;color:var(--mut);padding:56px 0;font-size:14px}
+.skel{height:92px;border-radius:14px;background:linear-gradient(90deg,var(--card),var(--bd),var(--card));background-size:200% 100%;animation:sh 1.2s infinite;margin-bottom:10px;opacity:.6}
+@keyframes sh{from{background-position:200% 0}to{background-position:-200% 0}}
+details.err{margin:26px 0 10px;font-size:12px;color:var(--mut)}
+details.err summary{cursor:pointer}
+details.err div{margin-top:8px;line-height:1.6;word-break:break-all}
+footer{padding:20px 0 60px;font-size:12px;color:var(--mut)}
+@media (max-width:520px){h1{font-size:22px}.lab{display:none}.title{font-size:15px}}
 </style>
 </head>
 <body>
-<main>
-  <h1>전국 사서 채용공고</h1>
-  <div class="sub" id="upd">불러오는 중…</div>
-  <input id="q" class="q" type="search" placeholder="기관명·제목 검색 (예: 국립, 연구원, 계약직)">
-  <div class="chips" id="chips"></div>
-  <div class="chips" id="rchips"></div>
-  <div id="list"></div>
-  <div class="err" id="err" hidden></div>
-</main>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">LIBRARY &amp; RESEARCH JOBS</div>
+    <h1>전국 사서·연구기관 채용공고</h1>
+    <p class="lead">대학 도서관, 공공도서관, 공기업, 정출연 연구소의 공고를 하루 두 번 모아 보여줍니다.</p>
+    <div class="stats" id="stats"></div>
+  </header>
+</div>
+<div class="bar"><div class="wrap">
+  <div class="search">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+    <input id="q" type="search" placeholder="기관명·제목 검색 (예: 국립, 행정, 계약직)" autocomplete="off">
+    <button id="qx" aria-label="지우기">×</button>
+  </div>
+  <div class="row"><span class="lab">분류</span><div class="chips" id="chips"></div></div>
+  <div class="row"><span class="lab">지역</span><div class="chips" id="rchips"></div></div>
+  <label class="toggle"><input type="checkbox" id="onlyNew"> 최근 3일 새 공고만 보기</label>
+</div></div>
+<div class="wrap">
+  <div class="count" id="count"></div>
+  <div id="list"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+  <details class="err" id="err" hidden><summary>일부 사이트 수집 실패 (자세히)</summary><div id="errbody"></div></details>
+  <footer>자동 수집 데이터입니다. 지원 전 반드시 원문 공고에서 자격과 마감일을 확인하세요.</footer>
+</div>
 <script>
-var sel = "전체", selR = "전체", q = "", data = {jobs: [], errors: []};
+var sel = "전체", selR = "전체", q = "", onlyNew = false, data = {jobs: [], errors: []};
 var ORDER = ["대학", "국공립·공공", "공기업·연구소", "정출연·연구소", "사서잡"];
+var CCOLOR = {"대학":"var(--c-univ)","국공립·공공":"var(--c-pub)","공기업·연구소":"var(--c-corp)","정출연·연구소":"var(--c-inst)","사서잡":"var(--c-job)"};
+function $(id){return document.getElementById(id)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function isNew(j){return (Date.now()-new Date(j.first_seen))/864e5 <= 3}
 function cat(j){return j.category || "대학"}
+function isNew(j){return (Date.now()-new Date(j.first_seen))/864e5 <= 3}
+function ago(d){
+  if(!d) return "";
+  var n = Math.floor((Date.now()-new Date(d+"T00:00:00+09:00"))/864e5);
+  var rel = n<=0 ? "오늘" : n===1 ? "어제" : n<30 ? n+"일 전" : "";
+  return rel ? rel+" · "+d.slice(5).replace("-","/") : d;
+}
 var SKIP = /초등학교|중학교|고등학교|특수학교|유치원|사서교사|\([가-힣]{2,}(?:초|중|(?<!공)고)\)/;
 var RORDER = ["서울","경기","인천","대전","세종","충남","충북","부산","대구","울산","광주","전남","전북","경남","경북","강원","제주","기타"];
 var RKEY = [
@@ -61,34 +126,38 @@ function region(j){
   for(var i=0;i<RKEY.length;i++){ if(RKEY[i][1].test(s)) return RKEY[i][0]; }
   return "기타";
 }
-function render(){
-  var present = ORDER.filter(function(c){return data.jobs.some(function(j){return cat(j)===c})});
-  data.jobs.forEach(function(j){ if(present.indexOf(cat(j))<0) present.push(cat(j)); });
-  var cs = ["전체"].concat(present);
-  document.getElementById("chips").innerHTML = cs.map(function(c){
-    var n = c==="전체" ? data.jobs.length : data.jobs.filter(function(j){return cat(j)===c}).length;
-    return '<button class="chip'+(c===sel?' on':'')+'" data-s="'+esc(c)+'">'+esc(c)+' '+n+'</button>'}).join("");
-  var rp = RORDER.filter(function(r){return data.jobs.some(function(j){return j.region===r})});
-  document.getElementById("rchips").innerHTML = ["전체"].concat(rp).map(function(r){
-    var n = r==="전체" ? data.jobs.length : data.jobs.filter(function(j){return j.region===r}).length;
-    return '<button class="chip'+(r===selR?' on':'')+'" data-r="'+esc(r)+'">'+esc(r)+' '+n+'</button>'}).join("");
+function match(j, ignore){
   var ql = q.toLowerCase();
-  var rows = data.jobs.filter(function(j){
-    return (sel==="전체"||cat(j)===sel) && (selR==="전체"||j.region===selR) && (!ql || (j.school+" "+j.title).toLowerCase().indexOf(ql)>=0);
-  });
-  document.getElementById("list").innerHTML = rows.length ? rows.map(function(j){
-    return '<a class="card" href="'+esc(j.url)+'" target="_blank" rel="noopener"><div class="meta"><span class="school">'+esc(j.school)+'</span><span class="tag">'+esc(j.region)+'</span><span class="tag">'+esc(cat(j))+'</span><span>'+esc(j.date||j.first_seen)+'</span>'+(isNew(j)?'<span class="new">NEW</span>':'')+'</div><div class="t">'+esc(j.title)+'</div></a>'}).join("")
-    : '<div class="empty">조건에 맞는 공고가 없습니다.</div>';
+  return (ignore==="cat"||sel==="전체"||cat(j)===sel) && (ignore==="reg"||selR==="전체"||j.region===selR)
+    && (!ql || (j.school+" "+j.title).toLowerCase().indexOf(ql)>=0) && (!onlyNew || isNew(j));
 }
-document.getElementById("chips").addEventListener("click", function(e){
-  var s = e.target.getAttribute("data-s");
-  if(s){sel = s; render();}
-});
-document.getElementById("rchips").addEventListener("click", function(e){
-  var s = e.target.getAttribute("data-r");
-  if(s){selR = s; render();}
-});
-document.getElementById("q").addEventListener("input", function(e){ q = e.target.value; render(); });
+function chip(attr, label, n, on){
+  return '<button class="chip'+(on?' on':'')+(n===0&&!on?' zero':'')+'" '+attr+'="'+esc(label)+'">'+esc(label)+'<em>'+n+'</em></button>';
+}
+function render(){
+  var cats = ORDER.filter(function(c){return data.jobs.some(function(j){return cat(j)===c})});
+  data.jobs.forEach(function(j){ if(cats.indexOf(cat(j))<0) cats.push(cat(j)); });
+  $("chips").innerHTML = chip("data-s","전체",data.jobs.filter(function(j){return match(j,"cat")}).length,sel==="전체") +
+    cats.map(function(c){return chip("data-s",c,data.jobs.filter(function(j){return match(j,"cat")&&cat(j)===c}).length,sel===c)}).join("");
+  var regs = RORDER.filter(function(r){return data.jobs.some(function(j){return j.region===r})});
+  $("rchips").innerHTML = chip("data-r","전체",data.jobs.filter(function(j){return match(j,"reg")}).length,selR==="전체") +
+    regs.map(function(r){return chip("data-r",r,data.jobs.filter(function(j){return match(j,"reg")&&j.region===r}).length,selR===r)}).join("");
+  var rows = data.jobs.filter(function(j){return match(j)});
+  $("count").textContent = rows.length + "건의 공고";
+  $("list").innerHTML = rows.length ? rows.map(function(j){
+    var c = CCOLOR[cat(j)] || "var(--ac)";
+    return '<a class="card" style="--cc:'+c+'" href="'+esc(j.url)+'" target="_blank" rel="noopener">'
+      + '<div class="top"><span class="org">'+esc(j.school)+'</span><span class="date">'+esc(ago(j.date||j.first_seen))+'</span></div>'
+      + '<div class="title">'+esc(j.title)+'</div>'
+      + '<div class="tags"><span class="tag cat">'+esc(cat(j))+'</span><span class="tag reg">'+esc(j.region)+'</span>'+(isNew(j)?'<span class="new">NEW</span>':'')+'<span class="go">원문 보기 →</span></div></a>';
+  }).join("") : '<div class="empty">조건에 맞는 공고가 없습니다.<br>필터를 바꾸거나 검색어를 지워 보세요.</div>';
+  $("qx").style.display = q ? "block" : "none";
+}
+$("chips").addEventListener("click", function(e){var b=e.target.closest("button"); if(b){sel=b.getAttribute("data-s"); render();}});
+$("rchips").addEventListener("click", function(e){var b=e.target.closest("button"); if(b){selR=b.getAttribute("data-r"); render();}});
+$("q").addEventListener("input", function(e){q=e.target.value; render();});
+$("qx").addEventListener("click", function(){q=""; $("q").value=""; render(); $("q").focus();});
+$("onlyNew").addEventListener("change", function(e){onlyNew=e.target.checked; render();});
 fetch("jobs.json?"+Date.now()).then(function(r){return r.json()}).then(function(d){
   d.jobs.forEach(function(j){ j.title = j.title.replace(/\s*\d{4}[.\-]\d{2}[.\-]\d{2}\s*\/\s*[^\/]+$/,"").replace(/^\[[^\]]*(연구|과학|진흥|기술)[^\]]*\]\s*/,"").replace(/^\(수정\)\s*/,"").trim(); });
   var seen = {};
@@ -99,10 +168,11 @@ fetch("jobs.json?"+Date.now()).then(function(r){return r.json()}).then(function(
   });
   d.jobs.forEach(function(j){j.region = region(j)});
   data = d;
-  document.getElementById("upd").textContent = "마지막 업데이트: " + d.updated + " · " + d.jobs.length + "건";
-  if(d.errors && d.errors.length){var e=document.getElementById("err");e.hidden=false;e.textContent="수집 실패: "+d.errors.join(" / ")}
+  var nNew = d.jobs.filter(isNew).length;
+  $("stats").innerHTML = '<div class="stat"><b>'+d.jobs.length+'</b><span>전체 공고</span></div><div class="stat"><b>'+nNew+'</b><span>최근 3일 신규</span></div><div class="stat"><b style="font-size:15px;line-height:33px">'+esc(d.updated)+'</b><span>마지막 업데이트</span></div>';
+  if(d.errors && d.errors.length){$("err").hidden=false; $("errbody").innerHTML=d.errors.map(esc).join("<br>");}
   render();
-}).catch(function(){document.getElementById("upd").textContent="jobs.json을 불러오지 못했습니다."});
+}).catch(function(){$("list").innerHTML='<div class="empty">공고 데이터를 불러오지 못했습니다.<br>잠시 후 새로고침해 주세요.</div>'});
 </script>
 </body>
 </html>
