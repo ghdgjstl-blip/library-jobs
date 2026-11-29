@@ -24,6 +24,12 @@ N_REC = re.compile(r"채용|모집|초빙|공고|구인")
 N_EXCLUDE = ["교원", "교사", "강사", "방호", "미화", "경비", "조리", "급식", "입찰", "합격", "발표",
              "결과", "용역", "위탁", "행사", "공모전", "체험", "자원봉사", "강연", "친인척"]
 
+# 정출연·연구소 행정직용 (org_pat 이 있는 전국 소스)
+ADM = re.compile(r"행정|사무직|사무원|사무보조|사무행정|경영지원|일반직|지원직|총무|인사|회계|재무|홍보|사서")
+GEN = re.compile(r"직원|공개채용|정규직|계약직|신입|기간제")
+RES = re.compile(r"연구직|연구위원|박사|[Pp]ost|[Dd]oc|연수|연구인력|연구보조|전문연구|연구단|연구클러스터|연구원\s*(채용|모집)|인턴연구원|체험형|청년인턴|전문원|연구기술")
+R_EXCLUDE = ["입찰", "합격", "발표", "결과", "용역", "방호", "미화", "경비", "조리", "급식", "운전원"]
+
 OUT = "docs/jobs.json"
 HEADERS = {"User-Agent": "Mozilla/5.0 (library-job-watcher)"}
 KST = datetime.timezone(datetime.timedelta(hours=9))
@@ -133,8 +139,6 @@ def crawl_nationwide(src):
             if id(row) in seen:
                 continue
             seen.add(id(row))
-            if not N_PAT.search(title) or not N_REC.search(title) or any(x in title for x in N_EXCLUDE):
-                continue
             row_text = " ".join(row.get_text(" ", strip=True).split())
             tds = row.find_all("td") if row.name == "tr" else []
             if len(tds) >= 3:
@@ -142,6 +146,13 @@ def crawl_nationwide(src):
             else:
                 m = re.search(r"\d{4}[.\-]\d{2}[.\-]\d{2}\s*/\s*(.+)$", row_text)
                 org = m[1].strip() if m else src["name"]
+            if src.get("org_pat"):
+                if not re.search(src["org_pat"], org or "") or any(x in title for x in R_EXCLUDE):
+                    continue
+                if not (ADM.search(title) or (GEN.search(title) and not RES.search(title))):
+                    continue
+            elif not N_PAT.search(title) or not N_REC.search(title) or any(x in title for x in N_EXCLUDE):
+                continue
             items.append({"school": org or src["name"], "category": src.get("category", "기타"),
                           "title": title, "url": urljoin(url, href),
                           "date": find_date(row_text), "reason": "전국"})
