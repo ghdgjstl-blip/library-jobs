@@ -1,17 +1,29 @@
 {
   "v": 3,
-  "updated": "2026-11-29 23:04 KST",
+  "updated": "2026-11-29 23:27 KST",
   "errors": [
-    "목원대학교: HTTPSConnectionPool(host='www.mokwon.ac.kr', port=443): Max retries exceeded with url: /kr/html/sub06/0601.html?mode=L&GotoPage=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.mokwon.ac.kr', port=443) at 0x73c51b4fa0c0>, 'Connection to www.mokwon.ac.kr timed out. (connect timeout=20)'))",
-    "충남대 문헌정보학과(사서 공고 모음): HTTPSConnectionPool(host='lis.cnu.ac.kr', port=443): Read timed out. (read timeout=20)"
+    "목원대학교: HTTPSConnectionPool(host='www.mokwon.ac.kr', port=443): Max retries exceeded with url: /kr/html/sub06/0601.html?mode=L&GotoPage=1 (Caused by ConnectTimeoutError",
+    "KAIST: www.kaist.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
+    "충남대 문헌정보학과(사서 공고 모음): HTTPSConnectionPool(host='lis.cnu.ac.kr', port=443): Read timed out. (read timeout=20)",
+    "정책브리핑 채용정보(나라일터): ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
   ],
   "jobs": [
+    {
+      "school": "한국학중앙연구원",
+      "category": "공기업·연구소",
+      "title": "2027년도 한국학중앙연구원 한국학도서관 문헌정보팀 청년인턴 채용 공고 2026.11.27 / 한국학중앙연구원",
+      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307538",
+      "date": "2026-11-27",
+      "reason": "전국",
+      "first_seen": "2026-11-29"
+    },
     {
       "school": "배재대학교",
       "title": "계약직원 · 학술정보지원팀 · 2026-11-26 10:00 ~\r2026-12-04 16:00",
       "url": "https://invite.pcu.ac.kr/JB01.do?method=jb0101",
       "date": "2026-11-26",
       "reason": "목록",
+      "category": "대학",
       "first_seen": "2026-11-29"
     },
     {
@@ -20,6 +32,7 @@
       "url": "https://hannam.ac.kr/kor/community/community_01_1.html?pPostNo=203222&pPageNo=2&pRowCount=30&isGongjiPostList=N",
       "date": "2026-11-10",
       "reason": "목록",
+      "category": "대학",
       "first_seen": "2026-11-29"
     }
   ]
