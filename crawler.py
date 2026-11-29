@@ -1,10 +1,9 @@
-"""대학 사서 채용공고 크롤러 (2단계 필터, v2)
-1) 목록에서 제목에 채용/모집/초빙이 있는 글만 후보로 선택
-2) 후보의 행 텍스트에 사서 관련 표현이 있으면 채택,
-   없으면 상세 페이지 본문(메뉴/하단 제거)을 열어 확인 (check_detail: true 인 학교만)
+"""사서 채용공고 크롤러 (v4: 학교별 게시판 + 전국 통합 검색)
+- 학교별 소스: 목록에서 채용 글을 찾고, 행/본문에 사서 관련 표현이 있으면 채택
+- 전국 소스(mode: nationwide): 통합 게시판의 검색 결과에서 '제목'이 사서 관련인 글만 채택
 """
 import json, re, sys, time, datetime
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlparse
 import requests
 from bs4 import BeautifulSoup
 import urllib3
@@ -18,23 +17,46 @@ PAT = re.compile(r"사서|도서관\s*(직원|근무|업무|운영|사무)|학�
 NOISE_SEL = ("nav,header,footer,aside,script,style,"
              "[id*=gnb],[id*=snb],[id*=menu],[id*=footer],"
              "[class*=gnb],[class*=snb],[class*=menu],[class*=footer],[class*=sitemap]")
+
+# 전국 통합 소스용 (제목 기준, 더 엄격)
+N_PAT = re.compile(r"사서(?!비스)|문헌정보|자료관리|도서관|학술정보")
+N_REC = re.compile(r"채용|모집|초빙|공고|구인")
+N_EXCLUDE = ["교원", "교사", "강사", "방호", "미화", "경비", "조리", "급식", "입찰", "합격", "발표",
+             "결과", "용역", "위탁", "행사", "공모전", "체험", "자원봉사", "강연", "친인척"]
+
 OUT = "docs/jobs.json"
 HEADERS = {"User-Agent": "Mozilla/5.0 (library-job-watcher)"}
 KST = datetime.timezone(datetime.timedelta(hours=9))
 MAX_DETAIL = 25
+TIMEOUT = 20
 _cache = {}
+_dead_hosts = set()
 
 
-def fetch(url):
-    if url in _cache:
-        return _cache[url]
+def fetch(url, data=None):
+    key = url + (json.dumps(data, sort_keys=True, ensure_ascii=False) if data else "")
+    if key in _cache:
+        return _cache[key]
+    host = urlparse(url).netloc
+    if host in _dead_hosts:
+        raise RuntimeError(host + " 접속 불가(앞선 요청 시간 초과, 건너뜀)")
+
+    def do(verify):
+        if data:
+            return requests.post(url, data=data, headers=HEADERS, timeout=TIMEOUT, verify=verify)
+        return requests.get(url, headers=HEADERS, timeout=TIMEOUT, verify=verify)
     try:
-        r = requests.get(url, headers=HEADERS, timeout=20)
-    except requests.exceptions.SSLError:
-        r = requests.get(url, headers=HEADERS, timeout=20, verify=False)
+        try:
+            r = do(True)
+        except requests.exceptions.SSLError:
+            r = do(False)
+    except (requests.exceptions.ConnectTimeout, requests.exceptions.ReadTimeout,
+            requests.exceptions.ConnectionError):
+        _dead_hosts.add(host)
+        raise
     r.raise_for_status()
     r.encoding = r.apparent_encoding or "utf-8"
-    _cache[url] = r.text
+    _cache[key] = r.text
     time.sleep(0.7)
     return r.text
 
@@ -96,6 +118,36 @@ def crawl(src, old):
     return items
 
 
+def crawl_nationwide(src):
+    items = []
+    for u in src["urls"]:
+        url, data = (u["url"], u.get("data")) if isinstance(u, dict) else (u, None)
+        soup = BeautifulSoup(fetch(url, data), "html.parser")
+        seen = set()
+        for a in soup.select(src.get("selector", "a")):
+            href = a.get("href", "")
+            title = " ".join(a.get_text(" ", strip=True).split())
+            if not title or not href or href.startswith(("javascript", "#")):
+                continue
+            row = a.find_parent(["li", "tr"]) or a.parent
+            if id(row) in seen:
+                continue
+            seen.add(id(row))
+            if not N_PAT.search(title) or not N_REC.search(title) or any(x in title for x in N_EXCLUDE):
+                continue
+            row_text = " ".join(row.get_text(" ", strip=True).split())
+            tds = row.find_all("td") if row.name == "tr" else []
+            if len(tds) >= 3:
+                org = tds[1].get_text(" ", strip=True)
+            else:
+                m = re.search(r"\d{4}[.\-]\d{2}[.\-]\d{2}\s*/\s*(.+)$", row_text)
+                org = m[1].strip() if m else src["name"]
+            items.append({"school": org or src["name"], "category": src.get("category", "기타"),
+                          "title": title, "url": urljoin(url, href),
+                          "date": find_date(row_text), "reason": "전국"})
+    return items
+
+
 def main():
     sources = json.load(open("sources.json", encoding="utf-8"))
     try:
@@ -113,19 +165,23 @@ def main():
             errors.append(f"{src['name']}: URL 미설정")
             continue
         try:
-            for it in crawl(src, old):
+            found = crawl_nationwide(src) if src.get("mode") == "nationwide" else crawl(src, old)
+            for it in found:
+                it.setdefault("category", src.get("category", "대학"))
                 key = it["school"] + it["title"] + it["date"]
                 it["first_seen"] = old.get(key, {}).get("first_seen", today)
                 jobs[key] = it
         except Exception as e:
-            errors.append(f"{src['name']}: {e}")
+            errors.append(f"{src['name']}: {str(e)[:160]}")
     for k, v in old.items():
         if k not in jobs and (now.date() - datetime.date.fromisoformat(v["first_seen"])).days <= 30:
             jobs[k] = v
+
     def fresh(j):
         d = j["date"] or j["first_seen"]
         return (now.date() - datetime.date.fromisoformat(d)).days <= MAX_AGE_DAYS
-    result = sorted((j for j in jobs.values() if fresh(j)), key=lambda j: (j["date"] or j["first_seen"]), reverse=True)
+    result = sorted((j for j in jobs.values() if fresh(j)),
+                    key=lambda j: (j["date"] or j["first_seen"]), reverse=True)
     json.dump({"v": VERSION, "updated": now.strftime("%Y-%m-%d %H:%M KST"),
                "errors": errors, "jobs": result},
               open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
