@@ -33,15 +33,34 @@ a.card:hover{border-color:var(--ac)}
   <div class="sub" id="upd">불러오는 중…</div>
   <input id="q" class="q" type="search" placeholder="기관명·제목 검색 (예: 국립, 연구원, 계약직)">
   <div class="chips" id="chips"></div>
+  <div class="chips" id="rchips"></div>
   <div id="list"></div>
   <div class="err" id="err" hidden></div>
 </main>
 <script>
-var sel = "전체", q = "", data = {jobs: [], errors: []};
+var sel = "전체", selR = "전체", q = "", data = {jobs: [], errors: []};
 var ORDER = ["대학", "국공립·공공", "공기업·연구소", "사서잡"];
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function isNew(j){return (Date.now()-new Date(j.first_seen))/864e5 <= 3}
 function cat(j){return j.category || "대학"}
+var SKIP = /초등학교|중학교|고등학교|특수학교|유치원|사서교사|\([가-힣]{2,}(?:초|중|(?<!공)고)\)/;
+var RORDER = ["서울","경기","인천","대전","세종","충남","충북","부산","대구","울산","광주","전남","전북","경남","경북","강원","제주","기타"];
+var RKEY = [
+ ["세종",/세종/],["대전",/대전|한남대|목원대|배재대|우송|충남대|KAIST|한국과학기술원|국립문화유산연구원|대덕/],
+ ["서울",/서울|용산|성동|광진|강남|서초|마포|종로|한국체육대|국립중앙도서관|국립정신건강센터/],
+ ["인천",/인천|제물포/],["경기",/경기|화성|의왕|성남|수원|용인|고양|안양|부천|한국학중앙연구원/],
+ ["충남",/충청남도|충남|홍성|천안|아산|공주|서산/],["충북",/충청북도|충북|청주|충주|제천/],
+ ["부산",/부산/],["대구",/대구/],["울산",/울산/],["광주",/광주/],
+ ["전남",/전라남도|전남|목포|순천|여수/],["전북",/전라북도|전북|전주|군산|익산/],
+ ["경남",/경상남도|경남|창원|진주|김해/],["경북",/경상북도|경북|포항|구미|김천|안동/],
+ ["강원",/강원|춘천|원주|강릉/],["제주",/제주/]];
+function region(j){
+  var m = /^\[(서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충북|충남|전북|전남|경북|경남|제주)\]/.exec(j.title);
+  if(m) return m[1];
+  var s = (j.school.replace(/충남대 문헌정보학과\(사서 공고 모음\)/,"")+" "+j.title);
+  for(var i=0;i<RKEY.length;i++){ if(RKEY[i][1].test(s)) return RKEY[i][0]; }
+  return "기타";
+}
 function render(){
   var present = ORDER.filter(function(c){return data.jobs.some(function(j){return cat(j)===c})});
   data.jobs.forEach(function(j){ if(present.indexOf(cat(j))<0) present.push(cat(j)); });
@@ -49,20 +68,30 @@ function render(){
   document.getElementById("chips").innerHTML = cs.map(function(c){
     var n = c==="전체" ? data.jobs.length : data.jobs.filter(function(j){return cat(j)===c}).length;
     return '<button class="chip'+(c===sel?' on':'')+'" data-s="'+esc(c)+'">'+esc(c)+' '+n+'</button>'}).join("");
+  var rp = RORDER.filter(function(r){return data.jobs.some(function(j){return j.region===r})});
+  document.getElementById("rchips").innerHTML = ["전체"].concat(rp).map(function(r){
+    var n = r==="전체" ? data.jobs.length : data.jobs.filter(function(j){return j.region===r}).length;
+    return '<button class="chip'+(r===selR?' on':'')+'" data-r="'+esc(r)+'">'+esc(r)+' '+n+'</button>'}).join("");
   var ql = q.toLowerCase();
   var rows = data.jobs.filter(function(j){
-    return (sel==="전체"||cat(j)===sel) && (!ql || (j.school+" "+j.title).toLowerCase().indexOf(ql)>=0);
+    return (sel==="전체"||cat(j)===sel) && (selR==="전체"||j.region===selR) && (!ql || (j.school+" "+j.title).toLowerCase().indexOf(ql)>=0);
   });
   document.getElementById("list").innerHTML = rows.length ? rows.map(function(j){
-    return '<a class="card" href="'+esc(j.url)+'" target="_blank" rel="noopener"><div class="meta"><span class="school">'+esc(j.school)+'</span><span class="tag">'+esc(cat(j))+'</span><span>'+esc(j.date||j.first_seen)+'</span>'+(isNew(j)?'<span class="new">NEW</span>':'')+'</div><div class="t">'+esc(j.title)+'</div></a>'}).join("")
+    return '<a class="card" href="'+esc(j.url)+'" target="_blank" rel="noopener"><div class="meta"><span class="school">'+esc(j.school)+'</span><span class="tag">'+esc(j.region)+'</span><span class="tag">'+esc(cat(j))+'</span><span>'+esc(j.date||j.first_seen)+'</span>'+(isNew(j)?'<span class="new">NEW</span>':'')+'</div><div class="t">'+esc(j.title)+'</div></a>'}).join("")
     : '<div class="empty">조건에 맞는 공고가 없습니다.</div>';
 }
 document.getElementById("chips").addEventListener("click", function(e){
   var s = e.target.getAttribute("data-s");
   if(s){sel = s; render();}
 });
+document.getElementById("rchips").addEventListener("click", function(e){
+  var s = e.target.getAttribute("data-r");
+  if(s){selR = s; render();}
+});
 document.getElementById("q").addEventListener("input", function(e){ q = e.target.value; render(); });
 fetch("jobs.json?"+Date.now()).then(function(r){return r.json()}).then(function(d){
+  d.jobs = d.jobs.filter(function(j){return !SKIP.test(j.school+" "+j.title)});
+  d.jobs.forEach(function(j){j.region = region(j)});
   data = d;
   document.getElementById("upd").textContent = "마지막 업데이트: " + d.updated + " · " + d.jobs.length + "건";
   if(d.errors && d.errors.length){var e=document.getElementById("err");e.hidden=false;e.textContent="수집 실패: "+d.errors.join(" / ")}
