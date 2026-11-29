@@ -69,13 +69,14 @@ def crawl(src, old):
             if src.get("title_from_row") and row is not None and row.name == "tr":
                 cells = [c.get_text(" ", strip=True) for c in row.find_all("td")]
                 title = " · ".join(c for c in cells[1:6] if c)
+            title = re.sub(r"D-\d+\s*", "", title)
             url = page_url if (not href or href.startswith(("javascript", "#"))) else urljoin(page_url, href)
 
             reason = ""
             if PAT.search(row_text):
                 reason = "목록"
             elif src.get("check_detail") and url != page_url:
-                key = url + title
+                key = src["name"] + title + find_date(row_text)
                 if key in old:
                     items.append(old[key])
                     continue
@@ -96,7 +97,9 @@ def main():
     sources = json.load(open("sources.json", encoding="utf-8"))
     try:
         prev = json.load(open(OUT, encoding="utf-8"))
-        old = {j["url"] + j["title"]: j for j in prev["jobs"]} if prev.get("v") == VERSION else {}
+        for j in prev["jobs"]:
+            j["title"] = re.sub(r"D-\d+\s*", "", j["title"])
+        old = {j["school"] + j["title"] + j["date"]: j for j in prev["jobs"]} if prev.get("v") == VERSION else {}
     except Exception:
         old = {}
     now = datetime.datetime.now(KST)
@@ -108,7 +111,7 @@ def main():
             continue
         try:
             for it in crawl(src, old):
-                key = it["url"] + it["title"]
+                key = it["school"] + it["title"] + it["date"]
                 it["first_seen"] = old.get(key, {}).get("first_seen", today)
                 jobs[key] = it
         except Exception as e:
