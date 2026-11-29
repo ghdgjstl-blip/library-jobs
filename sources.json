@@ -16,7 +16,16 @@
      "https://www.kaist.ac.kr/kr/html/footer/0814.html?mode=L&GotoPage=2"],
    "check_detail": true},
 
-  {"name": "한남대학교", "urls": []},
-  {"name": "우송대학교", "urls": []},
-  {"name": "충남대학교", "urls": []}
+  {"name": "한남대학교",
+   "urls": [
+     "https://hannam.ac.kr/kor/community/community_01_1.html?pPageNo=1&pRowCount=30",
+     "https://hannam.ac.kr/kor/community/community_01_1.html?pPageNo=2&pRowCount=30"],
+   "check_detail": true},
+
+  {"name": "우송대학교",
+   "urls": ["https://www.wsu.ac.kr/board/index.jsp?code=community0101"],
+   "check_detail": true},
+
+  {"name": "충남대 문헌정보학과(사서 공고 모음)",
+   "urls": ["https://lis.cnu.ac.kr/lis/notice/notice-job.do"]}
 ]
