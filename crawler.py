@@ -10,7 +10,8 @@ from bs4 import BeautifulSoup
 import urllib3
 urllib3.disable_warnings()
 
-VERSION = 2
+VERSION = 3
+MAX_AGE_DAYS = 40   # 이보다 오래된 공고는 숨김
 RECRUIT = ["채용", "모집", "초빙"]
 EXCLUDE_TITLE = ["결과", "발표", "합격", "친인척", "현황", "계획 사전", "입찰", "교섭", "근로학생"]
 PAT = re.compile(r"사서|도서관\s*(직원|근무|업무|운영|사무)|학술정보(지원)?팀|학술정보처")
@@ -68,7 +69,9 @@ def crawl(src, old):
 
             if src.get("title_from_row") and row is not None and row.name == "tr":
                 cells = [c.get_text(" ", strip=True) for c in row.find_all("td")]
-                title = " · ".join(c for c in cells[1:6] if c)
+                if len(cells) > 5 and any(w in cells[5] for w in ("종료", "마감")):
+                    continue
+                title = " · ".join(dict.fromkeys(c for c in cells[1:5] if c))
             title = re.sub(r"D-\d+\s*", "", title)
             url = page_url if (not href or href.startswith(("javascript", "#"))) else urljoin(page_url, href)
 
@@ -119,7 +122,10 @@ def main():
     for k, v in old.items():
         if k not in jobs and (now.date() - datetime.date.fromisoformat(v["first_seen"])).days <= 30:
             jobs[k] = v
-    result = sorted(jobs.values(), key=lambda j: (j["date"] or j["first_seen"]), reverse=True)
+    def fresh(j):
+        d = j["date"] or j["first_seen"]
+        return (now.date() - datetime.date.fromisoformat(d)).days <= MAX_AGE_DAYS
+    result = sorted((j for j in jobs.values() if fresh(j)), key=lambda j: (j["date"] or j["first_seen"]), reverse=True)
     json.dump({"v": VERSION, "updated": now.strftime("%Y-%m-%d %H:%M KST"),
                "errors": errors, "jobs": result},
               open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
