@@ -12,6 +12,8 @@ urllib3.disable_warnings()
 VERSION = 3
 MAX_AGE_DAYS = 40   # 이보다 오래된 공고는 숨김
 RECRUIT = ["채용", "모집", "초빙"]
+CLOSE_PAT = re.compile(r"최종\s*합격|합격자|채용\s*결과|전형\s*결과|서류\s*결과|채용\s*완료|모집\s*완료|모집\s*마감|채용\s*종료|공고\s*종료|마감\s*안내|취소\s*안내")
+CLOSE_WORDS = re.compile(r"공고|안내|공지|최종|합격자|합격|결과|발표|채용|모집|완료|마감|종료|취소|전형|서류|면접")
 EXCLUDE_TITLE = ["결과", "발표", "합격", "친인척", "현황", "계획 사전", "입찰", "교섭", "근로학생"]
 PAT = re.compile(r"사서|도서관\s*(직원|근무|업무|운영|사무)|학술정보(지원)?팀|학술정보처")
 NOISE_SEL = ("nav,header,footer,aside,script,style,"
@@ -123,7 +125,7 @@ def crawl(src, old):
             row_text = " ".join(row.get_text(" ", strip=True).split()) if row else title
             if not title or id(row) in seen_rows:
                 continue
-            if not any(w in row_text for w in RECRUIT) or any(x in title for x in EXCLUDE_TITLE):
+            if not any(w in row_text for w in RECRUIT) or (any(x in title for x in EXCLUDE_TITLE) and not CLOSE_PAT.search(title)):
                 continue
             seen_rows.add(id(row))
 
@@ -151,9 +153,12 @@ def crawl(src, old):
                     except Exception:
                         pass
             if reason:
-                items.append({"school": src["name"], "title": title, "url": url,
-                              "date": find_date(row_text), "reason": reason,
-                              "deadline": find_deadline(title, row_text, find_date(row_text))})
+                it = {"school": src["name"], "title": title, "url": url,
+                      "date": find_date(row_text), "reason": reason,
+                      "deadline": find_deadline(title, row_text, find_date(row_text))}
+                if CLOSE_PAT.search(title):
+                    it["closing"] = True
+                items.append(it)
     return items
 
 
@@ -208,6 +213,28 @@ def crawl_nationwide(src):
     return items
 
 
+def norm_title(t):
+    return set(re.findall(r"[0-9A-Za-z가-힣]+", CLOSE_WORDS.sub(" ", t)))
+
+
+def mark_closed(jobs):
+    """새 공지(최종합격자 안내 등)로 마감하는 학교: 같은 학교의 원본 공고에 closed 표시."""
+    closers = [j for j in jobs.values() if j.get("closing")]
+    for c in closers:
+        ct = norm_title(c["title"])
+        if not ct:
+            continue
+        for o in jobs.values():
+            if o.get("closing") or o["school"] != c["school"]:
+                continue
+            if o["date"] and c["date"] and o["date"] > c["date"]:
+                continue
+            ot = norm_title(o["title"])
+            if ot and len(ot & ct) / len(ot | ct) >= 0.7:
+                o["closed"] = "채용 완료"
+    return [j for j in jobs.values() if not j.get("closing")]
+
+
 def main():
     sources = json.load(open("sources.json", encoding="utf-8"))
     try:
@@ -231,6 +258,8 @@ def main():
                 it.setdefault("category", src.get("category", "대학"))
                 key = it["school"] + it["title"] + it["date"]
                 it["first_seen"] = old.get(key, {}).get("first_seen", today)
+                if old.get(key, {}).get("closed"):
+                    it["closed"] = old[key]["closed"]
                 jobs[key] = it
         except Exception as e:
             errors.append(f"{src['name']}: {str(e)[:160]}")
@@ -243,7 +272,7 @@ def main():
         if j.get("deadline") and j["deadline"] < (now.date() - datetime.timedelta(days=7)).isoformat():
             return False   # 마감 7일 지난 공고는 숨김
         return (now.date() - datetime.date.fromisoformat(d)).days <= MAX_AGE_DAYS
-    result = sorted((j for j in jobs.values() if fresh(j)),
+    result = sorted((j for j in mark_closed(jobs) if fresh(j)),
                     key=lambda j: (j["date"] or j["first_seen"]), reverse=True)
     json.dump({"v": VERSION, "updated": now.strftime("%Y-%m-%d %H:%M KST"),
                "errors": errors, "jobs": result},
