@@ -1,10 +1,9 @@
 {
   "v": 3,
-  "updated": "2026-12-02 00:24 KST",
+  "updated": "2026-12-02 00:47 KST",
   "errors": [
     "목원대학교: HTTPSConnectionPool(host='www.mokwon.ac.kr', port=443): Max retries exceeded with url: /kr/html/sub06/0601.html?mode=L&GotoPage=1 (Caused by ConnectTimeoutError",
     "KAIST: www.kaist.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
-    "한남대학교: hannam.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
     "정책브리핑 채용정보(나라일터): ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
     "알리오플러스(정출연·연구소 행정직): HTTPSConnectionPool(host='www.alioplus.go.kr', port=443): Read timed out. (read timeout=20)"
   ],
@@ -66,7 +65,7 @@
       "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307538",
       "date": "2026-11-27",
       "reason": "전국",
-      "deadline": "",
+      "deadline": "2026-12-11",
       "first_seen": "2026-11-29"
     },
     {
