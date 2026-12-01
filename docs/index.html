@@ -146,8 +146,9 @@ function dleft(j){
   var t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   return Math.round((new Date(+p[0], +p[1]-1, +p[2]) - t0)/864e5);
 }
-function ended(j){ var n = dleft(j); return n !== null && n < 0; }
+function ended(j){ if(j.closed) return true; var n = dleft(j); return n !== null && n < 0; }
 function ddBadge(j){
+  if(j.closed) return '<span class="dd ended">'+j.closed+'</span>';
   var n = dleft(j);
   if(n === null) return '<span class="dd" title="공고 원문에서 마감일을 확인하세요">마감일 미확인</span>';
   var md = j.deadline.slice(5).replace("-","/");
