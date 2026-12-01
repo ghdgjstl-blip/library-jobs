@@ -328,5 +328,56 @@
    "https://www.nst.re.kr/www/selectBbsNttList.do?bbsNo=19&key=61&pageIndex=5",
    "https://www.nst.re.kr/www/selectBbsNttList.do?bbsNo=19&key=61&pageIndex=6"
   ]
+ },
+ {
+  "name": "숙명여대 문헌정보학과 취업정보(전국 사립대·공공도서관)",
+  "mode": "nationwide",
+  "category": "대학",
+  "org_from_title": true,
+  "selector": "a[href*='artclView']",
+  "urls": [
+   {
+    "url": "https://lis.sookmyung.ac.kr/bbs/lis/888/artclList.do",
+    "data": {
+     "layout": "pYKMe4qv0RUR5ls6mXpBoA==",
+     "page": "1",
+     "srchColumn": "",
+     "srchWrd": "",
+     "bbsClSeq": "",
+     "bbsOpenWrdSeq": "",
+     "rgsBgndeStr": "",
+     "rgsEnddeStr": "",
+     "isViewMine": "false"
+    }
+   },
+   {
+    "url": "https://lis.sookmyung.ac.kr/bbs/lis/888/artclList.do",
+    "data": {
+     "layout": "pYKMe4qv0RUR5ls6mXpBoA==",
+     "page": "2",
+     "srchColumn": "",
+     "srchWrd": "",
+     "bbsClSeq": "",
+     "bbsOpenWrdSeq": "",
+     "rgsBgndeStr": "",
+     "rgsEnddeStr": "",
+     "isViewMine": "false"
+    }
+   },
+   {
+    "url": "https://lis.sookmyung.ac.kr/bbs/lis/888/artclList.do",
+    "data": {
+     "layout": "pYKMe4qv0RUR5ls6mXpBoA==",
+     "page": "3",
+     "srchColumn": "",
+     "srchWrd": "",
+     "bbsClSeq": "",
+     "bbsOpenWrdSeq": "",
+     "rgsBgndeStr": "",
+     "rgsEnddeStr": "",
+     "isViewMine": "false"
+    }
+   }
+  ]
  }
 ]
