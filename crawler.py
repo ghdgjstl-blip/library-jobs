@@ -2,6 +2,7 @@
 - 학교별 소스: 목록에서 채용 글을 찾고, 행/본문에 사서 관련 표현이 있으면 채택
 - 전국 소스(mode: nationwide): 통합 게시판의 검색 결과에서 '제목'이 사서 관련인 글만 채택
 """
+from html import escape as _esc
 import json, re, sys, time, datetime
 from urllib.parse import urljoin, urlparse
 import requests
@@ -166,7 +167,14 @@ def crawl_nationwide(src):
     items = []
     for u in src["urls"]:
         url, data = (u["url"], u.get("data")) if isinstance(u, dict) else (u, None)
-        soup = BeautifulSoup(fetch(url, data), "html.parser")
+        if isinstance(u, dict) and u.get("json_list"):
+            rows = json.loads(fetch(url, data))["data"]["list"]
+            page_html = "".join('<li><a href="%s">%s</a> %s</li>' % (
+                _esc(u["json_list"].format(id=r["BBS_SEQ"])), _esc(r["SUBJECT"].strip()), r.get("WRITE_DATE") or "")
+                for r in rows)
+        else:
+            page_html = fetch(url, data)
+        soup = BeautifulSoup(page_html, "html.parser")
         seen = set()
         for a in soup.select(src.get("selector", "a")):
             href = a.get("href", "")
