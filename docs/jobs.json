@@ -1,11 +1,13 @@
 {
   "v": 3,
-  "updated": "2026-12-02 00:47 KST",
+  "updated": "2026-12-02 01:13 KST",
   "errors": [
     "목원대학교: HTTPSConnectionPool(host='www.mokwon.ac.kr', port=443): Max retries exceeded with url: /kr/html/sub06/0601.html?mode=L&GotoPage=1 (Caused by ConnectTimeoutError",
     "KAIST: www.kaist.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
+    "충남대 문헌정보학과(사서 공고 모음): HTTPSConnectionPool(host='lis.cnu.ac.kr', port=443): Read timed out. (read timeout=20)",
     "정책브리핑 채용정보(나라일터): ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
-    "알리오플러스(정출연·연구소 행정직): HTTPSConnectionPool(host='www.alioplus.go.kr', port=443): Read timed out. (read timeout=20)"
+    "알리오플러스(공공기관): HTTPSConnectionPool(host='www.alioplus.go.kr', port=443): Read timed out. (read timeout=20)",
+    "알리오플러스(정출연·연구소 행정직): www.alioplus.go.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)"
   ],
   "jobs": [
     {
@@ -384,7 +386,8 @@
       "date": "2026-11-10",
       "reason": "목록",
       "category": "대학",
-      "first_seen": "2026-11-29"
+      "first_seen": "2026-11-29",
+      "closed": "채용 완료"
     },
     {
       "school": "서울특별시교육청 서울특별시성동광진교육지원청",
