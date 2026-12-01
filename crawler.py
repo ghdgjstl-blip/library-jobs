@@ -213,6 +213,14 @@ def crawl_nationwide(src):
     return items
 
 
+DIS_MIX = re.compile(r"일반|비장애|병행|동시|포함|통합|(사서|사무|행정|직원|일반직)\s*[·및,/+&와과]\s*장애인|장애인\s*[·및,/+&와과]\s*(사서|사무|행정|직원|일반)")
+
+
+def disabled_only(t):
+    """장애인 제한경쟁(장애인만 지원 가능)이면 True. 일반과 함께 뽑으면 False."""
+    return "장애인" in t and not DIS_MIX.search(t)
+
+
 def norm_title(t):
     return set(re.findall(r"[0-9A-Za-z가-힣]+", CLOSE_WORDS.sub(" ", t)))
 
@@ -272,7 +280,7 @@ def main():
         if j.get("deadline") and j["deadline"] < (now.date() - datetime.timedelta(days=7)).isoformat():
             return False   # 마감 7일 지난 공고는 숨김
         return (now.date() - datetime.date.fromisoformat(d)).days <= MAX_AGE_DAYS
-    result = sorted((j for j in mark_closed(jobs) if fresh(j)),
+    result = sorted((j for j in mark_closed(jobs) if fresh(j) and not disabled_only(j["title"])),
                     key=lambda j: (j["date"] or j["first_seen"]), reverse=True)
     json.dump({"v": VERSION, "updated": now.strftime("%Y-%m-%d %H:%M KST"),
                "errors": errors, "jobs": result},
