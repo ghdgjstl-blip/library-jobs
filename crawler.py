@@ -72,6 +72,36 @@ def find_date(text):
     return f"{m[1]}-{int(m[2]):02d}-{int(m[3]):02d}" if m else ""
 
 
+ORG_T = re.compile(r"([가-힣A-Za-z0-9·]+(?:대학교|대학|의료원|도서관|문화재단|재단|공단|박물관|연구소|연구원|시청|구청|군청|교육청|공사|협회))")
+
+
+def find_deadline(title, row_text, posted):
+    """마감일(YYYY-MM-DD) 추정. 못 찾으면 빈 문자열."""
+    try:
+        base = datetime.date.fromisoformat(posted) if posted else None
+    except ValueError:
+        base = None
+    m = re.search(r"~\s*(\d{1,2})\s*[/.]\s*(\d{1,2})", title)
+    if m and base:
+        mo, dd = int(m[1]), int(m[2])
+        for y in (base.year, base.year + 1):
+            try:
+                d = datetime.date(y, mo, dd)
+            except ValueError:
+                break
+            if d >= base - datetime.timedelta(days=30):
+                return d.isoformat()
+    ds = []
+    for y, mo, dd in re.findall(r"(20\d{2})\s*[.\-/]\s*(\d{1,2})\s*[.\-/]\s*(\d{1,2})", row_text):
+        try:
+            ds.append(datetime.date(int(y), int(mo), int(dd)))
+        except ValueError:
+            pass
+    if len(ds) >= 2 and max(ds) >= ds[0]:
+        return max(ds).isoformat()
+    return ""
+
+
 def body_text(html):
     soup = BeautifulSoup(html, "html.parser")
     for tag in soup.select(NOISE_SEL):
@@ -120,7 +150,8 @@ def crawl(src, old):
                         pass
             if reason:
                 items.append({"school": src["name"], "title": title, "url": url,
-                              "date": find_date(row_text), "reason": reason})
+                              "date": find_date(row_text), "reason": reason,
+                              "deadline": find_deadline(title, row_text, find_date(row_text))})
     return items
 
 
@@ -146,6 +177,9 @@ def crawl_nationwide(src):
             else:
                 m = re.search(r"\d{4}[.\-]\d{2}[.\-]\d{2}\s*/\s*(.+)$", row_text)
                 org = m[1].strip() if m else src["name"]
+            if src.get("org_from_title"):
+                mo = ORG_T.search(re.sub(r"^\[[^\]]*\]\s*", "", title))
+                org = mo[1] if mo else src["name"]
             if src.get("org_pat"):
                 if not re.search(src["org_pat"], org or "") or any(x in title for x in R_EXCLUDE):
                     continue
@@ -155,7 +189,8 @@ def crawl_nationwide(src):
                 continue
             items.append({"school": org or src["name"], "category": src.get("category", "기타"),
                           "title": title, "url": urljoin(url, href),
-                          "date": find_date(row_text), "reason": "전국"})
+                          "date": find_date(row_text), "reason": "전국",
+                          "deadline": find_deadline(title, row_text, find_date(row_text))})
     return items
 
 
@@ -190,6 +225,8 @@ def main():
 
     def fresh(j):
         d = j["date"] or j["first_seen"]
+        if j.get("deadline") and j["deadline"] < (now.date() - datetime.timedelta(days=7)).isoformat():
+            return False   # 마감 7일 지난 공고는 숨김
         return (now.date() - datetime.date.fromisoformat(d)).days <= MAX_AGE_DAYS
     result = sorted((j for j in jobs.values() if fresh(j)),
                     key=lambda j: (j["date"] or j["first_seen"]), reverse=True)
