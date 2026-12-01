@@ -1,385 +1,419 @@
 [
- {
-  "name": "배재대학교",
-  "urls": [
-   "https://invite.pcu.ac.kr/JB01.do?method=jb0101"
-  ],
-  "title_from_row": true
- },
- {
-  "name": "목원대학교",
-  "urls": [
-   "https://www.mokwon.ac.kr/kr/html/sub06/0601.html?mode=L&GotoPage=1",
-   "https://www.mokwon.ac.kr/kr/html/sub06/0601.html?mode=L&GotoPage=2",
-   "https://www.mokwon.ac.kr/kr/html/sub06/0604.html?mode=L&GotoPage=1"
-  ],
-  "check_detail": true
- },
- {
-  "name": "KAIST",
-  "urls": [
-   "https://www.kaist.ac.kr/kr/html/footer/0814.html?mode=L&GotoPage=1",
-   "https://www.kaist.ac.kr/kr/html/footer/0814.html?mode=L&GotoPage=2"
-  ],
-  "check_detail": true
- },
- {
-  "name": "한남대학교",
-  "urls": [
-   "https://hannam.ac.kr/kor/community/community_01_1.html?pPageNo=1&pRowCount=30",
-   "https://hannam.ac.kr/kor/community/community_01_1.html?pPageNo=2&pRowCount=30"
-  ],
-  "check_detail": true
- },
- {
-  "name": "우송대학교",
-  "urls": [
-   "https://www.wsu.ac.kr/board/index.jsp?code=community0101"
-  ],
-  "check_detail": true
- },
- {
-  "name": "충남대 문헌정보학과(사서 공고 모음)",
-  "urls": [
-   "https://lis.cnu.ac.kr/lis/notice/notice-job.do"
-  ]
- },
- {
-  "name": "정책브리핑 채용정보(나라일터)",
-  "mode": "nationwide",
-  "category": "국공립·공공",
-  "selector": "a[href*='recruitInfoView']",
-  "urls": [
-   "https://www.korea.kr/archive/recruitInfoList.do?srchWord=%EC%82%AC%EC%84%9C&pageIndex=1",
-   "https://www.korea.kr/archive/recruitInfoList.do?srchWord=%EC%82%AC%EC%84%9C&pageIndex=2",
-   "https://www.korea.kr/archive/recruitInfoList.do?srchWord=%EC%82%AC%EC%84%9C&pageIndex=3",
-   "https://www.korea.kr/archive/recruitInfoList.do?srchWord=%EB%8F%84%EC%84%9C%EA%B4%80&pageIndex=1",
-   "https://www.korea.kr/archive/recruitInfoList.do?srchWord=%EB%8F%84%EC%84%9C%EA%B4%80&pageIndex=2"
-  ]
- },
- {
-  "name": "알리오플러스(공공기관)",
-  "mode": "nationwide",
-  "category": "공기업·연구소",
-  "selector": "a[href*='informationRecruitDtl']",
-  "urls": [
-   {
-    "url": "https://www.alioplus.go.kr/news/recruitList.do",
-    "data": {
-     "idx": "",
-     "pageNo": "1",
-     "searchStDt": "",
-     "searchEndDt": "",
-     "searchCont": "사서"
-    }
-   },
-   {
-    "url": "https://www.alioplus.go.kr/news/recruitList.do",
-    "data": {
-     "idx": "",
-     "pageNo": "2",
-     "searchStDt": "",
-     "searchEndDt": "",
-     "searchCont": "사서"
-    }
-   },
-   {
-    "url": "https://www.alioplus.go.kr/news/recruitList.do",
-    "data": {
-     "idx": "",
-     "pageNo": "1",
-     "searchStDt": "",
-     "searchEndDt": "",
-     "searchCont": "도서관"
-    }
-   },
-   {
-    "url": "https://www.alioplus.go.kr/news/recruitList.do",
-    "data": {
-     "idx": "",
-     "pageNo": "2",
-     "searchStDt": "",
-     "searchEndDt": "",
-     "searchCont": "도서관"
-    }
-   },
-   {
-    "url": "https://www.alioplus.go.kr/news/recruitList.do",
-    "data": {
-     "idx": "",
-     "pageNo": "1",
-     "searchStDt": "",
-     "searchEndDt": "",
-     "searchCont": "문헌정보"
-    }
-   }
-  ],
-  "detail_deadline": true
- },
- {
-  "name": "사서잡",
-  "mode": "nationwide",
-  "category": "사서잡",
-  "selector": "a[href*='bo_table=guin']",
-  "urls": [
-   "https://www.xn--hz2b19jvj93s.com/bbs/board.php?bo_table=guin",
-   "https://www.xn--hz2b19jvj93s.com/bbs/board.php?bo_table=guin&page=2"
-  ]
- },
- {
-  "name": "알리오플러스(정출연·연구소 행정직)",
-  "mode": "nationwide",
-  "category": "정출연·연구소",
-  "selector": "a[href*='informationRecruitDtl']",
-  "org_pat": "연구원|연구소|연구회|연구재단|과학기술|연구개발|연구기관",
-  "urls": [
-   {
-    "url": "https://www.alioplus.go.kr/news/recruitList.do",
-    "data": {
-     "idx": "",
-     "pageNo": "1",
-     "searchStDt": "",
-     "searchEndDt": "",
-     "searchCont": "연구원"
-    }
-   },
-   {
-    "url": "https://www.alioplus.go.kr/news/recruitList.do",
-    "data": {
-     "idx": "",
-     "pageNo": "2",
-     "searchStDt": "",
-     "searchEndDt": "",
-     "searchCont": "연구원"
-    }
-   },
-   {
-    "url": "https://www.alioplus.go.kr/news/recruitList.do",
-    "data": {
-     "idx": "",
-     "pageNo": "3",
-     "searchStDt": "",
-     "searchEndDt": "",
-     "searchCont": "연구원"
-    }
-   },
-   {
-    "url": "https://www.alioplus.go.kr/news/recruitList.do",
-    "data": {
-     "idx": "",
-     "pageNo": "4",
-     "searchStDt": "",
-     "searchEndDt": "",
-     "searchCont": "연구원"
-    }
-   },
-   {
-    "url": "https://www.alioplus.go.kr/news/recruitList.do",
-    "data": {
-     "idx": "",
-     "pageNo": "1",
-     "searchStDt": "",
-     "searchEndDt": "",
-     "searchCont": "연구소"
-    }
-   },
-   {
-    "url": "https://www.alioplus.go.kr/news/recruitList.do",
-    "data": {
-     "idx": "",
-     "pageNo": "2",
-     "searchStDt": "",
-     "searchEndDt": "",
-     "searchCont": "연구소"
-    }
-   },
-   {
-    "url": "https://www.alioplus.go.kr/news/recruitList.do",
-    "data": {
-     "idx": "",
-     "pageNo": "3",
-     "searchStDt": "",
-     "searchEndDt": "",
-     "searchCont": "연구소"
-    }
-   },
-   {
-    "url": "https://www.alioplus.go.kr/news/recruitList.do",
-    "data": {
-     "idx": "",
-     "pageNo": "4",
-     "searchStDt": "",
-     "searchEndDt": "",
-     "searchCont": "연구소"
-    }
-   },
-   {
-    "url": "https://www.alioplus.go.kr/news/recruitList.do",
-    "data": {
-     "idx": "",
-     "pageNo": "1",
-     "searchStDt": "",
-     "searchEndDt": "",
-     "searchCont": "연구회"
-    }
-   },
-   {
-    "url": "https://www.alioplus.go.kr/news/recruitList.do",
-    "data": {
-     "idx": "",
-     "pageNo": "2",
-     "searchStDt": "",
-     "searchEndDt": "",
-     "searchCont": "연구회"
-    }
-   },
-   {
-    "url": "https://www.alioplus.go.kr/news/recruitList.do",
-    "data": {
-     "idx": "",
-     "pageNo": "1",
-     "searchStDt": "",
-     "searchEndDt": "",
-     "searchCont": "과학기술"
-    }
-   },
-   {
-    "url": "https://www.alioplus.go.kr/news/recruitList.do",
-    "data": {
-     "idx": "",
-     "pageNo": "2",
-     "searchStDt": "",
-     "searchEndDt": "",
-     "searchCont": "과학기술"
-    }
-   },
-   {
-    "url": "https://www.alioplus.go.kr/news/recruitList.do",
-    "data": {
-     "idx": "",
-     "pageNo": "3",
-     "searchStDt": "",
-     "searchEndDt": "",
-     "searchCont": "과학기술"
-    }
-   },
-   {
-    "url": "https://www.alioplus.go.kr/news/recruitList.do",
-    "data": {
-     "idx": "",
-     "pageNo": "1",
-     "searchStDt": "",
-     "searchEndDt": "",
-     "searchCont": "행정"
-    }
-   },
-   {
-    "url": "https://www.alioplus.go.kr/news/recruitList.do",
-    "data": {
-     "idx": "",
-     "pageNo": "2",
-     "searchStDt": "",
-     "searchEndDt": "",
-     "searchCont": "행정"
-    }
-   },
-   {
-    "url": "https://www.alioplus.go.kr/news/recruitList.do",
-    "data": {
-     "idx": "",
-     "pageNo": "3",
-     "searchStDt": "",
-     "searchEndDt": "",
-     "searchCont": "행정"
-    }
-   },
-   {
-    "url": "https://www.alioplus.go.kr/news/recruitList.do",
-    "data": {
-     "idx": "",
-     "pageNo": "4",
-     "searchStDt": "",
-     "searchEndDt": "",
-     "searchCont": "행정"
-    }
-   },
-   {
-    "url": "https://www.alioplus.go.kr/news/recruitList.do",
-    "data": {
-     "idx": "",
-     "pageNo": "1",
-     "searchStDt": "",
-     "searchEndDt": "",
-     "searchCont": "연구재단"
-    }
-   }
-  ],
-  "detail_deadline": true
- },
- {
-  "name": "NST 출연연 통합 채용공고",
-  "mode": "nationwide",
-  "category": "정출연·연구소",
-  "selector": "a[href*='selectBbsNttView']",
-  "org_pat": ".",
-  "urls": [
-   "https://www.nst.re.kr/www/selectBbsNttList.do?bbsNo=19&key=61&pageIndex=1",
-   "https://www.nst.re.kr/www/selectBbsNttList.do?bbsNo=19&key=61&pageIndex=2",
-   "https://www.nst.re.kr/www/selectBbsNttList.do?bbsNo=19&key=61&pageIndex=3",
-   "https://www.nst.re.kr/www/selectBbsNttList.do?bbsNo=19&key=61&pageIndex=4",
-   "https://www.nst.re.kr/www/selectBbsNttList.do?bbsNo=19&key=61&pageIndex=5",
-   "https://www.nst.re.kr/www/selectBbsNttList.do?bbsNo=19&key=61&pageIndex=6"
-  ]
- },
- {
-  "name": "숙명여대 문헌정보학과 취업정보(전국 사립대·공공도서관)",
-  "mode": "nationwide",
-  "category": "대학",
-  "org_from_title": true,
-  "selector": "a[href*='artclView']",
-  "urls": [
-   {
-    "url": "https://lis.sookmyung.ac.kr/bbs/lis/888/artclList.do",
-    "data": {
-     "layout": "pYKMe4qv0RUR5ls6mXpBoA==",
-     "page": "1",
-     "srchColumn": "",
-     "srchWrd": "",
-     "bbsClSeq": "",
-     "bbsOpenWrdSeq": "",
-     "rgsBgndeStr": "",
-     "rgsEnddeStr": "",
-     "isViewMine": "false"
-    }
-   },
-   {
-    "url": "https://lis.sookmyung.ac.kr/bbs/lis/888/artclList.do",
-    "data": {
-     "layout": "pYKMe4qv0RUR5ls6mXpBoA==",
-     "page": "2",
-     "srchColumn": "",
-     "srchWrd": "",
-     "bbsClSeq": "",
-     "bbsOpenWrdSeq": "",
-     "rgsBgndeStr": "",
-     "rgsEnddeStr": "",
-     "isViewMine": "false"
-    }
-   },
-   {
-    "url": "https://lis.sookmyung.ac.kr/bbs/lis/888/artclList.do",
-    "data": {
-     "layout": "pYKMe4qv0RUR5ls6mXpBoA==",
-     "page": "3",
-     "srchColumn": "",
-     "srchWrd": "",
-     "bbsClSeq": "",
-     "bbsOpenWrdSeq": "",
-     "rgsBgndeStr": "",
-     "rgsEnddeStr": "",
-     "isViewMine": "false"
-    }
-   }
-  ]
- }
+  {
+    "name": "배재대학교",
+    "urls": [
+      "https://invite.pcu.ac.kr/JB01.do?method=jb0101"
+    ],
+    "title_from_row": true
+  },
+  {
+    "name": "목원대학교",
+    "urls": [
+      "https://www.mokwon.ac.kr/kr/html/sub06/0601.html?mode=L&GotoPage=1",
+      "https://www.mokwon.ac.kr/kr/html/sub06/0601.html?mode=L&GotoPage=2",
+      "https://www.mokwon.ac.kr/kr/html/sub06/0604.html?mode=L&GotoPage=1"
+    ],
+    "check_detail": true
+  },
+  {
+    "name": "KAIST",
+    "urls": [
+      "https://www.kaist.ac.kr/kr/html/footer/0814.html?mode=L&GotoPage=1",
+      "https://www.kaist.ac.kr/kr/html/footer/0814.html?mode=L&GotoPage=2"
+    ],
+    "check_detail": true
+  },
+  {
+    "name": "한남대학교",
+    "urls": [
+      "https://hannam.ac.kr/kor/community/community_01_1.html?pPageNo=1&pRowCount=30",
+      "https://hannam.ac.kr/kor/community/community_01_1.html?pPageNo=2&pRowCount=30"
+    ],
+    "check_detail": true
+  },
+  {
+    "name": "우송대학교",
+    "urls": [
+      "https://www.wsu.ac.kr/board/index.jsp?code=community0101"
+    ],
+    "check_detail": true
+  },
+  {
+    "name": "충남대 문헌정보학과(사서 공고 모음)",
+    "urls": [
+      "https://lis.cnu.ac.kr/lis/notice/notice-job.do"
+    ]
+  },
+  {
+    "name": "정책브리핑 채용정보(나라일터)",
+    "mode": "nationwide",
+    "category": "국공립·공공",
+    "selector": "a[href*='recruitInfoView']",
+    "urls": [
+      "https://www.korea.kr/archive/recruitInfoList.do?srchWord=%EC%82%AC%EC%84%9C&pageIndex=1",
+      "https://www.korea.kr/archive/recruitInfoList.do?srchWord=%EC%82%AC%EC%84%9C&pageIndex=2",
+      "https://www.korea.kr/archive/recruitInfoList.do?srchWord=%EC%82%AC%EC%84%9C&pageIndex=3",
+      "https://www.korea.kr/archive/recruitInfoList.do?srchWord=%EB%8F%84%EC%84%9C%EA%B4%80&pageIndex=1",
+      "https://www.korea.kr/archive/recruitInfoList.do?srchWord=%EB%8F%84%EC%84%9C%EA%B4%80&pageIndex=2"
+    ]
+  },
+  {
+    "name": "알리오플러스(공공기관)",
+    "mode": "nationwide",
+    "category": "공기업·연구소",
+    "selector": "a[href*='informationRecruitDtl']",
+    "urls": [
+      {
+        "url": "https://www.alioplus.go.kr/news/recruitList.do",
+        "data": {
+          "idx": "",
+          "pageNo": "1",
+          "searchStDt": "",
+          "searchEndDt": "",
+          "searchCont": "사서"
+        }
+      },
+      {
+        "url": "https://www.alioplus.go.kr/news/recruitList.do",
+        "data": {
+          "idx": "",
+          "pageNo": "2",
+          "searchStDt": "",
+          "searchEndDt": "",
+          "searchCont": "사서"
+        }
+      },
+      {
+        "url": "https://www.alioplus.go.kr/news/recruitList.do",
+        "data": {
+          "idx": "",
+          "pageNo": "1",
+          "searchStDt": "",
+          "searchEndDt": "",
+          "searchCont": "도서관"
+        }
+      },
+      {
+        "url": "https://www.alioplus.go.kr/news/recruitList.do",
+        "data": {
+          "idx": "",
+          "pageNo": "2",
+          "searchStDt": "",
+          "searchEndDt": "",
+          "searchCont": "도서관"
+        }
+      },
+      {
+        "url": "https://www.alioplus.go.kr/news/recruitList.do",
+        "data": {
+          "idx": "",
+          "pageNo": "1",
+          "searchStDt": "",
+          "searchEndDt": "",
+          "searchCont": "문헌정보"
+        }
+      }
+    ],
+    "detail_deadline": true
+  },
+  {
+    "name": "사서잡",
+    "mode": "nationwide",
+    "category": "사서잡",
+    "selector": "a[href*='bo_table=guin']",
+    "urls": [
+      "https://www.xn--hz2b19jvj93s.com/bbs/board.php?bo_table=guin",
+      "https://www.xn--hz2b19jvj93s.com/bbs/board.php?bo_table=guin&page=2"
+    ]
+  },
+  {
+    "name": "알리오플러스(정출연·연구소 행정직)",
+    "mode": "nationwide",
+    "category": "정출연·연구소",
+    "selector": "a[href*='informationRecruitDtl']",
+    "org_pat": "연구원|연구소|연구회|연구재단|과학기술|연구개발|연구기관",
+    "urls": [
+      {
+        "url": "https://www.alioplus.go.kr/news/recruitList.do",
+        "data": {
+          "idx": "",
+          "pageNo": "1",
+          "searchStDt": "",
+          "searchEndDt": "",
+          "searchCont": "연구원"
+        }
+      },
+      {
+        "url": "https://www.alioplus.go.kr/news/recruitList.do",
+        "data": {
+          "idx": "",
+          "pageNo": "2",
+          "searchStDt": "",
+          "searchEndDt": "",
+          "searchCont": "연구원"
+        }
+      },
+      {
+        "url": "https://www.alioplus.go.kr/news/recruitList.do",
+        "data": {
+          "idx": "",
+          "pageNo": "3",
+          "searchStDt": "",
+          "searchEndDt": "",
+          "searchCont": "연구원"
+        }
+      },
+      {
+        "url": "https://www.alioplus.go.kr/news/recruitList.do",
+        "data": {
+          "idx": "",
+          "pageNo": "4",
+          "searchStDt": "",
+          "searchEndDt": "",
+          "searchCont": "연구원"
+        }
+      },
+      {
+        "url": "https://www.alioplus.go.kr/news/recruitList.do",
+        "data": {
+          "idx": "",
+          "pageNo": "1",
+          "searchStDt": "",
+          "searchEndDt": "",
+          "searchCont": "연구소"
+        }
+      },
+      {
+        "url": "https://www.alioplus.go.kr/news/recruitList.do",
+        "data": {
+          "idx": "",
+          "pageNo": "2",
+          "searchStDt": "",
+          "searchEndDt": "",
+          "searchCont": "연구소"
+        }
+      },
+      {
+        "url": "https://www.alioplus.go.kr/news/recruitList.do",
+        "data": {
+          "idx": "",
+          "pageNo": "3",
+          "searchStDt": "",
+          "searchEndDt": "",
+          "searchCont": "연구소"
+        }
+      },
+      {
+        "url": "https://www.alioplus.go.kr/news/recruitList.do",
+        "data": {
+          "idx": "",
+          "pageNo": "4",
+          "searchStDt": "",
+          "searchEndDt": "",
+          "searchCont": "연구소"
+        }
+      },
+      {
+        "url": "https://www.alioplus.go.kr/news/recruitList.do",
+        "data": {
+          "idx": "",
+          "pageNo": "1",
+          "searchStDt": "",
+          "searchEndDt": "",
+          "searchCont": "연구회"
+        }
+      },
+      {
+        "url": "https://www.alioplus.go.kr/news/recruitList.do",
+        "data": {
+          "idx": "",
+          "pageNo": "2",
+          "searchStDt": "",
+          "searchEndDt": "",
+          "searchCont": "연구회"
+        }
+      },
+      {
+        "url": "https://www.alioplus.go.kr/news/recruitList.do",
+        "data": {
+          "idx": "",
+          "pageNo": "1",
+          "searchStDt": "",
+          "searchEndDt": "",
+          "searchCont": "과학기술"
+        }
+      },
+      {
+        "url": "https://www.alioplus.go.kr/news/recruitList.do",
+        "data": {
+          "idx": "",
+          "pageNo": "2",
+          "searchStDt": "",
+          "searchEndDt": "",
+          "searchCont": "과학기술"
+        }
+      },
+      {
+        "url": "https://www.alioplus.go.kr/news/recruitList.do",
+        "data": {
+          "idx": "",
+          "pageNo": "3",
+          "searchStDt": "",
+          "searchEndDt": "",
+          "searchCont": "과학기술"
+        }
+      },
+      {
+        "url": "https://www.alioplus.go.kr/news/recruitList.do",
+        "data": {
+          "idx": "",
+          "pageNo": "1",
+          "searchStDt": "",
+          "searchEndDt": "",
+          "searchCont": "행정"
+        }
+      },
+      {
+        "url": "https://www.alioplus.go.kr/news/recruitList.do",
+        "data": {
+          "idx": "",
+          "pageNo": "2",
+          "searchStDt": "",
+          "searchEndDt": "",
+          "searchCont": "행정"
+        }
+      },
+      {
+        "url": "https://www.alioplus.go.kr/news/recruitList.do",
+        "data": {
+          "idx": "",
+          "pageNo": "3",
+          "searchStDt": "",
+          "searchEndDt": "",
+          "searchCont": "행정"
+        }
+      },
+      {
+        "url": "https://www.alioplus.go.kr/news/recruitList.do",
+        "data": {
+          "idx": "",
+          "pageNo": "4",
+          "searchStDt": "",
+          "searchEndDt": "",
+          "searchCont": "행정"
+        }
+      },
+      {
+        "url": "https://www.alioplus.go.kr/news/recruitList.do",
+        "data": {
+          "idx": "",
+          "pageNo": "1",
+          "searchStDt": "",
+          "searchEndDt": "",
+          "searchCont": "연구재단"
+        }
+      }
+    ],
+    "detail_deadline": true
+  },
+  {
+    "name": "NST 출연연 통합 채용공고",
+    "mode": "nationwide",
+    "category": "정출연·연구소",
+    "selector": "a[href*='selectBbsNttView']",
+    "org_pat": ".",
+    "urls": [
+      "https://www.nst.re.kr/www/selectBbsNttList.do?bbsNo=19&key=61&pageIndex=1",
+      "https://www.nst.re.kr/www/selectBbsNttList.do?bbsNo=19&key=61&pageIndex=2",
+      "https://www.nst.re.kr/www/selectBbsNttList.do?bbsNo=19&key=61&pageIndex=3",
+      "https://www.nst.re.kr/www/selectBbsNttList.do?bbsNo=19&key=61&pageIndex=4",
+      "https://www.nst.re.kr/www/selectBbsNttList.do?bbsNo=19&key=61&pageIndex=5",
+      "https://www.nst.re.kr/www/selectBbsNttList.do?bbsNo=19&key=61&pageIndex=6"
+    ]
+  },
+  {
+    "name": "숙명여대 문헌정보학과 취업정보(전국 사립대·공공도서관)",
+    "mode": "nationwide",
+    "category": "대학",
+    "org_from_title": true,
+    "selector": "a[href*='artclView']",
+    "urls": [
+      {
+        "url": "https://lis.sookmyung.ac.kr/bbs/lis/888/artclList.do",
+        "data": {
+          "layout": "pYKMe4qv0RUR5ls6mXpBoA==",
+          "page": "1",
+          "srchColumn": "",
+          "srchWrd": "",
+          "bbsClSeq": "",
+          "bbsOpenWrdSeq": "",
+          "rgsBgndeStr": "",
+          "rgsEnddeStr": "",
+          "isViewMine": "false"
+        }
+      },
+      {
+        "url": "https://lis.sookmyung.ac.kr/bbs/lis/888/artclList.do",
+        "data": {
+          "layout": "pYKMe4qv0RUR5ls6mXpBoA==",
+          "page": "2",
+          "srchColumn": "",
+          "srchWrd": "",
+          "bbsClSeq": "",
+          "bbsOpenWrdSeq": "",
+          "rgsBgndeStr": "",
+          "rgsEnddeStr": "",
+          "isViewMine": "false"
+        }
+      },
+      {
+        "url": "https://lis.sookmyung.ac.kr/bbs/lis/888/artclList.do",
+        "data": {
+          "layout": "pYKMe4qv0RUR5ls6mXpBoA==",
+          "page": "3",
+          "srchColumn": "",
+          "srchWrd": "",
+          "bbsClSeq": "",
+          "bbsOpenWrdSeq": "",
+          "rgsBgndeStr": "",
+          "rgsEnddeStr": "",
+          "isViewMine": "false"
+        }
+      }
+    ]
+  },
+  {
+    "name": "건국대 문헌정보학과 취업공고(전국 대학·도서관)",
+    "mode": "nationwide",
+    "category": "대학",
+    "org_from_title": true,
+    "urls": [
+      {
+        "url": "https://lis.kku.ac.kr/ajax/FR_SVC/BBSViewList2.do",
+        "json_list": "https://lis.kku.ac.kr/cms/FR_CON/BoardView.do?SITE_NO=62&BOARD_SEQ=10&MENU_ID=370&BBS_SEQ={id}",
+        "data": {
+          "pageNo": "1",
+          "pagePerCnt": "30",
+          "MENU_ID": "370",
+          "SITE_NO": "62",
+          "BOARD_SEQ": "10",
+          "BOARD_TYPE": "C0301",
+          "SEARCH_FLD": "SUBJECT"
+        }
+      },
+      {
+        "url": "https://lis.kku.ac.kr/ajax/FR_SVC/BBSViewList2.do",
+        "json_list": "https://lis.kku.ac.kr/cms/FR_CON/BoardView.do?SITE_NO=62&BOARD_SEQ=10&MENU_ID=370&BBS_SEQ={id}",
+        "data": {
+          "pageNo": "2",
+          "pagePerCnt": "30",
+          "MENU_ID": "370",
+          "SITE_NO": "62",
+          "BOARD_SEQ": "10",
+          "BOARD_TYPE": "C0301",
+          "SEARCH_FLD": "SUBJECT"
+        }
+      }
+    ]
+  }
 ]
