@@ -229,6 +229,91 @@ def disabled_only(t):
     return "장애인" in t and not DIS_MIX.search(t)
 
 
+DL_KEY = re.compile(r"(접수|모집|공고|지원|마감|원서|서류)[^~]{0,30}?~\s*(?:(20\d{2})\s*[.\-/년]\s*)?(\d{1,2})\s*[.\-/월]\s*(\d{1,2})")
+DL_END = re.compile(r"마감(?:일|일시)?\s*[:：]?\s*(20\d{2})\s*[.\-/년]\s*(\d{1,2})\s*[.\-/월]\s*(\d{1,2})")
+_tried = set()
+_dl_budget2 = [120]
+
+
+def deadline_from_text(txt, posted):
+    """공고 본문에서 접수 마감일(YYYY-MM-DD) 추출. 못 찾으면 빈 문자열."""
+    txt = " ".join(txt.split())
+    try:
+        base = datetime.date.fromisoformat(posted) if posted else None
+    except ValueError:
+        base = None
+    cands = []
+    for m in DL_KEY.finditer(txt):
+        try:
+            y = int(m[2]) if m[2] else (base.year if base else datetime.date.today().year)
+            d = datetime.date(y, int(m[3]), int(m[4]))
+            if not m[2] and base and d < base - datetime.timedelta(days=30):
+                d = datetime.date(y + 1, int(m[3]), int(m[4]))
+        except ValueError:
+            continue
+        cands.append((m.start(), d))
+    for m in DL_END.finditer(txt):
+        try:
+            cands.append((m.start(), datetime.date(int(m[1]), int(m[2]), int(m[3]))))
+        except ValueError:
+            pass
+    if base:
+        cands = [c for c in cands if base - datetime.timedelta(days=5) <= c[1] <= base + datetime.timedelta(days=150)]
+    return min(cands)[1].isoformat() if cands else ""
+
+
+def fill_deadlines(jobs):
+    """마감일이 비어 있는 공고는 상세 페이지를 열어 마감일을 채운다(한 번 시도한 건 다시 안 열음)."""
+    todo = [j for j in jobs if not j.get("deadline") and not j.get("dl_tried") and j.get("url")]
+    todo.sort(key=lambda j: j["date"] or j["first_seen"], reverse=True)
+    for j in todo:
+        if _dl_budget2[0] <= 0:
+            break
+        _dl_budget2[0] -= 1
+        try:
+            txt = BeautifulSoup(fetch(j["url"]), "html.parser").get_text(" ")
+            j["deadline"] = deadline_from_text(txt, j["date"] or j["first_seen"])
+            j["dl_tried"] = True
+        except Exception:
+            pass   # 접속 실패는 다음에 다시 시도
+
+
+ORG_STRIP = re.compile(r"\(주\)|㈜|\s|한국|학교")
+
+
+def dedupe(rows):
+    """같은 공고가 여러 출처에서 들어오면 하나로 합친다(마감일이 있는 쪽을 대표로)."""
+    out, toks = [], []
+    for j in rows:
+        t = norm_title(j["title"])
+        o = ORG_STRIP.sub("", j["school"])
+        hit = None
+        for i, k in enumerate(out):
+            if not t or not toks[i] or abs(len(t) - len(toks[i])) > 3:
+                continue
+            jac = len(t & toks[i]) / len(t | toks[i])
+            ko = ORG_STRIP.sub("", k["school"])
+            same_org = bool(o and ko and (o in ko or ko in o))
+            if (jac >= 0.7 and same_org) or jac >= 0.85:
+                hit = i
+                break
+        if hit is None:
+            out.append(j)
+            toks.append(t)
+            continue
+        k = out[hit]
+        if j.get("deadline") and not k.get("deadline"):
+            j["also"] = k.get("also", []) + [k["url"]]
+            if k.get("closed") and not j.get("closed"):
+                j["closed"] = k["closed"]
+            out[hit] = j
+        else:
+            k.setdefault("also", []).append(j["url"])
+            if j.get("closed") and not k.get("closed"):
+                k["closed"] = j["closed"]
+    return out
+
+
 def norm_title(t):
     return set(re.findall(r"[0-9A-Za-z가-힣]+", CLOSE_WORDS.sub(" ", t)))
 
@@ -276,6 +361,10 @@ def main():
                 it["first_seen"] = old.get(key, {}).get("first_seen", today)
                 if old.get(key, {}).get("closed"):
                     it["closed"] = old[key]["closed"]
+                if old.get(key, {}).get("dl_tried"):
+                    it["dl_tried"] = True
+                    if not it.get("deadline") and old[key].get("deadline"):
+                        it["deadline"] = old[key]["deadline"]
                 jobs[key] = it
         except Exception as e:
             errors.append(f"{src['name']}: {str(e)[:160]}")
@@ -288,8 +377,11 @@ def main():
         if j.get("deadline") and j["deadline"] < (now.date() - datetime.timedelta(days=7)).isoformat():
             return False   # 마감 7일 지난 공고는 숨김
         return (now.date() - datetime.date.fromisoformat(d)).days <= MAX_AGE_DAYS
-    result = sorted((j for j in mark_closed(jobs) if fresh(j) and not disabled_only(j["title"])),
-                    key=lambda j: (j["date"] or j["first_seen"]), reverse=True)
+    live = [j for j in mark_closed(jobs) if fresh(j) and not disabled_only(j["title"])]
+    fill_deadlines(live)
+    live = [j for j in live if fresh(j)]
+    live.sort(key=lambda j: (j["date"] or j["first_seen"]), reverse=True)
+    result = dedupe(live)
     json.dump({"v": VERSION, "updated": now.strftime("%Y-%m-%d %H:%M KST"),
                "errors": errors, "jobs": result},
               open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
