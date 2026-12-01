@@ -37,6 +37,8 @@ MAX_DETAIL = 25
 TIMEOUT = 20
 _cache = {}
 _dead_hosts = set()
+_dl_cache = {}      # url -> 이전에 찾은 마감일
+_dl_budget = [60]  # 한 번 실행에서 상세페이지를 열어볼 최대 횟수
 
 
 def fetch(url, data=None):
@@ -187,10 +189,22 @@ def crawl_nationwide(src):
                     continue
             elif not N_PAT.search(title) or not N_REC.search(title) or any(x in title for x in N_EXCLUDE):
                 continue
+            dl = find_deadline(title, row_text, find_date(row_text))
+            if not dl and src.get("detail_deadline"):
+                full = urljoin(url, href)
+                dl = _dl_cache.get(full, "")
+                if not dl and _dl_budget[0] > 0:
+                    _dl_budget[0] -= 1
+                    try:
+                        txt = BeautifulSoup(fetch(full), "html.parser").get_text(" ")
+                        mm = re.search(r"공고기간\s*\d{4}[.\-]\d{2}[.\-]\d{2}\s*~\s*(\d{4})[.\-](\d{2})[.\-](\d{2})", txt)
+                        if mm:
+                            dl = f"{mm[1]}-{mm[2]}-{mm[3]}"
+                    except Exception:
+                        pass
             items.append({"school": org or src["name"], "category": src.get("category", "기타"),
                           "title": title, "url": urljoin(url, href),
-                          "date": find_date(row_text), "reason": "전국",
-                          "deadline": find_deadline(title, row_text, find_date(row_text))})
+                          "date": find_date(row_text), "reason": "전국", "deadline": dl})
     return items
 
 
@@ -201,6 +215,7 @@ def main():
         for j in prev["jobs"]:
             j["title"] = re.sub(r"D-\d+\s*", "", j["title"])
         old = {j["school"] + j["title"] + j["date"]: j for j in prev["jobs"]} if prev.get("v") == VERSION else {}
+        _dl_cache.update({j["url"]: j["deadline"] for j in prev["jobs"] if j.get("deadline")})
     except Exception:
         old = {}
     now = datetime.datetime.now(KST)
