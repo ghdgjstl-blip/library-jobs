@@ -113,7 +113,8 @@
      "searchCont": "문헌정보"
     }
    }
-  ]
+  ],
+  "detail_deadline": true
  },
  {
   "name": "사서잡",
@@ -312,7 +313,8 @@
      "searchCont": "연구재단"
     }
    }
-  ]
+  ],
+  "detail_deadline": true
  },
  {
   "name": "NST 출연연 통합 채용공고",
