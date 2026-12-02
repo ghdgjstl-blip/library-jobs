@@ -501,7 +501,7 @@ def main():
         except Exception as e:
             errors.append(f"{src['name']}: {str(e)[:160]}")
     for k, v in old.items():
-        if k not in jobs and not re.search(r"NCS|HISTORY|^채용정보$|^(?:GISTian|공지|채용공고|취업정보|공지사항|취업상담신청|인쇄|기타|알림마당|발전기금|모바일.*메뉴.*|전체 메뉴 닫기)$", v["title"]) and (now.date() - datetime.date.fromisoformat(v["first_seen"])).days <= 30:
+        if k not in jobs and not (v.get("category") == "공기업" and re.search(r"지킴이|순찰|노무원|환경관리|현장관리|휴게소|경륜|경정|투표권|전문경력|본부장", v["title"])) and not re.search(r"NCS|HISTORY|^채용정보$|^(?:GISTian|공지|채용공고|취업정보|공지사항|취업상담신청|인쇄|기타|알림마당|발전기금|모바일.*메뉴.*|전체 메뉴 닫기)$", v["title"]) and (now.date() - datetime.date.fromisoformat(v["first_seen"])).days <= 30:
             jobs[k] = v
 
     def fresh(j):
