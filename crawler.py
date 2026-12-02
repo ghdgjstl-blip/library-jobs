@@ -31,7 +31,7 @@ N_EXCLUDE = ["교원", "교사", "강사", "방호", "미화", "경비", "조리
 ADM = re.compile(r"행정|사무직|사무원|사무보조|사무행정|경영지원|일반직|지원직|총무|인사|회계|재무|홍보|사서")
 GEN = re.compile(r"직원|공개채용|정규직|계약직|신입|기간제|인턴")
 RES = re.compile(r"연구직|연구위원|박사|[Pp]ost|[Dd]oc|연수|연구인력|연구보조|전문연구|연구단|연구클러스터|연구원\s*(채용|모집)|\(연구원|연구원\)|인턴연구원|연구인턴|전문원|연구기술|연구교원|연구교수")
-IRR = re.compile(r"교원|교수|초빙|임용|변호사|노무사|자문|간호|의료|병원|약사|방사선|시설|기계직|전기직|경비|방호|미화|조리|급식|운전|영양|입찰|위탁|용역|NCS|HISTORY|^채용정보$|필독|친인척")
+IRR = re.compile(r"교원|교수|초빙|임용|변호사|노무사|자문|간호|의료|병원|약사|방사선|시설|기계직|전기직|경비|방호|미화|조리|급식|운전|영양|입찰|위탁|용역|NCS|HISTORY|^채용정보$|필독|친인척|운동지도|운동지원")
 R_EXCLUDE = ["입찰", "합격", "발표", "결과", "용역", "방호", "미화", "경비", "조리", "급식", "운전원"]
 
 OUT = "docs/jobs.json"
@@ -189,7 +189,8 @@ def crawl_nationwide(src):
         seen = set()
         for a in soup.select(src.get("selector", "a")):
             href = a.get("href", "")
-            title = " ".join(a.get_text(" ", strip=True).split())
+            tt = a.select_one(".tit")
+            title = " ".join((tt or a).get_text(" ", strip=True).split())
             if not title or not href or href.startswith(("javascript", "#")):
                 continue
             row = a.find_parent(["li", "tr"]) or a.parent
@@ -236,7 +237,8 @@ def crawl_nationwide(src):
                             dl = f"{mm[1]}-{mm[2]}-{mm[3]}"
                     except Exception:
                         pass
-            items.append({"school": org or src["name"], "category": src.get("category", "기타"),
+            items.append({"school": org or src["name"],
+                          "category": ("국공립·공공" if src.get("category") == "대학" and not re.search(r"대학|학교|교육|학원|과학기술원", org or "") else src.get("category", "기타")),
                           "title": title, "url": urljoin(url, href),
                           "date": find_date(row_text), "reason": "전국", "deadline": dl})
     return items
@@ -504,6 +506,10 @@ def main():
     fill_deadlines(live)
     live = [j for j in live if fresh(j)]
     live.sort(key=lambda j: (j["date"] or j["first_seen"]), reverse=True)
+    for j in live:
+        # 제목 끝에 붙은 "2026.12.02 / 기관명", 접수기간 날짜 꼬리표를 정리
+        j["title"] = re.sub(r"\s*\d{4}[.\-]\d{2}[.\-]\d{2}\s*/.*$", "", j["title"]).strip()
+        j["title"] = re.sub(r"\s*·\s*20\d{2}[-.]\d{2}[-.]\d{2}.*$", "", j["title"], flags=re.S).strip()
     result = dedupe(live)
     for j in result:
         if j.get("link"):
