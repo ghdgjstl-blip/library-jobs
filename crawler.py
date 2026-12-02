@@ -472,7 +472,7 @@ def main():
         except Exception as e:
             errors.append(f"{src['name']}: {str(e)[:160]}")
     for k, v in old.items():
-        if k not in jobs and (now.date() - datetime.date.fromisoformat(v["first_seen"])).days <= 30:
+        if k not in jobs and not re.search(r"NCS|HISTORY|^채용정보$", v["title"]) and (now.date() - datetime.date.fromisoformat(v["first_seen"])).days <= 30:
             jobs[k] = v
 
     def fresh(j):
