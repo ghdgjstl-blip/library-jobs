@@ -21,7 +21,8 @@
       "https://www.kaist.ac.kr/kr/html/footer/0814.html?mode=L&GotoPage=1",
       "https://www.kaist.ac.kr/kr/html/footer/0814.html?mode=L&GotoPage=2"
     ],
-    "non_research": true
+    "non_research": true,
+    "category": "과기원"
   },
   {
     "name": "한남대학교",
@@ -414,6 +415,34 @@
           "SEARCH_FLD": "SUBJECT"
         }
       }
+    ]
+  },
+  {
+    "name": "DGIST(대구경북과학기술원)",
+    "category": "과기원",
+    "non_research": true,
+    "onclick_url": "https://www.dgist.ac.kr/bbs/BBSMSTR_000000000252/view.do?nttId={id}",
+    "urls": [
+      "https://www.dgist.ac.kr/bbs/BBSMSTR_000000000252/list.do",
+      "https://www.dgist.ac.kr/bbs/BBSMSTR_000000000252/list.do?pageIndex=2"
+    ]
+  },
+  {
+    "name": "GIST(광주과학기술원)",
+    "category": "과기원",
+    "non_research": true,
+    "urls": [
+      "https://www.gist.ac.kr/kr/html/sub06/060103.html?mode=L&GotoPage=1",
+      "https://www.gist.ac.kr/kr/html/sub06/060103.html?mode=L&GotoPage=2"
+    ]
+  },
+  {
+    "name": "UNIST(울산과학기술원)",
+    "category": "과기원",
+    "non_research": true,
+    "urls": [
+      "https://www.unist.ac.kr/unist/etc/notification/employment.do?mode=list&article.offset=0&articleLimit=30",
+      "https://www.unist.ac.kr/unist/etc/notification/employment.do?mode=list&article.offset=30&articleLimit=30"
     ]
   }
 ]
