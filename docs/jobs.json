@@ -1,14 +1,42 @@
 {
   "v": 3,
-  "updated": "2026-12-02 23:26 KST",
+  "updated": "2026-12-02 23:40 KST",
   "errors": [
     "목원대학교: 403 Client Error: Forbidden for url: https://www.mokwon.ac.kr/kr/html/sub06/0601.html?mode=L&GotoPage=1",
     "충남대 문헌정보학과(사서 공고 모음): HTTPSConnectionPool(host='lis.cnu.ac.kr', port=443): Read timed out. (read timeout=20)",
-    "정책브리핑 채용정보(나라일터): ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
-    "알리오플러스(공공기관): HTTPSConnectionPool(host='www.alioplus.go.kr', port=443): Read timed out. (read timeout=20)",
-    "알리오플러스(정출연·연구소 행정직): www.alioplus.go.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)"
+    "DGIST(대구경북과학기술원): ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
   ],
   "jobs": [
+    {
+      "school": "한국환경연구원",
+      "category": "정출연·연구소",
+      "title": "[한국환경연구원] 2026년 제18차 인턴직 채용공고 2026.12.02 / 한국환경연구원",
+      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307737",
+      "date": "2026-12-02",
+      "reason": "전국",
+      "deadline": "2026-12-17",
+      "first_seen": "2026-12-02",
+      "link": "https://kei.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=274315",
+      "info": {
+        "type": "인턴"
+      },
+      "dl_tried": 5
+    },
+    {
+      "school": "한국과학기술기획평가원",
+      "category": "정출연·연구소",
+      "title": "제2027-1회 한국과학기술기획평가원 정규직 공개채용 2026.12.02 / 한국과학기술기획평가원",
+      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307695",
+      "date": "2026-12-02",
+      "reason": "전국",
+      "deadline": "2026-12-17",
+      "first_seen": "2026-12-02",
+      "link": "https://www.kistep.re.kr/board.es?mid=a10405020000&bid=0026&list_no=94938&act=view",
+      "info": {
+        "type": "정규직"
+      },
+      "dl_tried": 5
+    },
     {
       "school": "한국에너지기술연구원",
       "category": "정출연·연구소",
@@ -34,41 +62,250 @@
       "deadline": "",
       "first_seen": "2026-12-02",
       "dl_tried": 5,
-      "link": "https://www.kims.re.kr/v17/bbx/board.php?bx_table=03_05&amp;wr_id=658",
       "info": {
         "type": "정규직"
-      }
+      },
+      "link": "https://www.kims.re.kr/v17/bbx/board.php?bx_table=03_05&amp;wr_id=658"
     },
     {
-      "school": "KAIST",
-      "title": "국가직무능력표준 NCS를 활용한 채용 도입 및 직무기술서 공지",
-      "url": "https://www.kaist.ac.kr/kr/html/footer/0814.html?mode=V&no=00105ad76330a1e67ed8f11405a27187&GotoPage=1",
+      "school": "GIST(광주과학기술원)",
+      "title": "GISTian",
+      "url": "https://www.gist.ac.kr/kr/html/sub06/060101.html",
       "date": "",
       "reason": "목록",
-      "deadline": "",
-      "category": "대학",
+      "deadline": "2026-12-13",
+      "category": "과기원",
       "first_seen": "2026-12-02",
       "dl_tried": 5
     },
     {
-      "school": "KAIST",
-      "title": "KAIST HISTORY",
-      "url": "https://www.kaist.ac.kr/site/history/",
+      "school": "GIST(광주과학기술원)",
+      "title": "공지",
+      "url": "https://www.gist.ac.kr/kr/html/sub06/060101.html",
       "date": "",
       "reason": "목록",
-      "deadline": "",
-      "category": "대학",
+      "deadline": "2026-12-13",
+      "category": "과기원",
       "first_seen": "2026-12-02",
       "dl_tried": 5
     },
     {
-      "school": "KAIST",
-      "title": "채용정보",
-      "url": "https://career.kaist.ac.kr",
+      "school": "GIST(광주과학기술원)",
+      "title": "채용공고",
+      "url": "https://www.gist.ac.kr/kr/html/sub06/060103.html",
       "date": "",
       "reason": "목록",
       "deadline": "",
-      "category": "대학",
+      "category": "과기원",
+      "first_seen": "2026-12-02",
+      "dl_tried": 5
+    },
+    {
+      "school": "GIST(광주과학기술원)",
+      "title": "취업정보",
+      "url": "https://www.gist.ac.kr/kr/html/sub06/061201.html",
+      "date": "",
+      "reason": "목록",
+      "deadline": "",
+      "category": "과기원",
+      "first_seen": "2026-12-02",
+      "dl_tried": 5
+    },
+    {
+      "school": "GIST(광주과학기술원)",
+      "title": "공지사항",
+      "url": "https://www.gist.ac.kr/kr/html/sub06/060101.html",
+      "date": "",
+      "reason": "목록",
+      "deadline": "2026-12-13",
+      "category": "과기원",
+      "first_seen": "2026-12-02",
+      "dl_tried": 5
+    },
+    {
+      "school": "GIST(광주과학기술원)",
+      "title": "취업상담신청",
+      "url": "https://www.gist.ac.kr/kr/html/sub06/061201.html",
+      "date": "",
+      "reason": "목록",
+      "deadline": "",
+      "category": "과기원",
+      "first_seen": "2026-12-02",
+      "dl_tried": 5
+    },
+    {
+      "school": "GIST(광주과학기술원)",
+      "title": "인쇄",
+      "url": "https://www.gist.ac.kr/kr/html/sub06/060103.html?mode=L&GotoPage=2",
+      "date": "",
+      "reason": "목록",
+      "deadline": "",
+      "category": "과기원",
+      "first_seen": "2026-12-02",
+      "dl_tried": 5
+    },
+    {
+      "school": "GIST(광주과학기술원)",
+      "title": "광주과학기술원 창업진흥센터 연구관리직 채용 공고",
+      "url": "https://www.gist.ac.kr/kr/html/sub06/060103.html?mode=V&no=224911&GotoPage=1",
+      "date": "2026-12-02",
+      "reason": "목록",
+      "deadline": "2026-12-17",
+      "category": "과기원",
+      "first_seen": "2026-12-02",
+      "dl_tried": 5
+    },
+    {
+      "school": "GIST(광주과학기술원)",
+      "title": "광주과학기술원 연구지원팀 행정지원직 채용 공고",
+      "url": "https://www.gist.ac.kr/kr/html/sub06/060103.html?mode=V&no=224908&GotoPage=1",
+      "date": "2026-12-02",
+      "reason": "목록",
+      "deadline": "2026-12-17",
+      "category": "과기원",
+      "first_seen": "2026-12-02",
+      "dl_tried": 5
+    },
+    {
+      "school": "UNIST(울산과학기술원)",
+      "title": "기타",
+      "url": "https://www.unist.ac.kr/unist/etc/notification/notification.do",
+      "date": "",
+      "reason": "목록",
+      "deadline": "",
+      "category": "과기원",
+      "first_seen": "2026-12-02",
+      "dl_tried": 5
+    },
+    {
+      "school": "UNIST(울산과학기술원)",
+      "title": "알림마당",
+      "url": "https://www.unist.ac.kr/unist/etc/notification/notification.do",
+      "date": "",
+      "reason": "목록",
+      "deadline": "",
+      "category": "과기원",
+      "first_seen": "2026-12-02",
+      "dl_tried": 5
+    },
+    {
+      "school": "UNIST(울산과학기술원)",
+      "title": "채용공고",
+      "url": "https://www.unist.ac.kr/unist/etc/notification/employment.do",
+      "date": "",
+      "reason": "목록",
+      "deadline": "",
+      "category": "과기원",
+      "first_seen": "2026-12-02",
+      "dl_tried": 5
+    },
+    {
+      "school": "UNIST(울산과학기술원)",
+      "title": "발전기금",
+      "url": "https://fund.unist.ac.kr/",
+      "date": "",
+      "reason": "목록",
+      "deadline": "",
+      "category": "과기원",
+      "first_seen": "2026-12-02",
+      "dl_tried": 5
+    },
+    {
+      "school": "UNIST(울산과학기술원)",
+      "title": "모바일메뉴 열기",
+      "url": "https://www.unist.ac.kr/unist/etc/notification/employment.do?mode=list&article.offset=30&articleLimit=30",
+      "date": "",
+      "reason": "목록",
+      "deadline": "",
+      "category": "과기원",
+      "first_seen": "2026-12-02",
+      "dl_tried": 5
+    },
+    {
+      "school": "UNIST(울산과학기술원)",
+      "title": "모바일 메뉴 닫기",
+      "url": "https://www.unist.ac.kr/unist/etc/notification/employment.do?mode=list&article.offset=30&articleLimit=30",
+      "date": "",
+      "reason": "목록",
+      "deadline": "",
+      "category": "과기원",
+      "first_seen": "2026-12-02",
+      "dl_tried": 5
+    },
+    {
+      "school": "UNIST(울산과학기술원)",
+      "title": "전체 메뉴 닫기",
+      "url": "https://www.unist.ac.kr/unist/etc/notification/employment.do?mode=list&article.offset=30&articleLimit=30",
+      "date": "",
+      "reason": "목록",
+      "deadline": "",
+      "category": "과기원",
+      "first_seen": "2026-12-02",
+      "dl_tried": 5
+    },
+    {
+      "school": "GIST(광주과학기술원)",
+      "title": "광주과학기술원 인공지능연구소 행정지원직 채용 공고",
+      "url": "https://www.gist.ac.kr/kr/html/sub06/060103.html?mode=V&no=224891&GotoPage=1",
+      "date": "2026-12-01",
+      "reason": "목록",
+      "deadline": "2026-12-16",
+      "category": "과기원",
+      "first_seen": "2026-12-02",
+      "dl_tried": 5
+    },
+    {
+      "school": "GIST(광주과학기술원)",
+      "title": "광주과학기술원 반도체특성화대학원 연구관리직 채용 공고",
+      "url": "https://www.gist.ac.kr/kr/html/sub06/060103.html?mode=V&no=224890&GotoPage=1",
+      "date": "2026-12-01",
+      "reason": "목록",
+      "deadline": "2026-12-16",
+      "category": "과기원",
+      "first_seen": "2026-12-02",
+      "dl_tried": 5
+    },
+    {
+      "school": "GIST(광주과학기술원)",
+      "title": "광주과학기술원 반도체설계아카데미 연구관리직 채용 공고",
+      "url": "https://www.gist.ac.kr/kr/html/sub06/060103.html?mode=V&no=224889&GotoPage=1",
+      "date": "2026-12-01",
+      "reason": "목록",
+      "deadline": "2026-12-16",
+      "category": "과기원",
+      "first_seen": "2026-12-02",
+      "dl_tried": 5
+    },
+    {
+      "school": "GIST(광주과학기술원)",
+      "title": "광주과학기술원 기계로봇공학과 지능형모터 인재 양성 센터 행정지원직 채용 공고",
+      "url": "https://www.gist.ac.kr/kr/html/sub06/060103.html?mode=V&no=224886&GotoPage=1",
+      "date": "2026-12-01",
+      "reason": "목록",
+      "deadline": "2026-12-16",
+      "category": "과기원",
+      "first_seen": "2026-12-02",
+      "dl_tried": 5
+    },
+    {
+      "school": "GIST(광주과학기술원)",
+      "title": "광주과학기술원 기계로봇공학과 4극 3특 연구관리직 채용 공고",
+      "url": "https://www.gist.ac.kr/kr/html/sub06/060103.html?mode=V&no=224885&GotoPage=1",
+      "date": "2026-12-01",
+      "reason": "목록",
+      "deadline": "2026-12-16",
+      "category": "과기원",
+      "first_seen": "2026-12-02",
+      "dl_tried": 5
+    },
+    {
+      "school": "GIST(광주과학기술원)",
+      "title": "광주과학기술원 극미세 초고속 X-선과학 연구센터 연구관리직 채용 공고",
+      "url": "https://www.gist.ac.kr/kr/html/sub06/060103.html?mode=V&no=224883&GotoPage=1",
+      "date": "2026-12-01",
+      "reason": "목록",
+      "deadline": "2026-12-16",
+      "category": "과기원",
       "first_seen": "2026-12-02",
       "dl_tried": 5
     },
@@ -82,10 +319,32 @@
       "deadline": "2026-12-15",
       "first_seen": "2026-12-02",
       "dl_tried": 5,
-      "link": "https://www.kisdi.re.kr/bbs/view.do?key=m2101113056115&bbsSn=115215",
       "info": {
         "type": "계약직"
-      }
+      },
+      "link": "https://www.kisdi.re.kr/bbs/view.do?key=m2101113056115&bbsSn=115215"
+    },
+    {
+      "school": "GIST(광주과학기술원)",
+      "title": "광주과학기술원 AI학과 연구관리직 채용 공고",
+      "url": "https://www.gist.ac.kr/kr/html/sub06/060103.html?mode=V&no=224862&GotoPage=2",
+      "date": "2026-11-30",
+      "reason": "목록",
+      "deadline": "2026-12-15",
+      "category": "과기원",
+      "first_seen": "2026-12-02",
+      "dl_tried": 5
+    },
+    {
+      "school": "UNIST(울산과학기술원)",
+      "title": "2026년 울산과학기술원 제4차 직원 채용 공고",
+      "url": "https://www.unist.ac.kr/unist/etc/notification/employment.do?mode=view&articleNo=312104&article.offset=0&articleLimit=30",
+      "date": "2026-11-30",
+      "reason": "목록",
+      "deadline": "2026-11-30",
+      "category": "과기원",
+      "first_seen": "2026-12-02",
+      "dl_tried": 5
     },
     {
       "school": "충남대 문헌정보학과(사서 공고 모음)",
@@ -144,24 +403,8 @@
       "date": "2026-11-27",
       "reason": "목록",
       "deadline": "2026-12-11",
-      "category": "대학",
+      "category": "과기원",
       "first_seen": "2026-12-02",
-      "dl_tried": 5
-    },
-    {
-      "school": "한국학중앙연구원",
-      "category": "공기업·연구소",
-      "title": "2027년도 한국학중앙연구원 한국학도서관 문헌정보팀 청년인턴 채용 공고 2026.11.27 / 한국학중앙연구원",
-      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307538",
-      "date": "2026-11-27",
-      "reason": "전국",
-      "deadline": "2026-12-11",
-      "first_seen": "2026-11-29",
-      "link": "https://www.aks.ac.kr/cop/bbs/selectBoardArticle.do?nttId=323724&bbsId=BBSMSTR_000000000082",
-      "info": {
-        "type": "인턴",
-        "cert": "사서자격증 필요"
-      },
       "dl_tried": 5
     },
     {
@@ -172,7 +415,11 @@
       "date": "2026-11-27",
       "reason": "전국",
       "deadline": "2026-12-04",
-      "first_seen": "2026-11-29"
+      "first_seen": "2026-11-29",
+      "info": {
+        "type": "기간제"
+      },
+      "dl_tried": 5
     },
     {
       "school": "문화체육관광부 국립중앙도서관 국립세종도서관",
@@ -182,7 +429,27 @@
       "date": "2026-11-27",
       "reason": "전국",
       "deadline": "2026-12-07",
-      "first_seen": "2026-11-29"
+      "first_seen": "2026-11-29",
+      "info": {
+        "type": "공무직"
+      },
+      "dl_tried": 5
+    },
+    {
+      "school": "한국학중앙연구원",
+      "category": "정출연·연구소",
+      "title": "2027년도 한국학중앙연구원 한국학도서관 문헌정보팀 청년인턴 채용 공고 2026.11.27 / 한국학중앙연구원",
+      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307538",
+      "date": "2026-11-27",
+      "reason": "전국",
+      "deadline": "2026-12-11",
+      "first_seen": "2026-11-29",
+      "dl_tried": 5,
+      "info": {
+        "type": "인턴",
+        "cert": "사서자격증 필요"
+      },
+      "link": "https://www.aks.ac.kr/cop/bbs/selectBoardArticle.do?nttId=323724&bbsId=BBSMSTR_000000000082"
     },
     {
       "school": "배재대학교",
@@ -197,6 +464,35 @@
       "info": {
         "type": "계약직"
       }
+    },
+    {
+      "school": "한국체육대학교",
+      "category": "국공립·공공",
+      "title": "한국체육대학교 국가공무원(사서8급) 전입(지방공무원 경력경쟁채용) 희망자 모집 공고",
+      "url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=400789",
+      "date": "2026-11-26",
+      "reason": "전국",
+      "deadline": "2026-12-10",
+      "first_seen": "2026-11-29",
+      "info": {
+        "type": "임기제"
+      },
+      "dl_tried": 5
+    },
+    {
+      "school": "한국환경연구원",
+      "category": "정출연·연구소",
+      "title": "[한국환경연구원] 2026년 제17차 인턴직 채용공고 2026.11.26 / 한국환경연구원",
+      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307510",
+      "date": "2026-11-26",
+      "reason": "전국",
+      "deadline": "2026-12-11",
+      "first_seen": "2026-12-02",
+      "link": "https://kei.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=273701",
+      "info": {
+        "type": "인턴"
+      },
+      "dl_tried": 5
     },
     {
       "school": "한국과학기술연구원",
@@ -244,24 +540,43 @@
       "link": "https://kist.re.kr/ko/notice/employment-announcement.do?mode=view&articleNo=18541&article.offset=0&articleLimit=10"
     },
     {
-      "school": "한국체육대학교",
-      "category": "국공립·공공",
-      "title": "한국체육대학교 국가공무원(사서8급) 전입(지방공무원 경력경쟁채용) 희망자 모집 공고",
-      "url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=400789",
-      "date": "2026-11-26",
-      "reason": "전국",
-      "deadline": "2026-12-10",
-      "first_seen": "2026-11-29"
-    },
-    {
       "school": "KAIST",
       "title": "KAIST 디지털인문사회과학센터 전일제 위촉행정원 모집공고",
       "url": "https://www.kaist.ac.kr/kr/html/footer/0814.html?mode=V&no=67d0138f67b2d02f0eb22f00062392c6&GotoPage=1",
       "date": "2026-11-25",
       "reason": "목록",
       "deadline": "2026-12-08",
-      "category": "대학",
+      "category": "과기원",
       "first_seen": "2026-12-02",
+      "dl_tried": 5
+    },
+    {
+      "school": "서울특별시 용산구",
+      "category": "국공립·공공",
+      "title": "2027년 용산구 공립 작은도서관 기간제근로자(개관시간 연장사서) 채용 공고",
+      "url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=400661",
+      "date": "2026-11-25",
+      "reason": "전국",
+      "deadline": "2026-12-09",
+      "first_seen": "2026-11-29",
+      "info": {
+        "type": "기간제"
+      },
+      "dl_tried": 5
+    },
+    {
+      "school": "정보통신정책연구원",
+      "category": "정출연·연구소",
+      "title": "2026년 청년인턴 공개채용 재공고 2026.11.25 / 정보통신정책연구원",
+      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307456",
+      "date": "2026-11-25",
+      "reason": "전국",
+      "deadline": "2026-12-04",
+      "first_seen": "2026-12-02",
+      "link": "https://www.kisdi.re.kr/bbs/view.do?bbsSn=115212&key=m2101113056115&pageIndex=1&sc=&sw=",
+      "info": {
+        "type": "인턴"
+      },
       "dl_tried": 5
     },
     {
@@ -280,16 +595,6 @@
       "link": "https://www.kriss.re.kr/board.es?mid=a10502020000&bid=0006&list_no=63960&act=view"
     },
     {
-      "school": "서울특별시 용산구",
-      "category": "국공립·공공",
-      "title": "2027년 용산구 공립 작은도서관 기간제근로자(개관시간 연장사서) 채용 공고",
-      "url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=400661",
-      "date": "2026-11-25",
-      "reason": "전국",
-      "deadline": "2026-12-09",
-      "first_seen": "2026-11-29"
-    },
-    {
       "school": "경기도 의왕시",
       "category": "국공립·공공",
       "title": "2027년 의왕시 중앙도서관 자료실 기간제 근로자 채용 공고(사서)",
@@ -297,7 +602,22 @@
       "date": "2026-11-24",
       "reason": "전국",
       "deadline": "2026-12-02",
-      "first_seen": "2026-11-29"
+      "first_seen": "2026-11-29",
+      "info": {
+        "type": "기간제"
+      },
+      "dl_tried": 5
+    },
+    {
+      "school": "GIST(광주과학기술원)",
+      "title": "광주과학기술원 기계로봇공학과 행정지원직(육아휴직대체) 채용 공고",
+      "url": "https://www.gist.ac.kr/kr/html/sub06/060103.html?mode=V&no=224805&GotoPage=2",
+      "date": "2026-11-24",
+      "reason": "목록",
+      "deadline": "2026-12-09",
+      "category": "과기원",
+      "first_seen": "2026-12-02",
+      "dl_tried": 5
     },
     {
       "school": "KAIST",
@@ -306,7 +626,7 @@
       "date": "2026-11-23",
       "reason": "목록",
       "deadline": "2026-12-08",
-      "category": "대학",
+      "category": "과기원",
       "first_seen": "2026-12-02",
       "dl_tried": 5,
       "info": {
@@ -320,12 +640,12 @@
       "date": "2026-11-23",
       "reason": "목록",
       "deadline": "2026-12-08",
-      "category": "대학",
+      "category": "과기원",
       "first_seen": "2026-12-02",
+      "dl_tried": 5,
       "info": {
         "type": "기간제"
-      },
-      "dl_tried": 5
+      }
     },
     {
       "school": "KAIST",
@@ -334,12 +654,71 @@
       "date": "2026-11-23",
       "reason": "목록",
       "deadline": "2026-12-07",
-      "category": "대학",
+      "category": "과기원",
       "first_seen": "2026-12-02",
+      "dl_tried": 5,
+      "info": {
+        "type": "기간제"
+      }
+    },
+    {
+      "school": "국가유산청 국립문화유산연구원 디지털문화유산연구정보팀",
+      "category": "국공립·공공",
+      "title": "2026년 국립문화유산연구원 기간제근로자(사서) 채용 공고",
+      "url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=400367",
+      "date": "2026-11-23",
+      "reason": "전국",
+      "deadline": "2026-11-27",
+      "first_seen": "2026-11-29",
       "info": {
         "type": "기간제"
       },
       "dl_tried": 5
+    },
+    {
+      "school": "국방기술진흥연구소",
+      "category": "정출연·연구소",
+      "title": "(수정) 국방기술진흥연구소 2026년 기간제 정기채용 2026.11.23 / 국방기술진흥연구소",
+      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307372",
+      "date": "2026-11-23",
+      "reason": "전국",
+      "deadline": "2026-12-07",
+      "first_seen": "2026-11-30",
+      "dl_tried": 5,
+      "info": {
+        "type": "기간제"
+      },
+      "link": "https://www.krit.re.kr/"
+    },
+    {
+      "school": "국방기술진흥연구소",
+      "category": "정출연·연구소",
+      "title": "국방기술진흥연구소 2026년 하반기 기간제 정기채용_고경력 전문가 2026.11.23 / 국방기술진흥연구소",
+      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307335",
+      "date": "2026-11-23",
+      "reason": "전국",
+      "deadline": "2026-12-07",
+      "first_seen": "2026-11-30",
+      "dl_tried": 5,
+      "info": {
+        "type": "기간제"
+      },
+      "link": "https://www.krit.re.kr/"
+    },
+    {
+      "school": "국방기술진흥연구소",
+      "category": "정출연·연구소",
+      "title": "국방기술진흥연구소 2026년 하반기 기간제 정기채용_전문자격(변호사, 기록물관리자, 안전관리자) 2026.11.23 / 국방기술진흥연구소",
+      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307334",
+      "date": "2026-11-23",
+      "reason": "전국",
+      "deadline": "2026-12-07",
+      "first_seen": "2026-11-30",
+      "dl_tried": 5,
+      "info": {
+        "type": "기간제"
+      },
+      "link": "https://www.krit.re.kr/"
     },
     {
       "school": "한국원자력연구원",
@@ -357,58 +736,25 @@
       "link": "https://www.kaeri.re.kr/onpenRequestBorad?appId=1&linkId=13202&menuId=MENU00428"
     },
     {
-      "school": "국가유산청 국립문화유산연구원 디지털문화유산연구정보팀",
-      "category": "국공립·공공",
-      "title": "2026년 국립문화유산연구원 기간제근로자(사서) 채용 공고",
-      "url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=400367",
+      "school": "GIST(광주과학기술원)",
+      "title": "광주과학기술원 환경·에너지공학과 탄소에너지시스템 연구실 채용 공고",
+      "url": "https://www.gist.ac.kr/kr/html/sub06/060103.html?mode=V&no=224794&GotoPage=2",
       "date": "2026-11-23",
-      "reason": "전국",
-      "deadline": "2026-11-27",
-      "first_seen": "2026-11-29"
-    },
-    {
-      "school": "국방기술진흥연구소",
-      "category": "정출연·연구소",
-      "title": "(수정) 국방기술진흥연구소 2026년 기간제 정기채용 2026.11.23 / 국방기술진흥연구소",
-      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307372",
-      "date": "2026-11-23",
-      "reason": "전국",
-      "deadline": "2026-12-07",
-      "first_seen": "2026-11-30",
-      "link": "https://www.krit.re.kr/",
-      "info": {
-        "type": "기간제"
-      },
+      "reason": "목록",
+      "deadline": "2026-12-08",
+      "category": "과기원",
+      "first_seen": "2026-12-02",
       "dl_tried": 5
     },
     {
-      "school": "국방기술진흥연구소",
-      "category": "정출연·연구소",
-      "title": "국방기술진흥연구소 2026년 하반기 기간제 정기채용_고경력 전문가 2026.11.23 / 국방기술진흥연구소",
-      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307335",
-      "date": "2026-11-23",
-      "reason": "전국",
-      "deadline": "2026-12-07",
-      "first_seen": "2026-11-30",
-      "link": "https://www.krit.re.kr/",
-      "info": {
-        "type": "기간제"
-      },
-      "dl_tried": 5
-    },
-    {
-      "school": "국방기술진흥연구소",
-      "category": "정출연·연구소",
-      "title": "국방기술진흥연구소 2026년 하반기 기간제 정기채용_전문자격(변호사, 기록물관리자, 안전관리자) 2026.11.23 / 국방기술진흥연구소",
-      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307334",
-      "date": "2026-11-23",
-      "reason": "전국",
-      "deadline": "2026-12-07",
-      "first_seen": "2026-11-30",
-      "link": "https://www.krit.re.kr/",
-      "info": {
-        "type": "기간제"
-      },
+      "school": "GIST(광주과학기술원)",
+      "title": "광주과학기술원 4극3특 호남권 지역자율 R&D사업단 사무국장 채용 공고",
+      "url": "https://www.gist.ac.kr/kr/html/sub06/060103.html?mode=V&no=224744&GotoPage=2",
+      "date": "2026-11-19",
+      "reason": "목록",
+      "deadline": "2026-12-04",
+      "category": "과기원",
+      "first_seen": "2026-12-02",
       "dl_tried": 5
     },
     {
@@ -418,12 +764,27 @@
       "date": "2026-11-18",
       "reason": "목록",
       "deadline": "2026-12-02",
-      "category": "대학",
+      "category": "과기원",
       "first_seen": "2026-12-02",
+      "dl_tried": 5,
       "info": {
         "type": "기간제"
+      }
+    },
+    {
+      "school": "국방과학연구소",
+      "category": "정출연·연구소",
+      "title": "국방과학연구소 '27년 상반기 임용 공개채용 2026.11.18 / 국방과학연구소",
+      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=306990",
+      "date": "2026-11-18",
+      "reason": "전국",
+      "deadline": "2026-12-02",
+      "first_seen": "2026-11-30",
+      "dl_tried": 5,
+      "info": {
+        "type": "무기계약직"
       },
-      "dl_tried": 5
+      "link": "http://add.applyin.co.kr"
     },
     {
       "school": "성북문화재단",
@@ -437,17 +798,47 @@
       "dl_tried": 5
     },
     {
-      "school": "국방과학연구소",
+      "school": "산업연구원",
       "category": "정출연·연구소",
-      "title": "국방과학연구소 '27년 상반기 임용 공개채용 2026.11.18 / 국방과학연구소",
-      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=306990",
-      "date": "2026-11-18",
+      "title": "2026년 제16차 위촉직원 채용공고(휴직대체) 2026.11.17 / 산업연구원",
+      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307145",
+      "date": "2026-11-17",
       "reason": "전국",
       "deadline": "2026-12-02",
       "first_seen": "2026-11-30",
-      "link": "http://add.applyin.co.kr",
+      "dl_tried": 5,
       "info": {
-        "type": "무기계약직"
+        "type": "위촉직"
+      },
+      "link": "https://www.kiet.re.kr/communicate/ntcHireView?ntc_no=10758&skey=&sval=&pg=1&pp=10"
+    },
+    {
+      "school": "한국보건사회연구원",
+      "category": "정출연·연구소",
+      "title": "한국보건사회연구원 계약직 채용 공고(예산관리(보훈제한경쟁) 및 재무회계 분야) 2026.11.17 / 한국보건사회연구원",
+      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307110",
+      "date": "2026-11-17",
+      "reason": "전국",
+      "deadline": "2026-12-02",
+      "first_seen": "2026-11-30",
+      "dl_tried": 5,
+      "info": {
+        "type": "계약직"
+      },
+      "link": "https://kihasa.recruiter.co.kr"
+    },
+    {
+      "school": "에너지경제연구원",
+      "category": "정출연·연구소",
+      "title": "[에너지경제연구원] 공공기관 청년인턴 채용공고(인재개발팀) 2026.11.17 / 에너지경제연구원",
+      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307099",
+      "date": "2026-11-17",
+      "reason": "전국",
+      "deadline": "2026-12-02",
+      "first_seen": "2026-12-02",
+      "link": "https://recruit.keei.re.kr:10443/ext/rec/rec_1010.jsp?ANNC_NO=26111601",
+      "info": {
+        "type": "인턴"
       },
       "dl_tried": 5
     },
@@ -467,34 +858,34 @@
       "link": "https://www.kfe.re.kr/board.es?mid=a10304010000&bid=0013&list_no=19898&act=view"
     },
     {
-      "school": "산업연구원",
+      "school": "한국학중앙연구원",
       "category": "정출연·연구소",
-      "title": "2026년 제16차 위촉직원 채용공고(휴직대체) 2026.11.17 / 산업연구원",
-      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307145",
-      "date": "2026-11-17",
+      "title": "비정규직(휴직 대체인력) 채용 공고 2026.11.16 / 한국학중앙연구원",
+      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307078",
+      "date": "2026-11-16",
       "reason": "전국",
-      "deadline": "2026-12-02",
+      "deadline": "2026-12-01",
       "first_seen": "2026-11-30",
-      "link": "https://www.kiet.re.kr/communicate/ntcHireView?ntc_no=10758&skey=&sval=&pg=1&pp=10",
+      "dl_tried": 5,
       "info": {
-        "type": "위촉직"
+        "type": "정규직"
       },
-      "dl_tried": 5
+      "link": "https://www.aks.ac.kr/cop/bbs/selectBoardArticle.do?nttId=323708&bbsId=BBSMSTR_000000000082"
     },
     {
-      "school": "한국보건사회연구원",
+      "school": "한국행정연구원",
       "category": "정출연·연구소",
-      "title": "한국보건사회연구원 계약직 채용 공고(예산관리(보훈제한경쟁) 및 재무회계 분야) 2026.11.17 / 한국보건사회연구원",
-      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307110",
-      "date": "2026-11-17",
+      "title": "2026년도 제5차 직원 채용공고 2026.11.16 / 한국행정연구원",
+      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307062",
+      "date": "2026-11-16",
       "reason": "전국",
-      "deadline": "2026-12-02",
+      "deadline": "2026-11-30",
       "first_seen": "2026-11-30",
-      "link": "https://kihasa.recruiter.co.kr",
+      "dl_tried": 5,
       "info": {
-        "type": "계약직"
+        "type": "정규직"
       },
-      "dl_tried": 5
+      "link": "https://kipahr.recruiter.co.kr/appsite/company/index"
     },
     {
       "school": "한국지질자원연구원",
@@ -512,34 +903,73 @@
       "link": "https://www.kigam.re.kr/board.es?mid=a10705030000&bid=0029&list_no=65686&act=view"
     },
     {
-      "school": "한국학중앙연구원",
-      "category": "정출연·연구소",
-      "title": "비정규직(휴직 대체인력) 채용 공고 2026.11.16 / 한국학중앙연구원",
-      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307078",
+      "school": "GIST(광주과학기술원)",
+      "title": "광주과학기술원 물리․광과학과 스핀 양자정보 연구실 연구관리직 채용 공고",
+      "url": "https://www.gist.ac.kr/kr/html/sub06/060103.html?mode=V&no=224695&GotoPage=2",
       "date": "2026-11-16",
-      "reason": "전국",
+      "reason": "목록",
       "deadline": "2026-12-01",
-      "first_seen": "2026-11-30",
-      "link": "https://www.aks.ac.kr/cop/bbs/selectBoardArticle.do?nttId=323708&bbsId=BBSMSTR_000000000082",
+      "category": "과기원",
+      "first_seen": "2026-12-02",
+      "dl_tried": 5
+    },
+    {
+      "school": "대구광역시 달서구",
+      "category": "국공립·공공",
+      "title": "대구광역시달서구 지방임기제공무원(특이민원대응 전문관, 사서, 디지털체험교육시설 운영, 보훈회관 운영, 불법주정차 단속, 금연금주 지도단속 분야) 임용시험 공고",
+      "url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=399591",
+      "date": "2026-11-13",
+      "reason": "전국",
+      "deadline": "2026-11-26",
+      "first_seen": "2026-12-02",
       "info": {
-        "type": "정규직"
+        "type": "임기제"
       },
       "dl_tried": 5
     },
     {
-      "school": "한국행정연구원",
-      "category": "정출연·연구소",
-      "title": "2026년도 제5차 직원 채용공고 2026.11.16 / 한국행정연구원",
-      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307062",
-      "date": "2026-11-16",
+      "school": "인천광역시 제물포구",
+      "category": "국공립·공공",
+      "title": "2026년 제6회 인천광역시 제물포구 시간선택제 임기제공무원(사서)임용시험 공고",
+      "url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=399589",
+      "date": "2026-11-13",
       "reason": "전국",
-      "deadline": "2026-11-30",
+      "deadline": "2026-11-26",
+      "first_seen": "2026-11-29",
+      "info": {
+        "type": "임기제"
+      },
+      "dl_tried": 5
+    },
+    {
+      "school": "한국문화관광연구원",
+      "category": "정출연·연구소",
+      "title": "한국문화관광연구원 위촉직원 채용 공고 [2026-42] 2026.11.13 / 한국문화관광연구원",
+      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307009",
+      "date": "2026-11-13",
+      "reason": "전국",
+      "deadline": "2026-11-27",
       "first_seen": "2026-11-30",
       "dl_tried": 5,
-      "link": "https://kipahr.recruiter.co.kr/appsite/company/index",
       "info": {
-        "type": "정규직"
-      }
+        "type": "위촉직"
+      },
+      "link": "https://www.kcti.re.kr/web/board/boardContentsView.do?link_g_topmenu_id=ddae821ae0f44206abfef8bb42bbd86f&link_g_submenu_id=588dd60e4c414d5a9131a2e1db29910e&link_g_homepage=F&board_id=19&contents_id=cd03329f88674be19428571de3de27a6"
+    },
+    {
+      "school": "한국조세재정연구원",
+      "category": "정출연·연구소",
+      "title": "[한국조세재정연구원] 2026년도 제6차 위촉직 직원모집 2026.11.13 / 한국조세재정연구원",
+      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307001",
+      "date": "2026-11-13",
+      "reason": "전국",
+      "deadline": "2026-11-27",
+      "first_seen": "2026-11-30",
+      "dl_tried": 5,
+      "info": {
+        "type": "위촉직"
+      },
+      "link": "https://www.kipf.re.kr/kor/Plaza/Recruitment/kiRecruitment/view.do?cntNo=454"
     },
     {
       "school": "한국생명공학연구원",
@@ -557,53 +987,13 @@
       "link": "https://www.kribb.re.kr/kor/sub03/sub03_01_01_view.jsp?b_idx=35540"
     },
     {
-      "school": "인천광역시 제물포구",
-      "category": "국공립·공공",
-      "title": "2026년 제6회 인천광역시 제물포구 시간선택제 임기제공무원(사서)임용시험 공고",
-      "url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=399589",
-      "date": "2026-11-13",
-      "reason": "전국",
-      "deadline": "2026-11-26",
-      "first_seen": "2026-11-29"
-    },
-    {
-      "school": "한국문화관광연구원",
-      "category": "정출연·연구소",
-      "title": "한국문화관광연구원 위촉직원 채용 공고 [2026-42] 2026.11.13 / 한국문화관광연구원",
-      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307009",
-      "date": "2026-11-13",
-      "reason": "전국",
-      "deadline": "2026-11-27",
-      "first_seen": "2026-11-30",
-      "link": "https://www.kcti.re.kr/web/board/boardContentsView.do?link_g_topmenu_id=ddae821ae0f44206abfef8bb42bbd86f&link_g_submenu_id=588dd60e4c414d5a9131a2e1db29910e&link_g_homepage=F&board_id=19&contents_id=cd03329f88674be19428571de3de27a6",
-      "info": {
-        "type": "위촉직"
-      },
-      "dl_tried": 5
-    },
-    {
-      "school": "한국조세재정연구원",
-      "category": "정출연·연구소",
-      "title": "[한국조세재정연구원] 2026년도 제6차 위촉직 직원모집 2026.11.13 / 한국조세재정연구원",
-      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307001",
-      "date": "2026-11-13",
-      "reason": "전국",
-      "deadline": "2026-11-27",
-      "first_seen": "2026-11-30",
-      "link": "https://www.kipf.re.kr/kor/Plaza/Recruitment/kiRecruitment/view.do?cntNo=454",
-      "info": {
-        "type": "위촉직"
-      },
-      "dl_tried": 5
-    },
-    {
       "school": "KAIST",
       "title": "2026년 하반기 KAIST 일반직(기술직 및 행정직) 채용 공고",
       "url": "https://www.kaist.ac.kr/kr/html/footer/0814.html?mode=V&no=a80ab01d3fc3a57e7009bb238f4c6972&GotoPage=1",
       "date": "2026-11-11",
       "reason": "목록",
       "deadline": "2026-11-26",
-      "category": "대학",
+      "category": "과기원",
       "first_seen": "2026-12-02",
       "dl_tried": 5
     },
@@ -614,8 +1004,27 @@
       "date": "2026-11-11",
       "reason": "목록",
       "deadline": "2026-11-25",
-      "category": "대학",
-      "first_seen": "2026-12-02"
+      "category": "과기원",
+      "first_seen": "2026-12-02",
+      "info": {
+        "type": "기간제"
+      },
+      "dl_tried": 5
+    },
+    {
+      "school": "한국해양과학기술원",
+      "category": "정출연·연구소",
+      "title": "[제27-01-01호 및 제27-02-01호]한국해양과학기술원 2027년 1차 직원(정규직/무기계약직) 채용 2026.11.11 / 한국해양과학기술원",
+      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=306913",
+      "date": "2026-11-11",
+      "reason": "전국",
+      "deadline": "2026-11-26",
+      "first_seen": "2026-11-30",
+      "dl_tried": 5,
+      "info": {
+        "type": "정규직"
+      },
+      "link": "https://www.kiost.ac.kr/cop/bbs/BBSMSTR_000000000073/selectBoardList.do"
     },
     {
       "school": "한국한의학연구원",
@@ -633,6 +1042,39 @@
       "link": "https://www.kiom.re.kr/board.es?mid=a10503020000&bid=0038&list_no=20255&act=view"
     },
     {
+      "school": "GIST(광주과학기술원)",
+      "title": "광주과학기술원 GIST아카데미 행정지원직 채용 공고",
+      "url": "https://www.gist.ac.kr/kr/html/sub06/060103.html?mode=V&no=224651&GotoPage=2",
+      "date": "2026-11-11",
+      "reason": "목록",
+      "deadline": "2026-11-26",
+      "category": "과기원",
+      "first_seen": "2026-12-02",
+      "dl_tried": 5
+    },
+    {
+      "school": "GIST(광주과학기술원)",
+      "title": "광주과학기술원 환경·에너지공학과 행정지원직 채용 재공고",
+      "url": "https://www.gist.ac.kr/kr/html/sub06/060103.html?mode=V&no=224650&GotoPage=2",
+      "date": "2026-11-11",
+      "reason": "목록",
+      "deadline": "2026-11-26",
+      "category": "과기원",
+      "first_seen": "2026-12-02",
+      "dl_tried": 5
+    },
+    {
+      "school": "GIST(광주과학기술원)",
+      "title": "광주과학기술원 학술정보팀 행정지원직 채용 공고",
+      "url": "https://www.gist.ac.kr/kr/html/sub06/060103.html?mode=V&no=224649&GotoPage=2",
+      "date": "2026-11-11",
+      "reason": "목록",
+      "deadline": "2026-11-27",
+      "category": "과기원",
+      "first_seen": "2026-12-02",
+      "dl_tried": 5
+    },
+    {
       "school": "한국농촌경제연구원",
       "category": "정출연·연구소",
       "title": "한국농촌경제연구원 2026-14차 계약직 채용 공고 2026.11.11 / 한국농촌경제연구원",
@@ -648,19 +1090,19 @@
       "dl_tried": 5
     },
     {
-      "school": "한국해양과학기술원",
+      "school": "해양수산과학기술진흥원",
       "category": "정출연·연구소",
-      "title": "[제27-01-01호 및 제27-02-01호]한국해양과학기술원 2027년 1차 직원(정규직/무기계약직) 채용 2026.11.11 / 한국해양과학기술원",
-      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=306913",
-      "date": "2026-11-11",
+      "title": "2026년도 제4차 신규직원(개방형직위 및 청년인턴) 채용 공고 2026.11.09 / 해양수산과학기술진흥원",
+      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=306815",
+      "date": "2026-11-09",
       "reason": "전국",
-      "deadline": "2026-11-26",
-      "first_seen": "2026-11-30",
-      "dl_tried": 5,
-      "link": "https://www.kiost.ac.kr/cop/bbs/BBSMSTR_000000000073/selectBoardList.do",
+      "deadline": "2026-11-25",
+      "first_seen": "2026-12-02",
+      "link": "https://kimst.recruiter.co.kr/",
       "info": {
-        "type": "정규직"
-      }
+        "type": "인턴"
+      },
+      "dl_tried": 5
     },
     {
       "school": "한국화학연구원",
@@ -671,7 +1113,11 @@
       "reason": "전국",
       "deadline": "",
       "first_seen": "2026-11-30",
-      "dl_tried": true
+      "dl_tried": 5,
+      "link": "https://www.krict.re.kr/prog/jobOffer/korsub04_04_02_01.do?nttId=170",
+      "info": {
+        "type": "계약직"
+      }
     },
     {
       "school": "한국전자통신연구원",
