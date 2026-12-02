@@ -434,7 +434,8 @@
     "urls": [
       "https://www.gist.ac.kr/kr/html/sub06/060103.html?mode=L&GotoPage=1",
       "https://www.gist.ac.kr/kr/html/sub06/060103.html?mode=L&GotoPage=2"
-    ]
+    ],
+    "selector": "td.title a"
   },
   {
     "name": "UNIST(울산과학기술원)",
@@ -443,7 +444,8 @@
     "urls": [
       "https://www.unist.ac.kr/unist/etc/notification/employment.do?mode=list&article.offset=0&articleLimit=30",
       "https://www.unist.ac.kr/unist/etc/notification/employment.do?mode=list&article.offset=30&articleLimit=30"
-    ]
+    ],
+    "selector": ".b-title-box a"
   },
   {
     "name": "알리오플러스(공기업·공공기관 행정·사무직)",
