@@ -314,9 +314,12 @@ def info_from_text(title, txt):
     return info
 
 
+BAD_HOST = re.compile(r"alio\.go\.kr|alioplus|mofe\.go\.kr|youtube|facebook|instagram|play\.google|apple\.com|cnu\.ac\.kr|\.pdf|\.hwp", re.I)
+
+
 def fill_deadlines(jobs):
     """상세 페이지(필요하면 첨부 PDF)를 열어 마감일이 비어 있으면 채우고, 공고 요약도 만든다."""
-    todo = [j for j in jobs if j.get("dl_tried") != 4 and j.get("url")]
+    todo = [j for j in jobs if j.get("dl_tried") != 5 and j.get("url")]
     todo.sort(key=lambda j: j["date"] or j["first_seen"], reverse=True)
     for j in todo:
         if _dl_budget2[0] <= 0:
@@ -334,6 +337,15 @@ def fill_deadlines(jobs):
                     page_url = m[1]
                     soup = BeautifulSoup(fetch(page_url), "html.parser")
                     txt = soup.get_text(" ")
+                    j["link"] = page_url
+            elif "alio.go.kr" in page_url or "lis.cnu.ac.kr" in page_url:
+                # 중계 사이트 상세 페이지 안에 있는 원문 공고 주소를 찾는다
+                for a in soup.find_all("a", href=True):
+                    h = a["href"].strip()
+                    t = a.get_text(" ").strip()
+                    if h.startswith("http") and t.startswith("http") and "download" not in h and not BAD_HOST.search(h):
+                        j["link"] = h
+                        break
             if not j.get("deadline"):
                 j["deadline"] = deadline_from_text(txt, posted)
             alltxt = txt
@@ -361,7 +373,7 @@ def fill_deadlines(jobs):
             info = info_from_text(j["title"], alltxt)
             if info:
                 j["info"] = info
-            j["dl_tried"] = 4
+            j["dl_tried"] = 5
         except Exception:
             pass   # 접속 실패는 다음에 다시 시도
 
@@ -451,6 +463,9 @@ def main():
                     it["closed"] = old[key]["closed"]
                 if old.get(key, {}).get("dl_tried"):
                     it["dl_tried"] = old[key]["dl_tried"]
+                    for f in ("info", "link"):
+                        if old[key].get(f):
+                            it[f] = old[key][f]
                     if not it.get("deadline") and old[key].get("deadline"):
                         it["deadline"] = old[key]["deadline"]
                 jobs[key] = it
