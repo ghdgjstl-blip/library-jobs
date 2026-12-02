@@ -290,7 +290,7 @@ function render(){
     var c = CCOLOR[cat(j)] || "var(--ac)", m = mk(j), i = data.jobs.indexOf(j);
     var opts = STATUS.map(function(s){return '<option value="'+s[0]+'"'+(m.st===s[0]||(!m.st&&s[0]==="")?' selected':'')+'>'+s[1]+'</option>'}).join("");
     return '<div class="card'+(ended(j)?' ended':'')+'" style="--cc:'+c+'">'
-      + '<a class="main" href="'+esc(j.url)+'" target="_blank" rel="noopener">'
+      + '<a class="main" href="'+esc(j.link||j.url)+'" target="_blank" rel="noopener">'
       + '<div class="top"><span class="org">'+esc(j.school)+'</span><span class="date">'+esc(ago(j.date||j.first_seen))+'</span></div>'
       + '<div class="title">'+esc(j.title)+'</div>'+infoLine(j)+'</a>'
       + '<div class="foot"><div class="tags"><span class="tag cat">'+esc(cat(j))+'</span><span class="tag reg">'+esc(j.region)+'</span>'+(isNew(j)?'<span class="new">NEW</span>':'')+ddBadge(j)+'</div>'
