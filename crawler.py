@@ -211,6 +211,16 @@ def crawl_nationwide(src):
                     continue
                 if not (ADM.search(title) or (GEN.search(title) and not RES.search(title))):
                     continue
+            elif src.get("title_pat"):
+                # 공기업 등: 제목에 행정·사무·기록물·정보 계열이 있고, 연구직·시설직 등은 뺀다
+                if not re.search(src["title_pat"], title) or RES.search(title) or IRR.search(title) or any(x in title for x in R_EXCLUDE):
+                    continue
+                if src.get("title_exclude") and re.search(src["title_exclude"], title):
+                    continue
+                if src.get("org_exclude") and re.search(src["org_exclude"], org or ""):
+                    continue
+                if not (N_REC.search(title) or GEN.search(title)):
+                    continue
             elif not N_PAT.search(title) or not N_REC.search(title) or any(x in title for x in N_EXCLUDE):
                 continue
             dl = find_deadline(title, row_text, find_date(row_text))
