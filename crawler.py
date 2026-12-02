@@ -351,7 +351,7 @@ def fill_deadlines(jobs):
                 # NST 게시판 상세 페이지는 각 연구소 공고 주소만 담고 있어서 그 링크를 따라간다
                 m = re.search(r"주소 링크\s*(https?://\S+)", txt)
                 if m:
-                    page_url = m[1]
+                    page_url = m[1].replace("&amp;", "&")
                     j["link"] = page_url
                     try:
                         soup = BeautifulSoup(fetch(page_url), "html.parser")
@@ -492,7 +492,7 @@ def main():
         except Exception as e:
             errors.append(f"{src['name']}: {str(e)[:160]}")
     for k, v in old.items():
-        if k not in jobs and not re.search(r"NCS|HISTORY|^채용정보$", v["title"]) and (now.date() - datetime.date.fromisoformat(v["first_seen"])).days <= 30:
+        if k not in jobs and not re.search(r"NCS|HISTORY|^채용정보$|^(?:GISTian|공지|채용공고|취업정보|공지사항|취업상담신청|인쇄|기타|알림마당|발전기금|모바일.*메뉴.*|전체 메뉴 닫기)$", v["title"]) and (now.date() - datetime.date.fromisoformat(v["first_seen"])).days <= 30:
             jobs[k] = v
 
     def fresh(j):
@@ -505,6 +505,9 @@ def main():
     live = [j for j in live if fresh(j)]
     live.sort(key=lambda j: (j["date"] or j["first_seen"]), reverse=True)
     result = dedupe(live)
+    for j in result:
+        if j.get("link"):
+            j["link"] = j["link"].replace("&amp;", "&")
     json.dump({"v": VERSION, "updated": now.strftime("%Y-%m-%d %H:%M KST"),
                "errors": errors, "jobs": result},
               open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
