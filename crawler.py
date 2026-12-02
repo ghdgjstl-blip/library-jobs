@@ -236,7 +236,7 @@ def disabled_only(t):
 DL_KEY = re.compile(r"(접수|모집|공고|지원|마감|원서|서류)[^~]{0,30}?~\s*(?:(20\d{2})\s*[.\-/년]\s*)?(\d{1,2})\s*[.\-/월]\s*(\d{1,2})")
 DL_END = re.compile(r"마감(?:일|일시)?\s*[:：]?\s*(20\d{2})\s*[.\-/년]\s*(\d{1,2})\s*[.\-/월]\s*(\d{1,2})")
 _tried = set()
-_dl_budget2 = [120]
+_dl_budget2 = [200]
 
 
 def deadline_from_text(txt, posted):
@@ -293,9 +293,30 @@ def pdf_text(url):
     return " ".join((p.extract_text() or "") for p in rd.pages[:3])
 
 
+def info_from_text(title, txt):
+    """공고 요약(근무 형태 · 사서자격증 · 급여)을 본문에서 뽑는다. 못 찾은 항목은 뺀다."""
+    txt = " ".join(txt.split())
+    info = {}
+    kind = r"무기계약직|정규직|공무직|임기제|기간제|계약직|위촉직|시간제|인턴|별정직"
+    m = re.search(kind, title) or re.search(kind, txt[:3000])
+    if m:
+        info["type"] = m[0]
+    m = re.search(r"사서\s*자격증|정사서|준사서|사서\s*자격", txt)
+    if m:
+        ctx = txt[max(0, m.start() - 30): m.end() + 60]
+        if "우대" in ctx:
+            info["cert"] = "사서자격증 우대"
+        elif re.search(r"필수|소지자|소지\s*한|보유자|요함|자격을\s*갖춘", ctx):
+            info["cert"] = "사서자격증 필요"
+    m = re.search(r"(연봉|월\s*급여|월급|급여|보수|시급)\s*[:：]?\s*(약\s*)?[\d,]+\s*(만\s*원|원)", txt)
+    if m:
+        info["pay"] = re.sub(r"\s+", " ", m[0])[:24]
+    return info
+
+
 def fill_deadlines(jobs):
-    """마감일이 비어 있는 공고는 상세 페이지(필요하면 첨부 PDF)를 열어 마감일을 채운다."""
-    todo = [j for j in jobs if not j.get("deadline") and j.get("dl_tried") != 3 and j.get("url")]
+    """상세 페이지(필요하면 첨부 PDF)를 열어 마감일이 비어 있으면 채우고, 공고 요약도 만든다."""
+    todo = [j for j in jobs if j.get("dl_tried") != 4 and j.get("url")]
     todo.sort(key=lambda j: j["date"] or j["first_seen"], reverse=True)
     for j in todo:
         if _dl_budget2[0] <= 0:
@@ -313,7 +334,9 @@ def fill_deadlines(jobs):
                     page_url = m[1]
                     soup = BeautifulSoup(fetch(page_url), "html.parser")
                     txt = soup.get_text(" ")
-            j["deadline"] = deadline_from_text(txt, posted)
+            if not j.get("deadline"):
+                j["deadline"] = deadline_from_text(txt, posted)
+            alltxt = txt
             if not j["deadline"] and _pdf_budget[0] > 0:
                 links = []
                 for a in soup.find_all("a", href=True):
@@ -328,12 +351,17 @@ def fill_deadlines(jobs):
                         break
                     _pdf_budget[0] -= 1
                     try:
-                        j["deadline"] = deadline_from_text(pdf_text(u2), posted)
+                        ptxt = pdf_text(u2)
                     except Exception:
                         continue
+                    alltxt += " " + ptxt
+                    j["deadline"] = deadline_from_text(ptxt, posted)
                     if j["deadline"]:
                         break
-            j["dl_tried"] = 3
+            info = info_from_text(j["title"], alltxt)
+            if info:
+                j["info"] = info
+            j["dl_tried"] = 4
         except Exception:
             pass   # 접속 실패는 다음에 다시 시도
 
