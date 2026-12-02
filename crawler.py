@@ -335,9 +335,12 @@ def fill_deadlines(jobs):
                 m = re.search(r"주소 링크\s*(https?://\S+)", txt)
                 if m:
                     page_url = m[1]
-                    soup = BeautifulSoup(fetch(page_url), "html.parser")
-                    txt = soup.get_text(" ")
                     j["link"] = page_url
+                    try:
+                        soup = BeautifulSoup(fetch(page_url), "html.parser")
+                        txt = soup.get_text(" ")
+                    except Exception:
+                        pass   # 연구소 사이트에 못 들어가도 링크는 저장
             elif "alio.go.kr" in page_url or "lis.cnu.ac.kr" in page_url:
                 # 중계 사이트 상세 페이지 안에 있는 원문 공고 주소를 찾는다
                 for a in soup.find_all("a", href=True):
