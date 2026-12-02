@@ -61,7 +61,7 @@
   {
     "name": "알리오플러스(공공기관)",
     "mode": "nationwide",
-    "category": "공기업·연구소",
+    "category": "공기업",
     "selector": "a[href*='informationRecruitDtl']",
     "urls": [
       {
@@ -443,6 +443,197 @@
     "urls": [
       "https://www.unist.ac.kr/unist/etc/notification/employment.do?mode=list&article.offset=0&articleLimit=30",
       "https://www.unist.ac.kr/unist/etc/notification/employment.do?mode=list&article.offset=30&articleLimit=30"
+    ]
+  },
+  {
+    "name": "알리오플러스(공기업·공공기관 행정·사무직)",
+    "mode": "nationwide",
+    "category": "공기업",
+    "selector": "a[href*='informationRecruitDtl']",
+    "title_pat": "행정|사무|기록|정보|자료|사서|문헌|도서관|일반직|지원직|업무지원|총무|경영지원|인사|회계|홍보",
+    "title_exclude": "요양|간병|돌봄|토목|건축|전기|기계|정비|안전|환경미화|조리|운전|시설관리",
+    "org_exclude": "연구원|연구소|연구회|연구재단|과학기술|연구개발|연구기관|대학|학교|병원|의료원",
+    "urls": [
+      {
+        "url": "https://www.alioplus.go.kr/news/recruitList.do",
+        "data": {
+          "idx": "",
+          "pageNo": "1",
+          "searchStDt": "",
+          "searchEndDt": "",
+          "searchCont": "행정"
+        }
+      },
+      {
+        "url": "https://www.alioplus.go.kr/news/recruitList.do",
+        "data": {
+          "idx": "",
+          "pageNo": "2",
+          "searchStDt": "",
+          "searchEndDt": "",
+          "searchCont": "행정"
+        }
+      },
+      {
+        "url": "https://www.alioplus.go.kr/news/recruitList.do",
+        "data": {
+          "idx": "",
+          "pageNo": "1",
+          "searchStDt": "",
+          "searchEndDt": "",
+          "searchCont": "사무"
+        }
+      },
+      {
+        "url": "https://www.alioplus.go.kr/news/recruitList.do",
+        "data": {
+          "idx": "",
+          "pageNo": "2",
+          "searchStDt": "",
+          "searchEndDt": "",
+          "searchCont": "사무"
+        }
+      },
+      {
+        "url": "https://www.alioplus.go.kr/news/recruitList.do",
+        "data": {
+          "idx": "",
+          "pageNo": "1",
+          "searchStDt": "",
+          "searchEndDt": "",
+          "searchCont": "기록"
+        }
+      },
+      {
+        "url": "https://www.alioplus.go.kr/news/recruitList.do",
+        "data": {
+          "idx": "",
+          "pageNo": "2",
+          "searchStDt": "",
+          "searchEndDt": "",
+          "searchCont": "기록"
+        }
+      },
+      {
+        "url": "https://www.alioplus.go.kr/news/recruitList.do",
+        "data": {
+          "idx": "",
+          "pageNo": "1",
+          "searchStDt": "",
+          "searchEndDt": "",
+          "searchCont": "일반직"
+        }
+      },
+      {
+        "url": "https://www.alioplus.go.kr/news/recruitList.do",
+        "data": {
+          "idx": "",
+          "pageNo": "2",
+          "searchStDt": "",
+          "searchEndDt": "",
+          "searchCont": "일반직"
+        }
+      },
+      {
+        "url": "https://www.alioplus.go.kr/news/recruitList.do",
+        "data": {
+          "idx": "",
+          "pageNo": "1",
+          "searchStDt": "",
+          "searchEndDt": "",
+          "searchCont": "정보"
+        }
+      },
+      {
+        "url": "https://www.alioplus.go.kr/news/recruitList.do",
+        "data": {
+          "idx": "",
+          "pageNo": "2",
+          "searchStDt": "",
+          "searchEndDt": "",
+          "searchCont": "정보"
+        }
+      },
+      {
+        "url": "https://www.alioplus.go.kr/news/recruitList.do",
+        "data": {
+          "idx": "",
+          "pageNo": "1",
+          "searchStDt": "",
+          "searchEndDt": "",
+          "searchCont": "지원직"
+        }
+      },
+      {
+        "url": "https://www.alioplus.go.kr/news/recruitList.do",
+        "data": {
+          "idx": "",
+          "pageNo": "2",
+          "searchStDt": "",
+          "searchEndDt": "",
+          "searchCont": "지원직"
+        }
+      },
+      {
+        "url": "https://www.alioplus.go.kr/news/recruitList.do",
+        "data": {
+          "idx": "",
+          "pageNo": "1",
+          "searchStDt": "",
+          "searchEndDt": "",
+          "searchCont": "총무"
+        }
+      },
+      {
+        "url": "https://www.alioplus.go.kr/news/recruitList.do",
+        "data": {
+          "idx": "",
+          "pageNo": "2",
+          "searchStDt": "",
+          "searchEndDt": "",
+          "searchCont": "총무"
+        }
+      },
+      {
+        "url": "https://www.alioplus.go.kr/news/recruitList.do",
+        "data": {
+          "idx": "",
+          "pageNo": "1",
+          "searchStDt": "",
+          "searchEndDt": "",
+          "searchCont": "경영지원"
+        }
+      },
+      {
+        "url": "https://www.alioplus.go.kr/news/recruitList.do",
+        "data": {
+          "idx": "",
+          "pageNo": "2",
+          "searchStDt": "",
+          "searchEndDt": "",
+          "searchCont": "경영지원"
+        }
+      },
+      {
+        "url": "https://www.alioplus.go.kr/news/recruitList.do",
+        "data": {
+          "idx": "",
+          "pageNo": "1",
+          "searchStDt": "",
+          "searchEndDt": "",
+          "searchCont": "자료"
+        }
+      },
+      {
+        "url": "https://www.alioplus.go.kr/news/recruitList.do",
+        "data": {
+          "idx": "",
+          "pageNo": "2",
+          "searchStDt": "",
+          "searchEndDt": "",
+          "searchCont": "자료"
+        }
+      }
     ]
   }
 ]
