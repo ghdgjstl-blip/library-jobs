@@ -509,7 +509,7 @@ def main():
         if j.get("deadline") and j["deadline"] < (now.date() - datetime.timedelta(days=7)).isoformat():
             return False   # 마감 7일 지난 공고는 숨김
         return (now.date() - datetime.date.fromisoformat(d)).days <= MAX_AGE_DAYS
-    live = [j for j in mark_closed(jobs) if fresh(j) and not disabled_only(j["title"])]
+    live = [j for j in mark_closed(jobs) if fresh(j) and not disabled_only(j["title"]) and not re.search(r"지킴이|전문경력", j["title"])]
     fill_deadlines(live)
     live = [j for j in live if fresh(j)]
     live.sort(key=lambda j: (j["date"] or j["first_seen"]), reverse=True)
