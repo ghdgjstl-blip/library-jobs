@@ -89,12 +89,26 @@ details.err summary{cursor:pointer}
 details.err div{margin-top:8px;line-height:1.6;word-break:break-all}
 footer{padding:20px 0 60px;font-size:12px;color:var(--mut)}
 @media (max-width:520px){h1{font-size:22px}.lab{display:none}.title{font-size:15px}}
+.gb2{right:80px;cursor:pointer;font-family:inherit}
+.info{margin-top:5px;font-size:12.5px;color:var(--mut)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal[hidden]{display:none}
+.mbox{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:16px;padding:18px;max-width:420px;width:100%;box-shadow:var(--shadow)}
+.mbox h2{margin:0 0 8px;font-size:18px}
+.mbox p{margin:6px 0;font-size:14px;color:var(--mut)}
+.mbox p.warn{color:var(--urgent)}
+.mbox input{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);margin:8px 0}
+.mrow{display:flex;gap:8px;flex-wrap:wrap}
+.mrow button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:9px 14px;cursor:pointer;background:var(--ac);color:#fff}
+.mrow button.ghost{background:transparent;border:1px solid var(--bd);color:var(--tx)}
+.smsg{margin-top:8px;font-size:13px;color:var(--mut)}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <a class="gb" href="guestbook.html">방명록</a>
+    <button class="gb gb2" id="syncBtn" type="button">☁ 동기화</button>
     <div class="eyebrow">LIBRARY &amp; RESEARCH JOBS</div>
     <h1>전국 사서·연구기관 채용공고</h1>
     <p class="lead">대학 도서관, 공공도서관, 공기업, 정출연 연구소의 공고를 하루 두 번 모아 보여줍니다.</p>
@@ -122,7 +136,17 @@ footer{padding:20px 0 60px;font-size:12px;color:var(--mut)}
   <div id="note"></div>
   <div id="list"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
   <details class="err" id="err" hidden><summary>일부 사이트 수집 실패 (자세히)</summary><div id="errbody"></div></details>
-  <footer>자동 수집 데이터입니다. 마감일은 공고 목록 기준으로 추정한 값이라 틀릴 수 있으니, 지원 전 반드시 원문 공고에서 자격과 마감일을 확인하세요. 즐겨찾기와 지원 현황은 이 기기의 브라우저에만 저장됩니다.</footer>
+  <footer>자동 수집 데이터입니다. 마감일은 공고 목록 기준으로 추정한 값이라 틀릴 수 있으니, 지원 전 반드시 원문 공고에서 자격과 마감일을 확인하세요. 즐겨찾기와 지원 현황은 이 기기의 브라우저에 저장되며, 오른쪽 위 ‘동기화’로 다른 기기와 맞출 수 있습니다.</footer>
+</div>
+<div id="syncModal" class="modal" hidden>
+  <div class="mbox">
+    <h2>기기 간 동기화</h2>
+    <p>즐겨찾기와 지원 현황을 다른 기기와 같게 맞춰요. 두 기기에서 같은 <b>동기화 코드</b>를 입력하면 됩니다.</p>
+    <p class="warn">코드는 나만 아는 8자 이상 문구로 정하세요. 코드를 아는 사람은 내 기록을 볼 수 있고 고칠 수도 있습니다.</p>
+    <input id="syncIn" type="text" maxlength="60" placeholder="동기화 코드 (8자 이상)" autocomplete="off">
+    <div class="mrow"><button id="syncGo" type="button">연결하기</button><button id="syncOff" type="button" class="ghost" hidden>연결 해제</button><button id="syncClose" type="button" class="ghost">닫기</button></div>
+    <div id="syncMsg" class="smsg"></div>
+  </div>
 </div>
 <script>
 var sel = "전체", selR = "전체", q = "", onlyNew = false, showEnded = false, sortBy = "latest", view = "all", stSel = "";
@@ -132,6 +156,46 @@ var CCOLOR = {"대학":"var(--c-univ)","국공립·공공":"var(--c-pub)","공�
 var STATUS = [["","상태 없음"],["interest","관심"],["applied","지원 완료"],["docpass","서류 통과"],["offer","최종 합격"],["fail","불합격"]];
 try{ marks = JSON.parse(localStorage.getItem("lj_marks_v1")||"{}") || {}; }catch(e){ marks = {}; }
 function saveMarks(){ try{ localStorage.setItem("lj_marks_v1", JSON.stringify(marks)); }catch(e){} }
+var SB = "https://mfqdddgsthbpotjrruen.supabase.co/rest/v1/rpc/", SBK = "sb_publishable_oIxTsPSCsoDmUM6jjiQTtw_avZkHxF7";
+var syncCode = ""; try{ syncCode = localStorage.getItem("lj_sync_code") || ""; }catch(e){}
+var syncTimer = null, syncBusy = false;
+function sbCall(fn, body){
+  return fetch(SB+fn, {method:"POST", headers:{apikey:SBK, "Content-Type":"application/json"}, body:JSON.stringify(body)})
+    .then(function(r){ if(!r.ok) throw new Error(r.status); return r.text(); })
+    .then(function(t){ return t ? JSON.parse(t) : null; });
+}
+function sha(s){
+  return crypto.subtle.digest("SHA-256", new TextEncoder().encode("lj-sync:"+s)).then(function(b){
+    return Array.prototype.map.call(new Uint8Array(b), function(x){ return ("0"+x.toString(16)).slice(-2); }).join("");
+  });
+}
+function mergeMarks(a, b){
+  var o = {};
+  [a, b].forEach(function(src){ Object.keys(src||{}).forEach(function(k){ var m = src[k]; if(!o[k] || (m.t||0) > (o[k].t||0)) o[k] = m; }); });
+  return o;
+}
+function syncMsg(t){ var e = document.getElementById("syncMsg"); if(e) e.textContent = t; }
+function syncLabel(){ var b = document.getElementById("syncBtn"); if(b) b.textContent = syncCode ? "☁ 동기화 ✓" : "☁ 동기화"; }
+function syncSoon(){ if(!syncCode) return; clearTimeout(syncTimer); syncTimer = setTimeout(syncNow, 800); }
+function syncNow(){
+  if(!syncCode) return Promise.resolve();
+  if(syncBusy){ syncSoon(); return Promise.resolve(); }
+  syncBusy = true;
+  return sha(syncCode).then(function(h){
+    return sbCall("sync_get", {p_hash:h}).then(function(remote){
+      marks = mergeMarks(marks, remote || {}); saveMarks();
+      return sbCall("sync_put", {p_hash:h, p_data:marks});
+    });
+  }).then(function(){
+    syncMsg("동기화됨 · " + new Date().toLocaleTimeString("ko-KR", {hour:"2-digit", minute:"2-digit"})); render();
+  }).catch(function(){ syncMsg("동기화에 실패했어요. 잠시 후 다시 시도해 주세요."); })
+  .then(function(){ syncBusy = false; });
+}
+function infoLine(j){
+  var i = j.info; if(!i) return "";
+  var p = [i.type, i.cert, i.pay].filter(Boolean);
+  return p.length ? '<div class="info">' + p.map(esc).join(" · ") + '</div>' : "";
+}
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function cat(j){return j.category || "대학"}
@@ -220,7 +284,7 @@ function render(){
     regs.map(function(r){return chip("data-r",r,data.jobs.filter(function(j){return match(j,"reg")&&j.region===r}).length,selR===r)}).join("");
   var rows = sorted(data.jobs.filter(function(j){return match(j)}));
   $("count").textContent = rows.length + "건의 공고";
-  $("note").innerHTML = view==="all" ? "" : '<div class="note">'+(view==="star"?"별(★)을 누른 공고만 보여줍니다.":"카드 오른쪽 아래 상태 선택으로 지원 진행 상황을 기록할 수 있습니다.")+' 기록은 이 기기의 브라우저에만 저장됩니다.</div>';
+  $("note").innerHTML = view==="all" ? "" : '<div class="note">'+(view==="star"?"별(★)을 누른 공고만 보여줍니다.":"카드 오른쪽 아래 상태 선택으로 지원 진행 상황을 기록할 수 있습니다.")+' 기록은 이 기기의 브라우저에 저장됩니다(‘동기화’로 다른 기기와 맞출 수 있어요).</div>';
   var empty = view==="star" ? "아직 즐겨찾기한 공고가 없습니다.<br>카드의 ★ 버튼을 눌러 보세요." : view==="applied" ? "아직 지원 현황을 기록한 공고가 없습니다.<br>카드의 상태 선택에서 관심 · 지원 완료 등을 골라 보세요." : "조건에 맞는 공고가 없습니다.<br>필터를 바꾸거나 검색어를 지워 보세요.";
   $("list").innerHTML = rows.length ? rows.map(function(j){
     var c = CCOLOR[cat(j)] || "var(--ac)", m = mk(j), i = data.jobs.indexOf(j);
@@ -228,7 +292,7 @@ function render(){
     return '<div class="card'+(ended(j)?' ended':'')+'" style="--cc:'+c+'">'
       + '<a class="main" href="'+esc(j.url)+'" target="_blank" rel="noopener">'
       + '<div class="top"><span class="org">'+esc(j.school)+'</span><span class="date">'+esc(ago(j.date||j.first_seen))+'</span></div>'
-      + '<div class="title">'+esc(j.title)+'</div></a>'
+      + '<div class="title">'+esc(j.title)+'</div>'+infoLine(j)+'</a>'
       + '<div class="foot"><div class="tags"><span class="tag cat">'+esc(cat(j))+'</span><span class="tag reg">'+esc(j.region)+'</span>'+(isNew(j)?'<span class="new">NEW</span>':'')+ddBadge(j)+'</div>'
       + '<div class="acts"><select class="st'+(m.st?' has':'')+'" data-i="'+i+'" aria-label="지원 상태">'+opts+'</select>'
       + '<button class="star'+(m.s?' on':'')+'" data-i="'+i+'" aria-label="즐겨찾기" title="즐겨찾기">'+(m.s?'★':'☆')+'</button></div></div></div>';
@@ -241,21 +305,34 @@ $("chips").addEventListener("click", function(e){var b=e.target.closest("button"
 $("rchips").addEventListener("click", function(e){var b=e.target.closest("button"); if(b){selR=b.getAttribute("data-r"); render();}});
 $("list").addEventListener("click", function(e){
   var b=e.target.closest("button.star"); if(!b) return;
-  var j=data.jobs[+b.getAttribute("data-i")]; var m=marks[j._k]||{}; m.s = m.s?0:1;
-  if(!m.s && !m.st) delete marks[j._k]; else marks[j._k]=m;
-  saveMarks(); render();
+  var j=data.jobs[+b.getAttribute("data-i")]; var m=marks[j._k]||{}; m.s = m.s?0:1; m.t = Date.now(); marks[j._k]=m;
+  saveMarks(); render(); syncSoon();
 });
 $("list").addEventListener("change", function(e){
   var s=e.target.closest("select.st"); if(!s) return;
-  var j=data.jobs[+s.getAttribute("data-i")]; var m=marks[j._k]||{}; m.st = s.value;
-  if(!m.s && !m.st) delete marks[j._k]; else marks[j._k]=m;
-  saveMarks(); render();
+  var j=data.jobs[+s.getAttribute("data-i")]; var m=marks[j._k]||{}; m.st = s.value; m.t = Date.now(); marks[j._k]=m;
+  saveMarks(); render(); syncSoon();
 });
 $("q").addEventListener("input", function(e){q=e.target.value; render();});
 $("qx").addEventListener("click", function(){q=""; $("q").value=""; render(); $("q").focus();});
 $("onlyNew").addEventListener("change", function(e){onlyNew=e.target.checked; render();});
 $("showEnded").addEventListener("change", function(e){showEnded=e.target.checked; render();});
 $("sort").addEventListener("change", function(e){sortBy=e.target.value; render();});
+function syncOpen(){ $("syncIn").value = syncCode; $("syncOff").hidden = !syncCode; syncMsg(syncCode ? "연결되어 있어요." : ""); $("syncModal").hidden = false; }
+$("syncBtn").addEventListener("click", syncOpen);
+$("syncClose").addEventListener("click", function(){ $("syncModal").hidden = true; });
+$("syncModal").addEventListener("click", function(e){ if(e.target === $("syncModal")) $("syncModal").hidden = true; });
+$("syncGo").addEventListener("click", function(){
+  var c = $("syncIn").value.trim();
+  if(c.length < 8){ syncMsg("코드는 8자 이상이어야 해요."); return; }
+  syncCode = c; try{ localStorage.setItem("lj_sync_code", c); }catch(e){}
+  syncLabel(); $("syncOff").hidden = false; syncMsg("연결 중…"); syncNow();
+});
+$("syncOff").addEventListener("click", function(){
+  syncCode = ""; try{ localStorage.removeItem("lj_sync_code"); }catch(e){}
+  syncLabel(); $("syncOff").hidden = true; $("syncIn").value = ""; syncMsg("연결을 해제했어요. 이 기기의 기록은 그대로 남아 있어요.");
+});
+syncLabel(); if(syncCode) syncNow();
 fetch("jobs.json?"+Date.now()).then(function(r){return r.json()}).then(function(d){
   d.jobs.forEach(function(j){ j.title = j.title.replace(/\s*\d{4}[.\-]\d{2}[.\-]\d{2}\s*\/\s*[^\/]+$/,"").replace(/^\[[^\]]*(연구|과학|진흥|기술)[^\]]*\]\s*/,"").replace(/^\(수정\)\s*/,"").trim(); });
   d.jobs.forEach(function(j){
