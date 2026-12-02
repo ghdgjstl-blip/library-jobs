@@ -53,17 +53,24 @@ def fetch(url, data=None):
     if host in _dead_hosts:
         raise RuntimeError(host + " 접속 불가(앞선 요청 시간 초과, 건너뜀)")
 
-    def do(verify):
+    def do(verify, to=TIMEOUT):
         if data:
-            return requests.post(url, data=data, headers=HEADERS, timeout=TIMEOUT, verify=verify)
-        return requests.get(url, headers=HEADERS, timeout=TIMEOUT, verify=verify)
+            return requests.post(url, data=data, headers=HEADERS, timeout=to, verify=verify)
+        return requests.get(url, headers=HEADERS, timeout=to, verify=verify)
     try:
         try:
             r = do(True)
         except requests.exceptions.SSLError:
             r = do(False)
-    except (requests.exceptions.ConnectTimeout, requests.exceptions.ReadTimeout,
-            requests.exceptions.ConnectionError):
+    except (requests.exceptions.ConnectTimeout, requests.exceptions.ReadTimeout):
+        # 느린 사이트(알리오플러스 등)는 한 번 더 길게 기다려 보고, 그래도 안 되면 그 사이트는 건너뛴다
+        try:
+            time.sleep(3)
+            r = do(True, TIMEOUT * 2)
+        except requests.exceptions.RequestException:
+            _dead_hosts.add(host)
+            raise
+    except requests.exceptions.ConnectionError:
         _dead_hosts.add(host)
         raise
     r.raise_for_status()
