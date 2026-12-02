@@ -22,7 +22,9 @@
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--tx);font-family:Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.5}
 .wrap{max-width:780px;margin:0 auto;padding:0 16px}
-header{padding:34px 0 18px}
+header{padding:34px 0 18px;position:relative}
+.gb{position:absolute;top:14px;right:0;font-size:13px;font-weight:600;color:var(--ac);background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:6px 14px;text-decoration:none}
+.gb:hover{background:var(--acbg)}
 .eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--ac)}
 h1{font-size:26px;line-height:1.25;margin:6px 0 8px;letter-spacing:-.02em}
 .lead{color:var(--mut);font-size:14px;margin:0}
@@ -92,6 +94,7 @@ footer{padding:20px 0 60px;font-size:12px;color:var(--mut)}
 <body>
 <div class="wrap">
   <header>
+    <a class="gb" href="guestbook.html">방명록</a>
     <div class="eyebrow">LIBRARY &amp; RESEARCH JOBS</div>
     <h1>전국 사서·연구기관 채용공고</h1>
     <p class="lead">대학 도서관, 공공도서관, 공기업, 정출연 연구소의 공고를 하루 두 번 모아 보여줍니다.</p>
