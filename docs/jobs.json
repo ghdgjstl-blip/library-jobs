@@ -1,8 +1,8 @@
 {
   "v": 3,
-  "updated": "2026-12-02 08:05 KST",
+  "updated": "2026-12-02 17:59 KST",
   "errors": [
-    "목원대학교: HTTPSConnectionPool(host='www.mokwon.ac.kr', port=443): Max retries exceeded with url: /kr/html/sub06/0601.html?mode=L&GotoPage=1 (Caused by ConnectTimeoutError",
+    "목원대학교: 403 Client Error: Forbidden for url: https://www.mokwon.ac.kr/kr/html/sub06/0601.html?mode=L&GotoPage=1",
     "KAIST: www.kaist.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
     "충남대 문헌정보학과(사서 공고 모음): HTTPSConnectionPool(host='lis.cnu.ac.kr', port=443): Read timed out. (read timeout=20)",
     "정책브리핑 채용정보(나라일터): ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
