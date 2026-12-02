@@ -264,7 +264,7 @@ def deadline_from_text(txt, posted):
 
 def fill_deadlines(jobs):
     """마감일이 비어 있는 공고는 상세 페이지를 열어 마감일을 채운다(한 번 시도한 건 다시 안 열음)."""
-    todo = [j for j in jobs if not j.get("deadline") and not j.get("dl_tried") and j.get("url")]
+    todo = [j for j in jobs if not j.get("deadline") and j.get("dl_tried") != 2 and j.get("url")]
     todo.sort(key=lambda j: j["date"] or j["first_seen"], reverse=True)
     for j in todo:
         if _dl_budget2[0] <= 0:
@@ -272,8 +272,13 @@ def fill_deadlines(jobs):
         _dl_budget2[0] -= 1
         try:
             txt = BeautifulSoup(fetch(j["url"]), "html.parser").get_text(" ")
+            if "nst.re.kr" in j["url"]:
+                # NST 게시판 상세 페이지는 각 연구소 공고 주소만 담고 있어서 그 링크를 따라간다
+                m = re.search(r"주소 링크\s*(https?://\S+)", txt)
+                if m:
+                    txt = BeautifulSoup(fetch(m[1]), "html.parser").get_text(" ")
             j["deadline"] = deadline_from_text(txt, j["date"] or j["first_seen"])
-            j["dl_tried"] = True
+            j["dl_tried"] = 2
         except Exception:
             pass   # 접속 실패는 다음에 다시 시도
 
@@ -362,7 +367,7 @@ def main():
                 if old.get(key, {}).get("closed"):
                     it["closed"] = old[key]["closed"]
                 if old.get(key, {}).get("dl_tried"):
-                    it["dl_tried"] = True
+                    it["dl_tried"] = old[key]["dl_tried"]
                     if not it.get("deadline") and old[key].get("deadline"):
                         it["deadline"] = old[key]["deadline"]
                 jobs[key] = it
