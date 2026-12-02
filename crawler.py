@@ -30,7 +30,8 @@ N_EXCLUDE = ["교원", "교사", "강사", "방호", "미화", "경비", "조리
 # 정출연·연구소 행정직용 (org_pat 이 있는 전국 소스)
 ADM = re.compile(r"행정|사무직|사무원|사무보조|사무행정|경영지원|일반직|지원직|총무|인사|회계|재무|홍보|사서")
 GEN = re.compile(r"직원|공개채용|정규직|계약직|신입|기간제|인턴")
-RES = re.compile(r"연구직|연구위원|박사|[Pp]ost|[Dd]oc|연수|연구인력|연구보조|전문연구|연구단|연구클러스터|연구원\s*(채용|모집)|\(연구원|연구원\)|인턴연구원|연구인턴|전문원|연구기술")
+RES = re.compile(r"연구직|연구위원|박사|[Pp]ost|[Dd]oc|연수|연구인력|연구보조|전문연구|연구단|연구클러스터|연구원\s*(채용|모집)|\(연구원|연구원\)|인턴연구원|연구인턴|전문원|연구기술|연구교원|연구교수")
+IRR = re.compile(r"교원|교수|초빙|임용|변호사|노무사|자문|간호|의료|병원|약사|방사선|시설|기계직|전기직|경비|방호|미화|조리|급식|운전|영양|입찰|위탁|용역")
 R_EXCLUDE = ["입찰", "합격", "발표", "결과", "용역", "방호", "미화", "경비", "조리", "급식", "운전원"]
 
 OUT = "docs/jobs.json"
@@ -139,7 +140,10 @@ def crawl(src, old):
             url = page_url if (not href or href.startswith(("javascript", "#"))) else urljoin(page_url, href)
 
             reason = ""
-            if PAT.search(row_text):
+            if src.get("non_research"):
+                if not RES.search(title) and not IRR.search(title):
+                    reason = "목록"
+            elif PAT.search(row_text):
                 reason = "목록"
             elif src.get("check_detail") and url != page_url:
                 key = src["name"] + title + find_date(row_text)
@@ -262,23 +266,74 @@ def deadline_from_text(txt, posted):
     return min(cands)[1].isoformat() if cands else ""
 
 
+_pdf_budget = [25]
+
+
+def fetch_bytes(url):
+    host = urlparse(url).netloc
+    if host in _dead_hosts:
+        raise RuntimeError(host)
+    try:
+        r = requests.get(url, headers=HEADERS, timeout=TIMEOUT, verify=False)
+    except (requests.exceptions.ConnectTimeout, requests.exceptions.ReadTimeout, requests.exceptions.ConnectionError):
+        _dead_hosts.add(host)
+        raise
+    r.raise_for_status()
+    time.sleep(0.7)
+    return r.content if len(r.content) <= 6_000_000 else b""
+
+
+def pdf_text(url):
+    import io
+    from pypdf import PdfReader
+    data = fetch_bytes(url)
+    if data[:4] != b"%PDF":
+        return ""
+    rd = PdfReader(io.BytesIO(data))
+    return " ".join((p.extract_text() or "") for p in rd.pages[:3])
+
+
 def fill_deadlines(jobs):
-    """마감일이 비어 있는 공고는 상세 페이지를 열어 마감일을 채운다(한 번 시도한 건 다시 안 열음)."""
-    todo = [j for j in jobs if not j.get("deadline") and j.get("dl_tried") != 2 and j.get("url")]
+    """마감일이 비어 있는 공고는 상세 페이지(필요하면 첨부 PDF)를 열어 마감일을 채운다."""
+    todo = [j for j in jobs if not j.get("deadline") and j.get("dl_tried") != 3 and j.get("url")]
     todo.sort(key=lambda j: j["date"] or j["first_seen"], reverse=True)
     for j in todo:
         if _dl_budget2[0] <= 0:
             break
         _dl_budget2[0] -= 1
+        posted = j["date"] or j["first_seen"]
         try:
-            txt = BeautifulSoup(fetch(j["url"]), "html.parser").get_text(" ")
-            if "nst.re.kr" in j["url"]:
+            page_url = j["url"]
+            soup = BeautifulSoup(fetch(page_url), "html.parser")
+            txt = soup.get_text(" ")
+            if "nst.re.kr" in page_url:
                 # NST 게시판 상세 페이지는 각 연구소 공고 주소만 담고 있어서 그 링크를 따라간다
                 m = re.search(r"주소 링크\s*(https?://\S+)", txt)
                 if m:
-                    txt = BeautifulSoup(fetch(m[1]), "html.parser").get_text(" ")
-            j["deadline"] = deadline_from_text(txt, j["date"] or j["first_seen"])
-            j["dl_tried"] = 2
+                    page_url = m[1]
+                    soup = BeautifulSoup(fetch(page_url), "html.parser")
+                    txt = soup.get_text(" ")
+            j["deadline"] = deadline_from_text(txt, posted)
+            if not j["deadline"] and _pdf_budget[0] > 0:
+                links = []
+                for a in soup.find_all("a", href=True):
+                    h = a["href"]
+                    lab = a.get_text(" ") + " " + h + " " + (a.parent.get_text(" ") if a.parent else "")
+                    if re.search(r"\.pdf", lab, re.I) and not h.startswith(("javascript", "#", "mailto")):
+                        u2 = urljoin(page_url, h)
+                        if u2 not in links:
+                            links.append(u2)
+                for u2 in links[:2]:
+                    if _pdf_budget[0] <= 0:
+                        break
+                    _pdf_budget[0] -= 1
+                    try:
+                        j["deadline"] = deadline_from_text(pdf_text(u2), posted)
+                    except Exception:
+                        continue
+                    if j["deadline"]:
+                        break
+            j["dl_tried"] = 3
         except Exception:
             pass   # 접속 실패는 다음에 다시 시도
 
