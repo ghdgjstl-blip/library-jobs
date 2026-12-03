@@ -648,15 +648,5 @@
       "https://postech.ac.kr/kor/newscenter/notice.do?mode=list&article.offset=30&articleLimit=30"
     ],
     "href_must": "articleNo="
-  },
-  {
-    "name": "POSTECH 채용사이트(포항공과대학교)",
-    "category": "과기원",
-    "non_research": true,
-    "href_must": "jobnoticeSn=",
-    "warn_empty": true,
-    "urls": [
-      "https://postech.recruiter.co.kr/app/jobnotice/list"
-    ]
   }
 ]
