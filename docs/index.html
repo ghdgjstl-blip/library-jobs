@@ -90,7 +90,18 @@ details.err div{margin-top:8px;line-height:1.6;word-break:break-all}
 footer{padding:20px 0 60px;font-size:12px;color:var(--mut)}
 @media (max-width:520px){h1{font-size:22px}.lab{display:none}.title{font-size:15px}}
 .gb2{right:80px;cursor:pointer;font-family:inherit}
-@media (max-width:520px){header{padding:16px 0 14px}.gb{position:static;display:inline-block;margin:0 8px 12px 0}.eyebrow{margin-top:2px}.bar{position:static;backdrop-filter:none;-webkit-backdrop-filter:none}.stats{gap:16px}.seg button{padding:7px 2px;font-size:13px}.seg button em{margin-left:2px}}
+
+.bar{position:static;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:0;background:none;padding:0}
+.seg{margin-bottom:0}
+.sbar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--bd);padding:10px 0}
+.srow{display:flex;gap:8px;align-items:center}
+.srow .search{flex:1;min-width:0}
+#fbtn{display:none;flex:none;align-items:center;gap:6px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;padding:0 14px;height:44px;font-size:14px;font-weight:600;font-family:inherit;cursor:pointer}
+#fbtn i{font-style:normal;font-size:11px;font-weight:800;background:var(--ac);color:var(--bg);border-radius:99px;min-width:18px;height:18px;line-height:18px;text-align:center;display:none}
+#fbtn.has i{display:inline-block}
+.fpanel{padding-bottom:6px}
+@media (max-width:700px){#fbtn{display:inline-flex}.fpanel{display:none;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:4px 12px 12px;margin:10px auto 0;box-shadow:var(--shadow)}.fpanel.open{display:block}.chip{padding:4px 10px;font-size:12.5px}.search input{padding-top:12px;padding-bottom:12px}.stat b{font-size:20px}.lead{font-size:13px}.count{margin-top:14px}.card{padding:13px 14px 11px;border-radius:16px}.seg{margin-top:12px}}
+@media (max-width:520px){header{padding:16px 0 14px}.gb{position:static;display:inline-block;margin:0 8px 12px 0}.eyebrow{margin-top:2px}.stats{gap:16px}.seg button{padding:7px 2px;font-size:13px}.seg button em{margin-left:2px}}
 .info{margin-top:5px;font-size:12.5px;color:var(--mut)}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
 .modal[hidden]{display:none}
@@ -124,11 +135,16 @@ footer{padding:20px 0 60px;font-size:12px;color:var(--mut)}
 </div>
 <div class="bar"><div class="wrap">
   <div class="seg" id="seg"></div>
+</div></div>
+<div class="sbar"><div class="wrap"><div class="srow">
   <div class="search">
     <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
     <input id="q" type="search" placeholder="기관명·제목 검색" autocomplete="off">
     <button id="qx" aria-label="지우기">×</button>
   </div>
+  <button id="fbtn" type="button" aria-expanded="false">필터<i id="fcnt"></i></button>
+</div></div></div>
+<div class="wrap fpanel" id="fpanel">
   <div class="row" id="strow" hidden><span class="lab">상태</span><div class="chips" id="stchips"></div></div>
   <div class="row"><span class="lab">분류</span><div class="chips" id="chips"></div></div>
   <div class="row"><span class="lab">지역</span><div class="chips" id="rchips"></div></div>
@@ -137,7 +153,7 @@ footer{padding:20px 0 60px;font-size:12px;color:var(--mut)}
     <label><input type="checkbox" id="onlyNew"> 최근 3일 새 공고만</label>
     <label><input type="checkbox" id="showEnded"> 마감된 공고 포함</label>
   </div>
-</div></div>
+</div>
 <div class="wrap">
   <div class="count" id="count"></div>
   <div id="note"></div>
@@ -364,6 +380,10 @@ fetch("jobs.json?"+Date.now()).then(function(r){return r.json()}).then(function(
   render();
 }).catch(function(){$("list").innerHTML='<div class="empty">공고 데이터를 불러오지 못했습니다.<br>잠시 후 새로고침해 주세요.</div>'});
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+(function(){var fb=document.getElementById("fbtn"),fp=document.getElementById("fpanel");if(!fb||!fp)return;
+function cnt(){var n=0;fp.querySelectorAll(".chip.on").forEach(function(c){if(!/^전체/.test(c.textContent.trim()))n++});if(document.getElementById("onlyNew").checked)n++;if(document.getElementById("showEnded").checked)n++;if(document.getElementById("sort").value!=="latest")n++;document.getElementById("fcnt").textContent=n;fb.classList.toggle("has",n>0)}
+fb.addEventListener("click",function(){var o=fp.classList.toggle("open");fb.setAttribute("aria-expanded",o)});
+fp.addEventListener("click",function(){setTimeout(cnt,60)});fp.addEventListener("change",function(){setTimeout(cnt,60)});setTimeout(cnt,800);setInterval(cnt,2000)})();
 </script>
 </body>
 </html>
