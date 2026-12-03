@@ -103,6 +103,12 @@ footer{padding:20px 0 60px;font-size:12px;color:var(--mut)}
 .mrow button.ghost{background:transparent;border:1px solid var(--bd);color:var(--tx)}
 .smsg{margin-top:8px;font-size:13px;color:var(--mut)}
 </style>
+<meta name="theme-color" content="#2f5d50">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="사서채용">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0BAMAAADP4xsBAAAAGFBMVEUuXE/7/PyWradihXtLcmdxkIcVSTqwwbz6+Wt0AAAACHRSTlP///////////OBUtQAAAGhSURBVHja7ZmxTsJQFIb/Vko0MRYMxoFBjHE3dTciYXHA+AaaOPlS8gAYHkEegMHJQUxKNHEwkV50UWOsg3DbQouXWxg0/zddTtovJze9h5N7AEIIIYQQQgghhBBCSMCC8pNVPydg5g/Xu4ovGIreTh/wBUwbMA4aM8u6YuDxHQDeYCwCcJfOizczyLpiXw2Xg6x/yK+2U6kztWYu+BVRAyjYbU11prZRjwRG1YC/VmxNr3Y8MRoaVwPIriTZk9SbYjwWqwZ8Ea8w0x+NpOzM+Z1GqqmeTGbSB/vyOVxay6G4XZLn77ilmbU04ysSD3xd3Q05iQ9n053SKWoIPH58VFP9dysf8nJlPYWLQ9BRHdU1i+qefPHsMtyQ3cpCdZ1+Qy7iwx9Cc0Osh11Z9NxQvCZ7V/RYVKmmmkWV7SQrH9VUU0011VRPrd7B3O5Um69loSQubPU0bt1Dd/kJ/+gTb/V/mRVUXC9RfXrfSDk8qXb6MWqFCYrSXKZ6JyJqo/zcmtnIB44nBurk4YB+T+uUAGt7H4QQQgghhBBCCCHkP/EN1Xptr6SfKuMAAAAASUVORK5CYII=">
 </head>
 <body>
 <div class="wrap">
@@ -356,6 +362,7 @@ fetch("jobs.json?"+Date.now()).then(function(r){return r.json()}).then(function(
   if(d.errors && d.errors.length){$("err").hidden=false; $("errbody").innerHTML=d.errors.map(esc).join("<br>");}
   render();
 }).catch(function(){$("list").innerHTML='<div class="empty">공고 데이터를 불러오지 못했습니다.<br>잠시 후 새로고침해 주세요.</div>'});
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
 </script>
 </body>
 </html>
