@@ -1,11 +1,12 @@
 {
   "v": 3,
-  "updated": "2026-12-04 03:19 KST",
+  "updated": "2026-12-04 03:45 KST",
   "errors": [
     "목원대학교: 403 Client Error: Forbidden for url: https://www.mokwon.ac.kr/kr/html/sub06/0601.html?mode=L&GotoPage=1",
     "충남대 문헌정보학과(사서 공고 모음): 504 Server Error: Gateway Time-out for url: https://lis.cnu.ac.kr/lis/notice/notice-job.do",
     "정책브리핑 채용정보(나라일터): ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
-    "DGIST(대구경북과학기술원): ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
+    "DGIST(대구경북과학기술원): ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+    "POSTECH 채용사이트(포항공과대학교): 0건 수집(페이지 6250자, 링크 0개, articleNo 0회, 샘플:                      <!doctype html> <html lang=\"ko\"> <head>        <title></title> <meta charset=\"utf-8\" /> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <meta http-equiv=\"expires\" c)"
   ],
   "jobs": [
     {
