@@ -351,7 +351,7 @@ BAD_HOST = re.compile(r"alio\.go\.kr|alioplus|mofe\.go\.kr|youtube|facebook|inst
 
 def fill_deadlines(jobs):
     """상세 페이지(필요하면 첨부 PDF)를 열어 마감일이 비어 있으면 채우고, 공고 요약도 만든다."""
-    todo = [j for j in jobs if j.get("dl_tried") != 5 and j.get("url")]
+    todo = [j for j in jobs if (j.get("dl_tried") != 5 or (not j.get("deadline") and "dl_hint" not in j)) and j.get("url")]
     todo.sort(key=lambda j: j["date"] or j["first_seen"], reverse=True)
     for j in todo:
         if _dl_budget2[0] <= 0:
@@ -405,6 +405,16 @@ def fill_deadlines(jobs):
                     j["deadline"] = deadline_from_text(ptxt, posted)
                     if j["deadline"]:
                         break
+            if not j.get("deadline"):
+                # 마감일을 못 찾은 이유를 나중에 분석할 수 있게 주변 문구를 남긴다
+                flat = " ".join(alltxt.split())
+                sn = []
+                for mm in re.finditer(r"접수|마감|지원\s*기간|공고\s*기간|모집\s*기간|원서", flat):
+                    sn.append(flat[max(0, mm.start() - 30): mm.start() + 90])
+                    if len(sn) >= 4:
+                        break
+                att = [a.get_text(" ", strip=True)[:40] for a in soup.find_all("a", href=True) if re.search(r"hwp|pdf|download|첨부|file", a["href"] + a.get_text(), re.I)][:4]
+                j["dl_hint"] = {"len": len(flat), "snip": sn, "att": att}
             info = info_from_text(j["title"], alltxt)
             if info:
                 j["info"] = info
@@ -498,7 +508,7 @@ def main():
                     it["closed"] = old[key]["closed"]
                 if old.get(key, {}).get("dl_tried"):
                     it["dl_tried"] = old[key]["dl_tried"]
-                    for f in ("info", "link"):
+                    for f in ("info", "link", "dl_hint"):
                         if old[key].get(f):
                             it[f] = old[key][f]
                     if not it.get("deadline") and old[key].get("deadline"):
