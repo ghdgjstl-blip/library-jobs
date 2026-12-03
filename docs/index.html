@@ -90,6 +90,7 @@ details.err div{margin-top:8px;line-height:1.6;word-break:break-all}
 footer{padding:20px 0 60px;font-size:12px;color:var(--mut)}
 @media (max-width:520px){h1{font-size:22px}.lab{display:none}.title{font-size:15px}}
 .gb2{right:80px;cursor:pointer;font-family:inherit}
+@media (max-width:520px){header{padding:16px 0 14px}.gb{position:static;display:inline-block;margin:0 8px 12px 0}.eyebrow{margin-top:2px}.bar{position:static;backdrop-filter:none;-webkit-backdrop-filter:none}.stats{gap:16px}.seg button{padding:7px 2px;font-size:13px}.seg button em{margin-left:2px}}
 .info{margin-top:5px;font-size:12.5px;color:var(--mut)}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
 .modal[hidden]{display:none}
@@ -125,7 +126,7 @@ footer{padding:20px 0 60px;font-size:12px;color:var(--mut)}
   <div class="seg" id="seg"></div>
   <div class="search">
     <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
-    <input id="q" type="search" placeholder="기관명·제목 검색 (예: 국립, 행정, 계약직)" autocomplete="off">
+    <input id="q" type="search" placeholder="기관명·제목 검색" autocomplete="off">
     <button id="qx" aria-label="지우기">×</button>
   </div>
   <div class="row" id="strow" hidden><span class="lab">상태</span><div class="chips" id="stchips"></div></div>
