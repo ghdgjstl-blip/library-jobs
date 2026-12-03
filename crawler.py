@@ -147,6 +147,8 @@ def crawl(src, old):
             row_text = " ".join(row.get_text(" ", strip=True).split()) if row else title
             if not title or id(row) in seen_rows:
                 continue
+            if src.get("href_must") and not re.search(src["href_must"], href):
+                continue   # 메뉴·배너 링크를 거르고 게시글 링크만 쓴다
             if src.get("title_must") and not re.search(src["title_must"], title):
                 continue   # 종합 공지 게시판처럼 채용 외 글이 섞인 곳은 제목에 채용 관련 단어가 있는 글만 쓴다
             if not any(w in row_text for w in RECRUIT) or (any(x in title for x in EXCLUDE_TITLE) and not CLOSE_PAT.search(title)):
@@ -360,7 +362,7 @@ BAD_HOST = re.compile(r"alio\.go\.kr|alioplus|mofe\.go\.kr|youtube|facebook|inst
 
 def fill_deadlines(jobs):
     """상세 페이지(필요하면 첨부 PDF)를 열어 마감일이 비어 있으면 채우고, 공고 요약도 만든다."""
-    todo = [j for j in jobs if (j.get("dl_tried") != 5 or (not j.get("deadline") and "dl_hint" not in j)) and j.get("url")]
+    todo = [j for j in jobs if (j.get("dl_tried") != 5 or (not j.get("deadline") and j.get("dl_ver") != 2)) and j.get("url")]
     todo.sort(key=lambda j: j["date"] or j["first_seen"], reverse=True)
     for j in todo:
         if _dl_budget2[0] <= 0:
@@ -428,6 +430,7 @@ def fill_deadlines(jobs):
             if info:
                 j["info"] = info
             j["dl_tried"] = 5
+            j["dl_ver"] = 2   # 마감일 패턴 개선 후 한 번 다시 시도했다는 표시
         except Exception:
             pass   # 접속 실패는 다음에 다시 시도
 
@@ -517,7 +520,7 @@ def main():
                     it["closed"] = old[key]["closed"]
                 if old.get(key, {}).get("dl_tried"):
                     it["dl_tried"] = old[key]["dl_tried"]
-                    for f in ("info", "link", "dl_hint"):
+                    for f in ("info", "link", "dl_hint", "dl_ver"):
                         if old[key].get(f):
                             it[f] = old[key][f]
                     if not it.get("deadline") and old[key].get("deadline"):
