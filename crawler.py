@@ -147,6 +147,8 @@ def crawl(src, old):
             row_text = " ".join(row.get_text(" ", strip=True).split()) if row else title
             if not title or id(row) in seen_rows:
                 continue
+            if src.get("title_must") and not re.search(src["title_must"], title):
+                continue   # 종합 공지 게시판처럼 채용 외 글이 섞인 곳은 제목에 채용 관련 단어가 있는 글만 쓴다
             if not any(w in row_text for w in RECRUIT) or (any(x in title for x in EXCLUDE_TITLE) and not CLOSE_PAT.search(title)):
                 continue
             seen_rows.add(id(row))
@@ -267,6 +269,7 @@ def disabled_only(t):
 
 DL_KEY = re.compile(r"(접수|모집|공고|지원|마감|원서|서류)[^~]{0,30}?~\s*(?:(20\d{2})\s*[.\-/년]\s*)?(\d{1,2})\s*[.\-/월]\s*(\d{1,2})")
 DL_END = re.compile(r"마감(?:일|일시)?\s*[:：]?\s*(20\d{2})\s*[.\-/년]\s*(\d{1,2})\s*[.\-/월]\s*(\d{1,2})")
+DL_UNTIL = re.compile(r"(?:접수|마감|지원|모집)\s*기?간?\s*[:：]?\s*(20\d{2})\s*[.\-/년]\s*(\d{1,2})\s*[.\-/월]\s*(\d{1,2})\s*일?\s*(?:\(\s*[월화수목금토일]\s*\))?\s*(?:\d{1,2}\s*:\s*\d{2}\s*)?까지")
 _tried = set()
 _dl_budget2 = [200]
 
@@ -293,8 +296,14 @@ def deadline_from_text(txt, posted):
             cands.append((m.start(), datetime.date(int(m[1]), int(m[2]), int(m[3]))))
         except ValueError:
             pass
+    for m in DL_UNTIL.finditer(txt):
+        try:
+            cands.append((m.start(), datetime.date(int(m[1]), int(m[2]), int(m[3]))))
+        except ValueError:
+            pass
     if base:
-        cands = [c for c in cands if base - datetime.timedelta(days=5) <= c[1] <= base + datetime.timedelta(days=150)]
+        # 이미 마감된 공고도 마감일을 채워 두면 자동으로 숨겨진다(기준일 45일 전까지 허용)
+        cands = [c for c in cands if base - datetime.timedelta(days=45) <= c[1] <= base + datetime.timedelta(days=150)]
     return min(cands)[1].isoformat() if cands else ""
 
 

@@ -637,5 +637,16 @@
         }
       }
     ]
+  },
+  {
+    "name": "POSTECH(포항공과대학교)",
+    "category": "과기원",
+    "non_research": true,
+    "title_must": "채용|모집|임용|공채",
+    "selector": ".b-title-box a",
+    "urls": [
+      "https://postech.ac.kr/kor/newscenter/notice.do?mode=list&article.offset=0&articleLimit=30",
+      "https://postech.ac.kr/kor/newscenter/notice.do?mode=list&article.offset=30&articleLimit=30"
+    ]
   }
 ]
