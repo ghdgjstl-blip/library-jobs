@@ -526,6 +526,10 @@ def main():
                     if not it.get("deadline") and old[key].get("deadline"):
                         it["deadline"] = old[key]["deadline"]
                 jobs[key] = it
+            if src.get("warn_empty") and not found:
+                html = fetch(src["urls"][0])
+                i = html.find("articleNo=")
+                errors.append(f"{src['name']}: 0건 수집(페이지 {len(html)}자, 링크 {html.count('<a ')}개, articleNo {html.count('articleNo=')}회, 샘플: {html[max(0, i - 120): i + 160] if i >= 0 else html[:200]})".replace("\n", " "))
         except Exception as e:
             errors.append(f"{src['name']}: {str(e)[:160]}")
     for k, v in old.items():

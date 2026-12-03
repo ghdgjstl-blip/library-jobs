@@ -647,6 +647,7 @@
       "https://postech.ac.kr/kor/newscenter/notice.do?mode=list&article.offset=0&articleLimit=30",
       "https://postech.ac.kr/kor/newscenter/notice.do?mode=list&article.offset=30&articleLimit=30"
     ],
-    "href_must": "articleNo="
+    "href_must": "articleNo=",
+    "warn_empty": true
   }
 ]
