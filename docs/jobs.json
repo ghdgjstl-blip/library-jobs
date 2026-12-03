@@ -1,12 +1,10 @@
 {
   "v": 3,
-  "updated": "2026-12-04 03:45 KST",
+  "updated": "2026-12-04 08:04 KST",
   "errors": [
     "목원대학교: 403 Client Error: Forbidden for url: https://www.mokwon.ac.kr/kr/html/sub06/0601.html?mode=L&GotoPage=1",
-    "충남대 문헌정보학과(사서 공고 모음): 504 Server Error: Gateway Time-out for url: https://lis.cnu.ac.kr/lis/notice/notice-job.do",
     "정책브리핑 채용정보(나라일터): ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
-    "DGIST(대구경북과학기술원): ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
-    "POSTECH 채용사이트(포항공과대학교): 0건 수집(페이지 6250자, 링크 0개, articleNo 0회, 샘플:                      <!doctype html> <html lang=\"ko\"> <head>        <title></title> <meta charset=\"utf-8\" /> <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrome=1\"> <meta http-equiv=\"expires\" c)"
+    "DGIST(대구경북과학기술원): ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
   ],
   "jobs": [
     {
@@ -349,7 +347,8 @@
         "att": [
           "김천대학교+계약직+직원+채용+계획(안).hwp"
         ]
-      }
+      },
+      "dl_ver": 2
     },
     {
       "school": "충남대 문헌정보학과(사서 공고 모음)",
@@ -372,7 +371,8 @@
           " 지원자격 : 사서 자격증 보유자(준사서 이상) 4. 모집기간 : 2026. 8. 3(월) ~ 8. 9(일) 자세한 사항은 홈페이지 참고 : https://www.hsc.ac.kr/site/hsc/boardView."
         ],
         "att": []
-      }
+      },
+      "dl_ver": 2
     },
     {
       "school": "충남대 문헌정보학과(사서 공고 모음)",
@@ -399,7 +399,8 @@
           "(공고문) 2026년 제6회 천안시 지방임기제공무원 채용시험 시행계획 공",
           "응시원서 등 제출서류 양식.hwpx"
         ]
-      }
+      },
+      "dl_ver": 2
     },
     {
       "school": "충남대 문헌정보학과(사서 공고 모음)",
@@ -424,7 +425,8 @@
         "att": [
           "김천대학교+계약직+직원+채용+계획(안).hwp"
         ]
-      }
+      },
+      "dl_ver": 2
     },
     {
       "school": "충남대 문헌정보학과(사서 공고 모음)",
@@ -450,7 +452,8 @@
         "att": [
           "2026학년도 영선중학교 기간제 교원 채용 공고(사서)(3차).hwp"
         ]
-      }
+      },
+      "dl_ver": 2
     },
     {
       "school": "KAIST",
