@@ -1,9 +1,8 @@
 {
   "v": 3,
-  "updated": "2026-12-04 01:49 KST",
+  "updated": "2026-12-04 02:37 KST",
   "errors": [
     "목원대학교: 403 Client Error: Forbidden for url: https://www.mokwon.ac.kr/kr/html/sub06/0601.html?mode=L&GotoPage=1",
-    "충남대 문헌정보학과(사서 공고 모음): 504 Server Error: Gateway Time-out for url: https://lis.cnu.ac.kr/lis/notice/notice-job.do",
     "정책브리핑 채용정보(나라일터): ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
     "DGIST(대구경북과학기술원): ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
   ],
@@ -338,7 +337,16 @@
         "type": "계약직",
         "cert": "사서자격증 우대"
       },
-      "link": "https://www.gimcheon.ac.kr/site/gimcheon/html/sub6/060302.html?mode=V&rmng_no=561"
+      "link": "https://www.gimcheon.ac.kr/site/gimcheon/html/sub6/060302.html?mode=V&rmng_no=561",
+      "dl_hint": {
+        "len": 2641,
+        "snip": [
+          " 자세한 내용은 붙임문서 참조 ★ 제출서류 1. 채용지원서 1부(대학 홈페이지에서 작성-하단 유의사항 참조) 2. 자기소개서 1부(대학 홈페이지에서 작성-하단 유의사항 참조) 3. 기타서류(최종합격자에 한해서 별도제"
+        ],
+        "att": [
+          "김천대학교+계약직+직원+채용+계획(안).hwp"
+        ]
+      }
     },
     {
       "school": "충남대 문헌정보학과(사서 공고 모음)",
@@ -354,7 +362,14 @@
         "type": "임기제",
         "cert": "사서자격증 필요"
       },
-      "link": "https://www.hsc.ac.kr/site/hsc/boardView.do?post=100947&key=45&boardSeq=141"
+      "link": "https://www.hsc.ac.kr/site/hsc/boardView.do?post=100947&key=45&boardSeq=141",
+      "dl_hint": {
+        "len": 2018,
+        "snip": [
+          " 지원자격 : 사서 자격증 보유자(준사서 이상) 4. 모집기간 : 2026. 8. 3(월) ~ 8. 9(일) 자세한 사항은 홈페이지 참고 : https://www.hsc.ac.kr/site/hsc/boardView."
+        ],
+        "att": []
+      }
     },
     {
       "school": "충남대 문헌정보학과(사서 공고 모음)",
@@ -368,6 +383,19 @@
       "dl_tried": 5,
       "info": {
         "type": "임기제"
+      },
+      "dl_hint": {
+        "len": 5571,
+        "snip": [
+          "공무원(도서관운영요원) 2. 채용인원 : 17명 3. 접수시간 : 2026. 7. 24.(금) ~ 7. 28.(화) (3일간, 주말제외) 4. 지원방법 : 방문 또는 우편접수(천안시 행정지원과 인사팀/6층) ※ 공고",
+          "(3일간, 주말제외) 4. 지원방법 : 방문 또는 우편접수(천안시 행정지원과 인사팀/6층) ※ 공고문 참고 첨부 (공고문) 2026년 제6회 천안시 지방임기제공무원 채용시험 시행계획 공고(재공고 포함).pdf (미리",
+          " 시행계획 공고(재공고 포함).pdf (미리보기) 응시원서 등 제출서류 양식.hwpx 목록 이전글 [경북] 김천대학교 도서관 계약직 직원(사서) 채용 공고 다음글 [강원] 한림성심대학교 도서관 사서 모집 세계로 도약",
+          "인원이 선발예정 인원과 같거나 적은 경우에 해당 (응시원서를 기 접수한 응시자는 별도 절차 없이 재공고에 따른 응시원서를 제출한 것으로 간주하여 시험절차를 진행) 2026년 7월 10일 천안시인사위원회위원장 1 채용"
+        ],
+        "att": [
+          "(공고문) 2026년 제6회 천안시 지방임기제공무원 채용시험 시행계획 공",
+          "응시원서 등 제출서류 양식.hwpx"
+        ]
       }
     },
     {
@@ -384,7 +412,16 @@
         "type": "계약직",
         "cert": "사서자격증 우대"
       },
-      "link": "https://www.gimcheon.ac.kr/site/gimcheon/html/sub6/060302.html?mode=V&rmng_no=530"
+      "link": "https://www.gimcheon.ac.kr/site/gimcheon/html/sub6/060302.html?mode=V&rmng_no=530",
+      "dl_hint": {
+        "len": 2643,
+        "snip": [
+          " 자세한 내용은 붙임문서 참조 ★ 제출서류 1. 채용지원서 1부(대학 홈페이지에서 작성-하단 유의사항 참조) 2. 자기소개서 1부(대학 홈페이지에서 작성-하단 유의사항 참조) 3. 기타서류(최종합격자에 한해서 별도제"
+        ],
+        "att": [
+          "김천대학교+계약직+직원+채용+계획(안).hwp"
+        ]
+      }
     },
     {
       "school": "충남대 문헌정보학과(사서 공고 모음)",
@@ -398,6 +435,18 @@
       "dl_tried": 5,
       "info": {
         "type": "기간제"
+      },
+      "dl_hint": {
+        "len": 2378,
+        "snip": [
+          "용 시 ~ 2027. 2. 28. ○ 전형일정 및 서류접수 1. 1차 시험: 서류전형 (5배수) - 1차 시험 응시자 제출서류 * 응시원서 1부. (붙임서식, 연락 가능한 전화번호 반드시 기재) * 자기소개서 1부.",
+          "전형 (5배수) - 1차 시험 응시자 제출서류 * 응시원서 1부. (붙임서식, 연락 가능한 전화번호 반드시 기재) * 자기소개서 1부. (붙임서식) * 미경력확인서(해당자에 한함) - 1차 원서접수 기간, 장소, 방",
+          "(붙임서식) * 미경력확인서(해당자에 한함) - 1차 원서접수 기간, 장소, 방법 안내 * 접수기간: 2026. 05. 22.(금) ~ 2026. 06. 02.(화) 12시까지 2026. 6. 4.(목) ~ 2026",
+          "임서식) * 미경력확인서(해당자에 한함) - 1차 원서접수 기간, 장소, 방법 안내 * 접수기간: 2026. 05. 22.(금) ~ 2026. 06. 02.(화) 12시까지 2026. 6. 4.(목) ~ 2026. "
+        ],
+        "att": [
+          "2026학년도 영선중학교 기간제 교원 채용 공고(사서)(3차).hwp"
+        ]
       }
     },
     {
@@ -1206,21 +1255,6 @@
           "다운로드"
         ]
       }
-    },
-    {
-      "school": "세계김치연구소",
-      "category": "정출연·연구소",
-      "title": "2026년 제9차 직원 채용 공고",
-      "url": "https://www.nst.re.kr/www/selectBbsNttView.do?key=61&bbsNo=19&nttNo=52626&searchCtgry=&searchCnd=all&searchKrwd=&integrDeptCode=&pageIndex=3",
-      "date": "2026-11-02",
-      "reason": "전국",
-      "deadline": "",
-      "first_seen": "2026-12-04",
-      "link": "https://www.wikim.re.kr/board.es?mid=a10403020000&bid=0010&list_no=4814&act=view",
-      "info": {
-        "type": "정규직"
-      },
-      "dl_tried": 5
     },
     {
       "school": "한국기계연구원",
