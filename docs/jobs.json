@@ -1,10 +1,8 @@
 {
   "v": 3,
-  "updated": "2026-12-04 01:25 KST",
+  "updated": "2026-12-04 01:47 KST",
   "errors": [
-    "목원대학교: 403 Client Error: Forbidden for url: https://www.mokwon.ac.kr/kr/html/sub06/0601.html?mode=L&GotoPage=1",
-    "충남대 문헌정보학과(사서 공고 모음): 504 Server Error: Gateway Time-out for url: https://lis.cnu.ac.kr/lis/notice/notice-job.do",
-    "DGIST(대구경북과학기술원): ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
+    "DGIST(대구경북과학기술원): ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))"
   ],
   "jobs": [
     {
@@ -1123,6 +1121,21 @@
         "type": "정규직"
       },
       "link": "https://www.kbsi.re.kr/board/view?menuId=MENU002051102000000&boardId=BOARD00086&pageNum=1&rowCnt=20&titleId=ijuk230JqN"
+    },
+    {
+      "school": "세계김치연구소",
+      "category": "정출연·연구소",
+      "title": "2026년 제9차 직원 채용 공고",
+      "url": "https://www.nst.re.kr/www/selectBbsNttView.do?key=61&bbsNo=19&nttNo=52626&searchCtgry=&searchCnd=all&searchKrwd=&integrDeptCode=&pageIndex=3",
+      "date": "2026-11-02",
+      "reason": "전국",
+      "deadline": "",
+      "first_seen": "2026-12-04",
+      "link": "https://www.wikim.re.kr/board.es?mid=a10403020000&bid=0010&list_no=4814&act=view",
+      "info": {
+        "type": "정규직"
+      },
+      "dl_tried": 5
     },
     {
       "school": "한국기계연구원",
