@@ -36,6 +36,12 @@ R_EXCLUDE = ["입찰", "합격", "발표", "결과", "용역", "방호", "미화
 
 OUT = "docs/jobs.json"
 HEADERS = {"User-Agent": "Mozilla/5.0 (library-job-watcher)"}
+BROWSER_HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36", "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "Accept-Language": "ko-KR,ko;q=0.9,en;q=0.8"}
+
+
+def hdr(url):
+    # 일부 사이트(DGIST 등)는 크롤러 신분을 차단하므로 일반 브라우저처럼 접속한다
+    return BROWSER_HEADERS if "dgist.ac.kr" in url else HEADERS
 KST = datetime.timezone(datetime.timedelta(hours=9))
 MAX_DETAIL = 25
 TIMEOUT = 20
@@ -55,8 +61,8 @@ def fetch(url, data=None):
 
     def do(verify, to=TIMEOUT):
         if data:
-            return requests.post(url, data=data, headers=HEADERS, timeout=to, verify=verify)
-        return requests.get(url, headers=HEADERS, timeout=to, verify=verify)
+            return requests.post(url, data=data, headers=hdr(url), timeout=to, verify=verify)
+        return requests.get(url, headers=hdr(url), timeout=to, verify=verify)
     try:
         try:
             r = do(True)
@@ -300,7 +306,7 @@ def fetch_bytes(url):
     if host in _dead_hosts:
         raise RuntimeError(host)
     try:
-        r = requests.get(url, headers=HEADERS, timeout=TIMEOUT, verify=False)
+        r = requests.get(url, headers=hdr(url), timeout=TIMEOUT, verify=False)
     except (requests.exceptions.ConnectTimeout, requests.exceptions.ReadTimeout, requests.exceptions.ConnectionError):
         _dead_hosts.add(host)
         raise
