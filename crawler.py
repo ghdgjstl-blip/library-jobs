@@ -362,7 +362,7 @@ BAD_HOST = re.compile(r"alio\.go\.kr|alioplus|mofe\.go\.kr|youtube|facebook|inst
 
 def fill_deadlines(jobs):
     """상세 페이지(필요하면 첨부 PDF)를 열어 마감일이 비어 있으면 채우고, 공고 요약도 만든다."""
-    todo = [j for j in jobs if (j.get("dl_tried") != 5 or (not j.get("deadline") and j.get("dl_ver") != 2) or (j.get("link") and "nst.re.kr" in j.get("url", "") and j.get("lk_ver") != 1)) and j.get("url")]
+    todo = [j for j in jobs if (j.get("dl_tried") != 5 or (not j.get("deadline") and j.get("dl_ver") != 2) or ("nst.re.kr" in j.get("url", "") and j.get("lk_ver") != 2)) and j.get("url")]
     todo.sort(key=lambda j: j["date"] or j["first_seen"], reverse=True)
     for j in todo:
         if _dl_budget2[0] <= 0:
@@ -378,6 +378,8 @@ def fill_deadlines(jobs):
                 m = re.search(r"주소 링크\s*(https?://\S+)", txt)
                 if m:
                     page_url = m[1].replace("&amp;", "&")
+                    # 화학연: NST에 적힌 주소가 잘못된 형태라 실제 공고 주소 형식으로 고친다
+                    page_url = re.sub(r"(krict\.re\.kr/prog/jobOffer/)kor(sub\d+_\d+_\d+_\d+)\.do\?nttId=(\d+)\S*", r"\1kor/\2/view.do?nttId=\3&pageIndex=1", page_url)
                     j["link"] = page_url
                     try:
                         raw = fetch(page_url)
@@ -437,7 +439,7 @@ def fill_deadlines(jobs):
                 j["info"] = info
             j["dl_tried"] = 5
             j["dl_ver"] = 2   # 마감일 패턴 개선 후 한 번 다시 시도했다는 표시
-            j["lk_ver"] = 1   # 연구소 링크가 살아 있는지 확인했다는 표시
+            j["lk_ver"] = 2   # 연구소 링크를 확인·보정했다는 표시
         except Exception:
             pass   # 접속 실패는 다음에 다시 시도
 
