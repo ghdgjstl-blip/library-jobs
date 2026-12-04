@@ -362,7 +362,7 @@ BAD_HOST = re.compile(r"alio\.go\.kr|alioplus|mofe\.go\.kr|youtube|facebook|inst
 
 def fill_deadlines(jobs):
     """상세 페이지(필요하면 첨부 PDF)를 열어 마감일이 비어 있으면 채우고, 공고 요약도 만든다."""
-    todo = [j for j in jobs if (j.get("dl_tried") != 5 or (not j.get("deadline") and j.get("dl_ver") != 2)) and j.get("url")]
+    todo = [j for j in jobs if (j.get("dl_tried") != 5 or (not j.get("deadline") and j.get("dl_ver") != 2) or (j.get("link") and "nst.re.kr" in j.get("url", "") and j.get("lk_ver") != 1)) and j.get("url")]
     todo.sort(key=lambda j: j["date"] or j["first_seen"], reverse=True)
     for j in todo:
         if _dl_budget2[0] <= 0:
@@ -380,10 +380,16 @@ def fill_deadlines(jobs):
                     page_url = m[1].replace("&amp;", "&")
                     j["link"] = page_url
                     try:
-                        soup = BeautifulSoup(fetch(page_url), "html.parser")
-                        txt = soup.get_text(" ")
-                    except Exception:
-                        pass   # 연구소 사이트에 못 들어가도 링크는 저장
+                        raw = fetch(page_url)
+                        if re.search(r"존재하지\s*않는|찾을\s*수\s*없|삭제된\s*(게시|글|공고)|잘못된\s*(접근|경로|주소)", raw[:6000]):
+                            j.pop("link", None)   # 연구소 쪽에서 없어진 페이지면 NST 게시글 주소를 그대로 쓴다
+                        else:
+                            soup = BeautifulSoup(raw, "html.parser")
+                            txt = soup.get_text(" ")
+                    except Exception as e:
+                        if re.search(r"\b(404|410)\b", str(e)):
+                            j.pop("link", None)
+                        # 그 밖의 접속 실패(시간 초과 등)는 링크를 그대로 둔다
             elif "alio.go.kr" in page_url or "lis.cnu.ac.kr" in page_url:
                 # 중계 사이트 상세 페이지 안에 있는 원문 공고 주소를 찾는다
                 for a in soup.find_all("a", href=True):
@@ -431,6 +437,7 @@ def fill_deadlines(jobs):
                 j["info"] = info
             j["dl_tried"] = 5
             j["dl_ver"] = 2   # 마감일 패턴 개선 후 한 번 다시 시도했다는 표시
+            j["lk_ver"] = 1   # 연구소 링크가 살아 있는지 확인했다는 표시
         except Exception:
             pass   # 접속 실패는 다음에 다시 시도
 
@@ -520,7 +527,7 @@ def main():
                     it["closed"] = old[key]["closed"]
                 if old.get(key, {}).get("dl_tried"):
                     it["dl_tried"] = old[key]["dl_tried"]
-                    for f in ("info", "link", "dl_hint", "dl_ver"):
+                    for f in ("info", "link", "dl_hint", "dl_ver", "lk_ver"):
                         if old[key].get(f):
                             it[f] = old[key][f]
                     if not it.get("deadline") and old[key].get("deadline"):
