@@ -1,9 +1,10 @@
 {
   "v": 3,
-  "updated": "2026-12-05 07:16 KST",
+  "updated": "2026-12-05 16:43 KST",
   "errors": [
     "목원대학교: 403 Client Error: Forbidden for url: https://www.mokwon.ac.kr/kr/html/sub06/0601.html?mode=L&GotoPage=1",
     "우송대학교: HTTPSConnectionPool(host='sso.wsu.ac.kr', port=443): Max retries exceeded with url: /svc/tk/Auth.eps?id=www&ac=N&RelayState=%2Fboard%2Findex.jsp%3Fcode%3Dcommun",
+    "충남대 문헌정보학과(사서 공고 모음): 504 Server Error: Gateway Time-out for url: https://lis.cnu.ac.kr/lis/notice/notice-job.do",
     "정책브리핑 채용정보(나라일터): ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
     "DGIST(대구경북과학기술원): ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
   ],
@@ -17,11 +18,11 @@
       "reason": "전국",
       "deadline": "2026-12-18",
       "first_seen": "2026-12-05",
-      "link": "https://kiep.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=274461",
+      "dl_tried": 5,
       "info": {
         "type": "인턴"
       },
-      "dl_tried": 5,
+      "link": "https://kiep.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=274461",
       "dl_ver": 2,
       "lk_ver": 2
     },
@@ -34,11 +35,11 @@
       "reason": "전국",
       "deadline": "2026-12-15",
       "first_seen": "2026-12-05",
-      "link": "https://www.kims.re.kr/v17/bbx/board.php?bx_table=03_05&wr_id=661",
+      "dl_tried": 5,
       "info": {
         "type": "인턴"
       },
-      "dl_tried": 5,
+      "link": "https://www.kims.re.kr/v17/bbx/board.php?bx_table=03_05&wr_id=661",
       "dl_ver": 2,
       "lk_ver": 2
     },
@@ -96,11 +97,11 @@
       "reason": "전국",
       "deadline": "2026-12-11",
       "first_seen": "2026-12-05",
-      "link": "https://www.comwel.or.kr/recruit/hp/main.do",
+      "dl_tried": 5,
       "info": {
         "type": "공무직"
       },
-      "dl_tried": 5,
+      "link": "https://www.comwel.or.kr/recruit/hp/main.do",
       "dl_ver": 2,
       "lk_ver": 2
     },
