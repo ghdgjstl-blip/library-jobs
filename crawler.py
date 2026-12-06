@@ -239,6 +239,18 @@ def crawl(src, old):
     return items
 
 
+def auto_ok(src, it):
+    t = it.get("title", "")
+    if len(re.sub(r"\s", "", t)) < 9:
+        return False
+    if src.get("junior") and "조교" in t:
+        return False
+    if it.get("category") == "대학(행정직)":
+        short = re.sub(r"(대학교|대학)$", "", re.sub(r"\(.*?\)", "", src["name"])).strip()
+        return bool(STAFF_REG.search(t) and not STAFF_NO.search(t) and (ORG_OK.search(t) or (len(short) >= 2 and short in t)))
+    return bool(LIB_T.search(t))
+
+
 def crawl_nationwide(src):
     items = []
     for u in src["urls"]:
@@ -581,6 +593,8 @@ def main():
                 html = fetch(src["urls"][0])
                 i = html.find("articleNo=")
                 err = f"{src['name']}: 0건 수집(후보글 {src.get('_cand', 0)}개 검사, 페이지 {len(html)}자, 링크 {html.count('<a ')}개, articleNo {html.count('articleNo=')}회, 샘플: {html[max(0, i - 120): i + 160] if i >= 0 else html[:200]})".replace("\n", " ")
+            if src.get("auto"):
+                found = [it for it in found if auto_ok(src, it)]   # 이전 결과를 재사용한 항목도 같은 기준으로 다시 거른다
             return found, err
         except Exception as e:
             return [], f"{src['name']}: {str(e)[:160]}"
