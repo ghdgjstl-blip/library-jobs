@@ -941,5 +941,93 @@
   "max_detail": 10,
   "junior": false,
   "href_must": "BoardMode=view"
+ },
+ {
+  "name": "공주교육대학교",
+  "category": "대학",
+  "urls": [
+   "https://www.gjue.ac.kr/kor/article/BBSMSTR_000000000111"
+  ],
+  "staff": true,
+  "check_detail": true,
+  "max_detail": 10,
+  "junior": false
+ },
+ {
+  "name": "세한대학교",
+  "category": "대학",
+  "urls": [
+   "https://www.sehan.ac.kr/sehan/230/subview.do"
+  ],
+  "staff": true,
+  "check_detail": true,
+  "max_detail": 10,
+  "junior": false
+ },
+ {
+  "name": "충남도립대학교",
+  "category": "대학",
+  "urls": [
+   "https://www.cnsu.ac.kr/univ/unilife/notice.do"
+  ],
+  "staff": true,
+  "check_detail": true,
+  "max_detail": 10,
+  "junior": false
+ },
+ {
+  "name": "충북대학교",
+  "category": "대학",
+  "urls": [
+   "https://www.cbnu.ac.kr/www/selectBbsNttList.do?bbsNo=8&key=817&searchCtgry=%EC%B1%84%EC%9A%A9/%EC%9D%B8%EC%82%AC"
+  ],
+  "staff": true,
+  "check_detail": true,
+  "max_detail": 10,
+  "junior": false
+ },
+ {
+  "name": "청주교육대학교",
+  "category": "대학",
+  "urls": [
+   "https://www.cje.ac.kr/web/board/brdList.do?menu_cd=000209"
+  ],
+  "staff": true,
+  "check_detail": true,
+  "max_detail": 10,
+  "junior": false
+ },
+ {
+  "name": "한국교원대학교",
+  "category": "대학",
+  "urls": [
+   "https://www.knue.ac.kr/www/selectBbsNttList.do?bbsNo=27&key=808"
+  ],
+  "staff": true,
+  "check_detail": true,
+  "max_detail": 10,
+  "junior": false
+ },
+ {
+  "name": "가톨릭꽃동네대학교",
+  "category": "대학",
+  "urls": [
+   "https://www.kkot.ac.kr/base/board/list?boardManagementNo=1023&menuLevel=3&menuNo=61"
+  ],
+  "staff": true,
+  "check_detail": true,
+  "max_detail": 10,
+  "junior": false
+ },
+ {
+  "name": "세명대학교",
+  "category": "대학",
+  "urls": [
+   "https://www.semyung.ac.kr/prog/vwBoard/bbs05/kor/sub08_02_07/list.do"
+  ],
+  "staff": true,
+  "check_detail": true,
+  "max_detail": 10,
+  "junior": false
  }
 ]
