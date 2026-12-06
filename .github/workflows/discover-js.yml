@@ -1,0 +1,26 @@
+name: discover-js
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt playwright
+      - run: playwright install --with-deps chromium
+      - run: python discover_js.py
+      - run: python build_auto.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add discovered.json sources_auto.json
+          git commit -m "discover-js: 브라우저로 찾은 대학 게시판" || exit 0
+          git pull --rebase -X theirs
+          git push
