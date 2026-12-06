@@ -212,7 +212,7 @@ footer{padding:20px 0 60px;font-size:12px;color:var(--mut)}
   <div class="factions"><button type="button" id="freset">초기화</button><button type="button" id="fdone">결과 보기</button></div>
 </div>
 <div class="wrap">
-  <div class="count" id="count"></div>
+  <div class="count" id="count"></div><button id="xl" type="button" style="margin:0 0 8px;padding:6px 12px;border:1px solid var(--bd,#ddd);border-radius:8px;background:transparent;color:inherit;font-size:13px;cursor:pointer">엑셀로 저장</button>
   <div id="hot"></div>
   <div id="note"></div>
   <div id="list"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
@@ -351,6 +351,17 @@ function sorted(rows){
   }
   return r;
 }
+var lastRows = [];
+function exportXl(){
+  var H=["구분","기관","제목","지역","게시일","마감일","링크"];
+  var q2=function(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"'};
+  var out=[H].concat(lastRows.map(function(j){return [cl(cat(j)),j.school,j.title,j.region||"",j.date||j.first_seen||"",j.deadline||"",j.link||j.url]}));
+  var csv="\ufeff"+out.map(function(r){return r.map(q2).join(",")}).join("\r\n");
+  var a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+  var d=new Date(); a.download="사서공고_"+d.getFullYear()+("0"+(d.getMonth()+1)).slice(-2)+("0"+d.getDate()).slice(-2)+".csv";
+  document.body.appendChild(a); a.click(); a.remove();
+}
+$("xl").addEventListener("click", exportXl);
 function render(){
   var nStar = data.jobs.filter(function(j){return mk(j).s}).length;
   var nApp = data.jobs.filter(function(j){return mk(j).st}).length;
@@ -370,7 +381,7 @@ function render(){
   $("rchips").innerHTML = chip("data-r","전체",data.jobs.filter(function(j){return match(j,"reg")}).length,selR==="전체") +
     regs.map(function(r){return chip("data-r",r,data.jobs.filter(function(j){return match(j,"reg")&&j.region===r}).length,selR===r)}).join("");
   var rows = sorted(data.jobs.filter(function(j){return match(j)}));
-  $("count").textContent = rows.length + "건의 공고";
+  $("count").textContent = rows.length + "건의 공고"; lastRows = rows;
   var HOT = 5, hot = view==="all" ? rows.filter(function(j){var n=dleft(j);return !j.closed && n!==null && n>=0 && n<=HOT}).sort(function(a,b){return dleft(a)-dleft(b)}) : [];
   $("hot").innerHTML = hot.length ? '<div class="hot"><h3>⏰ 마감 임박 <em>'+hot.length+'건 · '+HOT+'일 이내</em></h3><div class="hotrow">' + hot.map(function(j){var c=CCOLOR[cat(j)]||"var(--ac)";return '<a class="hc" style="--cc:'+c+'" href="'+esc(j.link||j.url)+'" target="_blank" rel="noopener"><span class="o">'+esc(j.school)+'</span><span class="t">'+esc(j.title)+'</span>'+ddBadge(j)+'</a>'}).join("") + '</div></div>' : "";
   $("note").innerHTML = view==="all" ? "" : '<div class="note">'+(view==="star"?"별(★)을 누른 공고만 보여줍니다.":"카드 오른쪽 아래 상태 선택으로 지원 진행 상황을 기록할 수 있습니다.")+' 기록은 이 기기의 브라우저에 저장됩니다(‘동기화’로 다른 기기와 맞출 수 있어요).</div>';
