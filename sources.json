@@ -929,5 +929,17 @@
   "check_detail": true,
   "max_detail": 10,
   "junior": false
+ },
+ {
+  "name": "광운대학교",
+  "category": "대학",
+  "urls": [
+   "https://www.kw.ac.kr/ko/life/notice.jsp?srCategoryId=0&mode=list&searchKey=1&searchVal=%EC%B1%84%EC%9A%A9&x=0&y=0"
+  ],
+  "staff": true,
+  "check_detail": true,
+  "max_detail": 10,
+  "junior": false,
+  "href_must": "BoardMode=view"
  }
 ]
