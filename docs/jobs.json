@@ -1,13 +1,31 @@
 {
   "v": 3,
-  "updated": "2026-12-06 07:12 KST",
+  "updated": "2026-12-06 16:43 KST",
   "errors": [
     "목원대학교: 403 Client Error: Forbidden for url: https://www.mokwon.ac.kr/kr/html/sub06/0601.html?mode=L&GotoPage=1",
     "우송대학교: HTTPSConnectionPool(host='sso.wsu.ac.kr', port=443): Max retries exceeded with url: /svc/tk/Auth.eps?id=www&ac=N&RelayState=%2Fboard%2Findex.jsp%3Fcode%3Dcommun",
-    "정책브리핑 채용정보(나라일터): ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
     "DGIST(대구경북과학기술원): ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
   ],
   "jobs": [
+    {
+      "school": "경기도 의왕시",
+      "category": "국공립·공공",
+      "title": "2027년 의왕시 중앙도서관 자료실 기간제 근로자 채용 재공고",
+      "url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=401442",
+      "date": "2026-12-04",
+      "reason": "전국",
+      "deadline": "2026-12-08",
+      "first_seen": "2026-12-05",
+      "dl_tried": 5,
+      "info": {
+        "type": "기간제"
+      },
+      "dl_ver": 2,
+      "lk_ver": 2,
+      "also": [
+        "https://www.korea.kr/archive/recruitInfoView.do?dataId=400655"
+      ]
+    },
     {
       "school": "대외경제정책연구원",
       "category": "정출연·연구소",
@@ -103,25 +121,6 @@
       "link": "https://www.comwel.or.kr/recruit/hp/main.do",
       "dl_ver": 2,
       "lk_ver": 2
-    },
-    {
-      "school": "경기도 의왕시",
-      "category": "국공립·공공",
-      "title": "2027년 의왕시 중앙도서관 자료실 기간제 근로자 채용 재공고",
-      "url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=401442",
-      "date": "2026-12-04",
-      "reason": "전국",
-      "deadline": "2026-12-08",
-      "first_seen": "2026-12-05",
-      "info": {
-        "type": "기간제"
-      },
-      "dl_tried": 5,
-      "dl_ver": 2,
-      "lk_ver": 2,
-      "also": [
-        "https://www.korea.kr/archive/recruitInfoView.do?dataId=400655"
-      ]
     },
     {
       "school": "한국조세재정연구원",
@@ -588,6 +587,34 @@
       "dl_tried": 5
     },
     {
+      "school": "광주교육대학교",
+      "category": "국공립·공공",
+      "title": "광주교육대학교 2026년 제16회 단시간 기간제근로자(사서보조) 채용 공고",
+      "url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=400852",
+      "date": "2026-11-27",
+      "reason": "전국",
+      "deadline": "2026-12-04",
+      "first_seen": "2026-11-29",
+      "dl_tried": 5,
+      "info": {
+        "type": "기간제"
+      }
+    },
+    {
+      "school": "문화체육관광부 국립중앙도서관 국립세종도서관",
+      "category": "국공립·공공",
+      "title": "국립세종도서관 서비스이용과 공무직근로자 채용 공고",
+      "url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=400810",
+      "date": "2026-11-27",
+      "reason": "전국",
+      "deadline": "2026-12-07",
+      "first_seen": "2026-11-29",
+      "dl_tried": 5,
+      "info": {
+        "type": "공무직"
+      }
+    },
+    {
       "school": "한국학중앙연구원",
       "category": "정출연·연구소",
       "title": "(수정) 2027년도 한국학중앙연구원 한국학도서관 문헌정보팀 청년인턴 채용 공고",
@@ -636,31 +663,17 @@
       "link": "https://www.ksponco.or.kr/recruit/notice/list?mid=b50600000000"
     },
     {
-      "school": "광주교육대학교",
+      "school": "한국체육대학교",
       "category": "국공립·공공",
-      "title": "광주교육대학교 2026년 제16회 단시간 기간제근로자(사서보조) 채용 공고",
-      "url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=400852",
-      "date": "2026-11-27",
+      "title": "한국체육대학교 국가공무원(사서8급) 전입(지방공무원 경력경쟁채용) 희망자 모집 공고",
+      "url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=400789",
+      "date": "2026-11-26",
       "reason": "전국",
-      "deadline": "2026-12-04",
+      "deadline": "2026-12-10",
       "first_seen": "2026-11-29",
       "dl_tried": 5,
       "info": {
-        "type": "기간제"
-      }
-    },
-    {
-      "school": "문화체육관광부 국립중앙도서관 국립세종도서관",
-      "category": "국공립·공공",
-      "title": "국립세종도서관 서비스이용과 공무직근로자 채용 공고",
-      "url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=400810",
-      "date": "2026-11-27",
-      "reason": "전국",
-      "deadline": "2026-12-07",
-      "first_seen": "2026-11-29",
-      "dl_tried": 5,
-      "info": {
-        "type": "공무직"
+        "type": "임기제"
       }
     },
     {
@@ -694,20 +707,6 @@
       "link": "https://kist.re.kr/ko/notice/employment-announcement.do?mode=view&articleNo=18595&article.offset=0&articleLimit=10",
       "dl_ver": 2,
       "lk_ver": 2
-    },
-    {
-      "school": "한국체육대학교",
-      "category": "국공립·공공",
-      "title": "한국체육대학교 국가공무원(사서8급) 전입(지방공무원 경력경쟁채용) 희망자 모집 공고",
-      "url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=400789",
-      "date": "2026-11-26",
-      "reason": "전국",
-      "deadline": "2026-12-10",
-      "first_seen": "2026-11-29",
-      "dl_tried": 5,
-      "info": {
-        "type": "임기제"
-      }
     },
     {
       "school": "배재대학교",
@@ -755,6 +754,20 @@
       "dl_tried": 5
     },
     {
+      "school": "서울특별시 용산구",
+      "category": "국공립·공공",
+      "title": "2027년 용산구 공립 작은도서관 기간제근로자(개관시간 연장사서) 채용 공고",
+      "url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=400661",
+      "date": "2026-11-25",
+      "reason": "전국",
+      "deadline": "2026-12-09",
+      "first_seen": "2026-11-29",
+      "dl_tried": 5,
+      "info": {
+        "type": "기간제"
+      }
+    },
+    {
       "school": "정보통신정책연구원",
       "category": "정출연·연구소",
       "title": "2026년 청년인턴 공개채용 재공고",
@@ -794,20 +807,6 @@
       },
       "dl_ver": 2,
       "lk_ver": 2
-    },
-    {
-      "school": "서울특별시 용산구",
-      "category": "국공립·공공",
-      "title": "2027년 용산구 공립 작은도서관 기간제근로자(개관시간 연장사서) 채용 공고",
-      "url": "https://www.korea.kr/archive/recruitInfoView.do?dataId=400661",
-      "date": "2026-11-25",
-      "reason": "전국",
-      "deadline": "2026-12-09",
-      "first_seen": "2026-11-29",
-      "dl_tried": 5,
-      "info": {
-        "type": "기간제"
-      }
     },
     {
       "school": "GIST(광주과학기술원)",
@@ -1200,16 +1199,16 @@
       "reason": "전국",
       "deadline": "",
       "first_seen": "2026-12-06",
+      "dl_tried": 5,
+      "info": {
+        "type": "계약직"
+      },
       "link": "https://www.kribb.re.kr/kor/sub03/sub03_01_01_view.jsp?b_idx=35540",
       "dl_hint": {
         "len": 2141,
         "snip": [],
         "att": []
       },
-      "info": {
-        "type": "계약직"
-      },
-      "dl_tried": 5,
       "dl_ver": 2,
       "lk_ver": 2
     },
