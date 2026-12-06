@@ -704,5 +704,16 @@
   "urls": [
    "https://ninsa.hongik.ac.kr/applicant/recruit.jsp"
   ]
+ },
+ {
+  "name": "한양대학교",
+  "category": "대학",
+  "check_detail": true,
+  "href_must": "entryId",
+  "urls": [
+   "https://www.hanyang.ac.kr/notice_all?p_p_id=kr_ac_hanyang_noticeBoard_web_portlet_NoticeBoardPortlet&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_kr_ac_hanyang_noticeBoard_web_portlet_NoticeBoardPortlet_action=view&_kr_ac_hanyang_noticeBoard_web_portlet_NoticeBoardPortlet_sCategoryId=224311302"
+  ],
+  "warn_empty": true,
+  "staff": true
  }
 ]

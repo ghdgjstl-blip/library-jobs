@@ -636,7 +636,7 @@ def main():
     sources = json.load(open("sources.json", encoding="utf-8"))
     try:
         auto = json.load(open("sources_auto.json", encoding="utf-8"))   # 자동 탐색으로 찾은 대학 게시판
-        manual = {x["name"] for x in sources} | {"고려대학교(세종)", "홍익대학교"}
+        manual = {x["name"] for x in sources} | {"고려대학교(세종)", "홍익대학교", "한양대학교"}
         auto = [x for x in auto if x["name"] not in manual]   # 직접 설정한 학교는 자동 탐색분을 쓰지 않는다
         for x in auto:
             x["auto"] = True
