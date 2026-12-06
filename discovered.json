@@ -38,9 +38,8 @@
  {
   "name": "국립금오공과대학교",
   "home": "https://www.kumoh.ac.kr",
-  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.kumoh.ac.kr', port=443): Max retries exceeded with",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "url": "https://www.kumoh.ac.kr",
+  "score": 33
  },
  {
   "name": "국립목포대학교",
@@ -147,13 +146,13 @@
  {
   "name": "국립한국교통대학교",
   "home": "https://www.ut.ac.kr",
-  "note": "홈페이지 열기 실패: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "url": "https://www.ut.ac.kr/cop/bbs/BBSMSTR_000000000071/selectBoardList.do",
+  "score": 18
  },
  {
   "name": "경남과학기술대학교",
   "home": "http://www.gntech.ac.kr",
+  "note": "홈페이지 열기 실패: 502 Server Error: Bad Gateway for url: https://www.gntech.ac.kr/",
   "fail": "채용 게시판 후보 없음",
   "cands": []
  },
@@ -257,7 +256,6 @@
  {
   "name": "경일대학교",
   "home": "https://www.kiu.ac.kr",
-  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.kiu.ac.kr', port=443): Max retries exceeded with u",
   "fail": "채용 게시판 후보 없음",
   "cands": []
  },
@@ -277,8 +275,8 @@
  {
   "name": "계명대학교",
   "home": "https://www.kmu.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "url": "https://jobcenter.kmu.ac.kr/_user/recruit_info/recruit.asp",
+  "score": 17
  },
  {
   "name": "고려대학교",
@@ -307,7 +305,6 @@
  {
   "name": "광신대학교",
   "home": "https://www.kwangshin.ac.kr",
-  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.kwangshin.ac.kr', port=443): Max retries exceeded ",
   "fail": "채용 게시판 후보 없음",
   "cands": []
  },
@@ -351,7 +348,6 @@
  {
   "name": "나사렛대학교",
   "home": "https://www.kornu.ac.kr",
-  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.kornu.ac.kr', port=443): Max retries exceeded with",
   "fail": "채용 게시판 후보 없음",
   "cands": []
  },
@@ -363,15 +359,9 @@
  },
  {
   "name": "대구대학교",
-  "home": "http://www.daegu.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": [
-   "https://lib.daegu.ac.kr/bbs/content/1_58923",
-   "https://job.daegu.ac.kr/regorecuinfo_view.do?seqno=38840&seq=1",
-   "https://job.daegu.ac.kr/regorecuinfo_view.do?seqno=38821&seq=1",
-   "https://job.daegu.ac.kr/regorecuinfo_view.do?seqno=38820&seq=1",
-   "http://www.daegu.ac.kr/article/DG159/list?pageIndex=1"
-  ]
+  "home": "https://www.daegu.ac.kr",
+  "url": "https://www.daegu.ac.kr/article/DG163/list",
+  "score": 12
  },
  {
   "name": "대구예술대학교",
@@ -394,7 +384,6 @@
  {
   "name": "대신대학교",
   "home": "https://www.daeshin.ac.kr",
-  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.daeshin.ac.kr', port=443): Max retries exceeded wi",
   "fail": "채용 게시판 후보 없음",
   "cands": []
  },
@@ -407,14 +396,12 @@
  {
   "name": "대전대학교",
   "home": "https://www.dju.ac.kr",
-  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.dju.ac.kr', port=443): Max retries exceeded with u",
   "fail": "채용 게시판 후보 없음",
   "cands": []
  },
  {
   "name": "대진대학교",
   "home": "https://www.daejin.ac.kr",
-  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.daejin.ac.kr', port=443): Max retries exceeded wit",
   "fail": "채용 게시판 후보 없음",
   "cands": []
  },
@@ -469,9 +456,8 @@
  {
   "name": "동양대학교",
   "home": "https://www.dyu.ac.kr",
-  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.dyu.ac.kr', port=443): Max retries exceeded with u",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "url": "https://dyujob.dyu.ac.kr/board/notice",
+  "score": 22
  },
  {
   "name": "동의대학교",
@@ -494,7 +480,6 @@
  {
   "name": "목원대학교",
   "home": "https://www.mokwon.ac.kr",
-  "note": "홈페이지 열기 실패: 403 Client Error: Forbidden for url: https://www.mokwon.ac.kr/",
   "fail": "채용 게시판 후보 없음",
   "cands": []
  },
@@ -531,6 +516,7 @@
  {
   "name": "상지대학교",
   "home": "https://www.sangji.ac.kr",
+  "note": "홈페이지 열기 실패: 503 Server Error: Service Unavailable for url: https://www.sangji.ac.kr/",
   "fail": "채용 게시판 후보 없음",
   "cands": []
  },
@@ -555,8 +541,8 @@
  {
   "name": "서울신학대학교",
   "home": "https://www.stu.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "url": "https://www.stu.ac.kr/CmsHome/stu05_08_21.eznic",
+  "score": 15
  },
  {
   "name": "서울여자대학교",
@@ -659,21 +645,14 @@
  {
   "name": "아신대학교",
   "home": "https://www.acts.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": [
-   "https://www.acts.ac.kr/modules/board/bd_view.asp?no=3160&id=board_notice&sleft=&left=unilife4_1",
-   "https://www.acts.ac.kr/modules/board/bd_view.asp?no=3170&id=board_notice&sleft=&left=unilife4_1",
-   "https://www.acts.ac.kr/design/contents10.asp?code=151310&left=acts4_1",
-   "https://www.acts.ac.kr/modules/board/bd_list.asp?id=acts01&left=acts4_3",
-   "https://www.acts.ac.kr/modules/board/bd_list.asp?id=conference&left=acts7_3"
-  ]
+  "url": "https://www.acts.ac.kr/modules/board/bd_list.asp?id=acts31&left=acts8_4",
+  "score": 6
  },
  {
   "name": "아주대학교",
   "home": "https://www.ajou.ac.kr",
-  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.ajou.ac.kr', port=443): Max retries exceeded with ",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "url": "https://www.ajou.ac.kr/kr/guide/recruit.do",
+  "score": 28
  },
  {
   "name": "안양대학교",
@@ -708,19 +687,14 @@
  {
   "name": "유원대학교",
   "home": "https://www.U1.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": [
-   "https://www.U1.ac.kr/wine/index.do",
-   "https://www.U1.ac.kr/police/department/notice.do",
-   "https://www.U1.ac.kr/police/index.do"
-  ]
+  "url": "https://www.U1.ac.kr/wine/department/notice.do",
+  "score": 3
  },
  {
   "name": "영산선학대학교",
   "home": "https://www.youngsan.ac.kr",
-  "note": "홈페이지 열기 실패: 403 Client Error: Forbidden for url: https://www.youngsan.ac.kr/",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "url": "https://youngsan.ac.kr/bbs/board.php?bo_table=info4",
+  "score": 15
  },
  {
   "name": "용인대학교",
@@ -750,7 +724,6 @@
  {
   "name": "위덕대학교",
   "home": "https://www.uu.ac.kr",
-  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.uu.ac.kr', port=443): Max retries exceeded with ur",
   "fail": "채용 게시판 후보 없음",
   "cands": []
  },
@@ -853,9 +826,10 @@
  {
   "name": "한국침례신학대학교",
   "home": "https://www.kbtus.ac.kr",
-  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.kbtus.ac.kr', port=443): Max retries exceeded with",
   "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [
+   "https://www.kbtus.ac.kr/kor/CMS/Board/Board.do?mCode=MN108&mode=view&mgr_seq=67&board_seq=38213"
+  ]
  },
  {
   "name": "칼빈대학교",
@@ -919,7 +893,7 @@
  },
  {
   "name": "한라대학교",
-  "home": "http://www.halla.ac.kr",
+  "home": "https://www.halla.ac.kr",
   "fail": "채용 게시판 후보 없음",
   "cands": []
  },
@@ -1000,7 +974,6 @@
  {
   "name": "호서대학교",
   "home": "https://www.hoseo.ac.kr",
-  "note": "홈페이지 열기 실패: 400 Client Error: Bad Request for url: https://www.hoseo.ac.kr/",
   "fail": "채용 게시판 후보 없음",
   "cands": []
  },
@@ -1042,16 +1015,15 @@
  },
  {
   "name": "금강대학교",
-  "home": "https://ggu.ac.kr",
+  "home": "https://www.ggu.ac.kr",
   "fail": "채용 게시판 후보 없음",
   "cands": []
  },
  {
   "name": "예수대학교",
   "home": "https://www.jesus.ac.kr",
-  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.jesus.ac.kr', port=443): Read timed out. (read tim",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "url": "https://www.jesus.ac.kr?menu=81",
+  "score": 14
  },
  {
   "name": "광주대학교",
@@ -1080,9 +1052,8 @@
  {
   "name": "대전신학대학교",
   "home": "https://www.daejeon.ac.kr",
-  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.daejeon.ac.kr', port=443): Max retries exceeded wi",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "url": "https://www.daejeon.ac.kr/bbs/board.php?bo_table=A01_03",
+  "score": 15
  },
  {
   "name": "중원대학교",
@@ -1093,9 +1064,8 @@
  {
   "name": "우송대학교",
   "home": "https://www.wsu.ac.kr",
-  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='sso.wsu.ac.kr', port=443): Max retries exceeded with u",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "url": "https://ent.wsu.ac.kr/board/index.jsp?code=etrans0101",
+  "score": 19
  },
  {
   "name": "김천대학교",
@@ -1106,9 +1076,8 @@
  {
   "name": "송원대학교",
   "home": "https://www.songwon.ac.kr",
-  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.songwon.ac.kr', port=443): Max retries exceeded wi",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "url": "https://www.songwon.ac.kr/sb/SE_Board.asp?action=read&SEQ=102&pgKey=238&boardID=recruit",
+  "score": 33
  },
  {
   "name": "경운대학교",
@@ -1229,6 +1198,7 @@
  {
   "name": "진주산업대학교(산업대)",
   "home": "http://www.gntech.ac.kr",
+  "note": "홈페이지 열기 실패: 502 Server Error: Bad Gateway for url: https://www.gntech.ac.kr/",
   "fail": "채용 게시판 후보 없음",
   "cands": []
  },
@@ -1253,9 +1223,8 @@
  {
   "name": "우송대학교(산업대)",
   "home": "http://www.wsu.ac.kr",
-  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='sso.wsu.ac.kr', port=443): Max retries exceeded with u",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "url": "https://ent.wsu.ac.kr/board/index.jsp?code=etrans0101",
+  "score": 19
  },
  {
   "name": "호원대학교",
@@ -1480,7 +1449,6 @@
  {
   "name": "호산대학교",
   "home": "https://www.hosan.ac.kr",
-  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.hosan.ac.kr', port=443): Max retries exceeded with",
   "fail": "채용 게시판 후보 없음",
   "cands": []
  },
@@ -1561,9 +1529,8 @@
  {
   "name": "전주기전대학",
   "home": "https://www.kijeon.ac.kr",
-  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.kijeon.ac.kr', port=443): Max retries exceeded wit",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "url": "https://www.kijeon.ac.kr/kor/CMS/Board/Board.do?mCode=MN163",
+  "score": 30
  },
  {
   "name": "경북보건대학교",
@@ -1580,7 +1547,6 @@
  {
   "name": "농협대학교",
   "home": "https://www.nonghyup.ac.kr",
-  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.nonghyup.ac.kr', port=443): Max retries exceeded w",
   "fail": "채용 게시판 후보 없음",
   "cands": []
  },
@@ -1599,9 +1565,8 @@
  {
   "name": "대구보건대학교",
   "home": "https://www.dhc.ac.kr",
-  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.dhc.ac.kr', port=443): Max retries exceeded with u",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "url": "https://www.dhc.ac.kr/dhc/community/board_view.jsp?pg=1&intDepth=0&viewPgNum=01&strBoardID=mNotice&intSeq=65853&intThread=799400&intCategory1=4&intCategory1_t=4",
+  "score": 6
  },
  {
   "name": "대구과학대학교",
@@ -1612,7 +1577,6 @@
  {
   "name": "대동대학교",
   "home": "https://www.daedong.ac.kr",
-  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.daedong.ac.kr', port=443): Max retries exceeded wi",
   "fail": "채용 게시판 후보 없음",
   "cands": []
  },
@@ -1637,7 +1601,6 @@
  {
   "name": "대전보건대학교",
   "home": "https://www.hit.ac.kr",
-  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.hit.ac.kr', port=443): Max retries exceeded with u",
   "fail": "채용 게시판 후보 없음",
   "cands": []
  },
@@ -1650,9 +1613,8 @@
  {
   "name": "대전과학기술대학교",
   "home": "https://www.dst.ac.kr",
-  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.dst.ac.kr', port=443): Max retries exceeded with u",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "url": "https://www.dst.ac.kr/kor/CMS/Board/Board.do?mCode=MN308",
+  "score": 17
  },
  {
   "name": "아주자동차대학교",
@@ -1675,7 +1637,6 @@
  {
   "name": "경북과학대학교",
   "home": "https://www.kbsc.ac.kr",
-  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.kbsc.ac.kr', port=443): Max retries exceeded with ",
   "fail": "채용 게시판 후보 없음",
   "cands": []
  },
@@ -1797,7 +1758,7 @@
  },
  {
   "name": "부산과학기술대학교",
-  "home": "http://bist.ac.kr",
+  "home": "https://bist.ac.kr",
   "fail": "채용 게시판 후보 없음",
   "cands": []
  },
@@ -1852,14 +1813,12 @@
  {
   "name": "순천제일대학교",
   "home": "https://www.suncheon.ac.kr",
-  "note": "홈페이지 열기 실패: 400 Client Error: Bad Request for url: https://www.suncheon.ac.kr/",
   "fail": "채용 게시판 후보 없음",
   "cands": []
  },
  {
   "name": "숭의여자대학교",
   "home": "https://www.sewu.ac.kr",
-  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.sewu.ac.kr', port=443): Max retries exceeded with ",
   "fail": "채용 게시판 후보 없음",
   "cands": []
  },
@@ -1980,9 +1939,8 @@
  {
   "name": "전남과학대학교",
   "home": "https://www.cntu.ac.kr",
-  "note": "홈페이지 열기 실패: 400 Client Error: Bad Request for url: https://www.cntu.ac.kr/",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "url": "https://www.cntu.ac.kr/menu.es?mid=a20601040000",
+  "score": 11
  },
  {
   "name": "전주비전대학교",
@@ -2468,14 +2426,12 @@
  {
   "name": "가야대학교(김해)",
   "home": "https://WWW.KAYA.AC.KR",
-  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.www.kaya.ac.kr', port=443): Max retries exceeded w",
   "fail": "채용 게시판 후보 없음",
   "cands": []
  },
  {
   "name": "가야대학교(고령)",
   "home": "https://WWW.KAYA.AC.KR",
-  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.www.kaya.ac.kr', port=443): Max retries exceeded w",
   "fail": "채용 게시판 후보 없음",
   "cands": []
  },
