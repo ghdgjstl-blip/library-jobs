@@ -1,1023 +1,1294 @@
 [
  {
-  "name": "학교명",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
- },
- {
   "name": "국립강릉원주대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.gwnu.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "강원대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kangwon.ac.kr",
+  "url": "https://www.kangwon.ac.kr/ko/bbs/716/list.do",
+  "score": 37
  },
  {
   "name": "경북대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.knu.ac.kr",
+  "url": "https://www.knu.ac.kr/wbbs/wbbs/bbs/btin/list.action?bbs_cde=8&menu_idx=220",
+  "score": 19
  },
  {
   "name": "경상국립대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.gnu.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "국립공주대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kongju.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "국립군산대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kunsan.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "국립금오공과대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kumoh.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.kumoh.ac.kr', port=443): Max retries exceeded with",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "국립목포대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.mokpo.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "국립목포해양대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.mmu.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "국립부경대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.pknu.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "부산대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.pusan.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "서울대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.snu.ac.kr",
+  "url": "https://www.snu.ac.kr/snunow/notice/job-openings?sc=y",
+  "score": 17
  },
  {
   "name": "국립순천대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.scnu.ac.kr/SCNU/main.do",
+  "url": "https://www.scnu.ac.kr/SCNU/na/ntt/selectNttList.do?mi=1124&bbsId=1034",
+  "score": 5
  },
  {
   "name": "국립안동대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.andong.ac.kr/main/index.do",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "전남대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.chonnam.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.chonnam.ac.kr', port=443): Read timed out. (read t",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "전북대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.jbnu.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "제주대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.jejunu.ac.kr",
+  "url": "https://www.jejunu.ac.kr/#notice06",
+  "score": 18
  },
  {
   "name": "국립창원대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.changwon.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "충남대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.cnu.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "충북대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.chungbuk.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "한국교원대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.knue.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "한국체육대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.knsu.ac.kr",
+  "url": "https://www.knsu.ac.kr/knsu/unilife/notice.do",
+  "score": 21
  },
  {
   "name": "국립한국해양대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kmou.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "국립한국교통대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.ut.ac.kr",
+  "note": "홈페이지 열기 실패: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "경남과학기술대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "http://www.gntech.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "서울과학기술대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.seoultech.ac.kr",
+  "url": "https://www.seoultech.ac.kr/service/info/recruit/",
+  "score": 21
  },
  {
   "name": "한경국립대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.hknu.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "국립한밭대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.hanbat.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "서울시립대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.uos.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "가톨릭대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.catholic.ac.kr",
+  "url": "https://www.catholic.ac.kr/ko/service/Job-posting.do",
+  "score": 20
  },
  {
   "name": "감리교신학대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.mtu.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "강남대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kangnam.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": [
+   "https://web.kangnam.ac.kr/menu/board/info/f19069e6134f8f8aa7f689a4a675e66f.do?encMenuSeq=c5dc4b1d7b4dd402e5e6a7a8471eb55c&encMenuBoardSeq=15cfe6bfb7c3fe681875758cfe18e3b3"
+  ]
  },
  {
   "name": "건국대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.konkuk.ac.kr",
+  "url": "https://www.konkuk.ac.kr/konkuk/2247/subview.do",
+  "score": 45
  },
  {
   "name": "건국대학교(글로컬)",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kku.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "건양대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.konyang.ac.kr",
+  "url": "https://www.konyang.ac.kr/cop/bbs/BBSMSTR_000000000588/selectBoardList.do",
+  "score": 16
  },
  {
   "name": "경기대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kyonggi.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "경남대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kyungnam.ac.kr",
+  "url": "https://www.kyungnam.ac.kr/ko/4285/subview.do",
+  "score": 28
  },
  {
   "name": "경동대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kduniv.ac.kr",
+  "url": "https://www.kduniv.ac.kr/#mBoard7",
+  "score": 43
  },
  {
   "name": "대구한의대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.dhu.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "경성대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://ks.ac.kr",
+  "url": "http://kscms.ks.ac.kr/kor/CMS/Board/Board.do?mCode=MN107",
+  "score": 22
  },
  {
   "name": "가천대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.gachon.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.gachon.ac.kr', port=443): Max retries exceeded wit",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "경일대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kiu.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.kiu.ac.kr', port=443): Max retries exceeded with u",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "신경주대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.gju.ac.kr",
+  "note": "홈페이지 열기 실패: 503 Server Error: Service Unavailable for url: https://www.gju.ac.kr/",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "경희대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.khu.ac.kr",
+  "url": "https://research.khu.ac.kr/research/user/main/view.do",
+  "score": 19
  },
  {
   "name": "계명대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kmu.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "고려대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.korea.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "고려대학교(세종)",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://sejong.korea.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "고신대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kosin.ac.kr",
+  "url": "https://www.kosin.ac.kr/dream/index.php?pCode=MN7000055",
+  "score": 14
  },
  {
   "name": "가톨릭관동대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.cku.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "광신대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kwangshin.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.kwangshin.ac.kr', port=443): Max retries exceeded ",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "광운대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kw.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "광주가톨릭대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.gjcatholic.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.gjcatholic.ac.kr', port=443): Max retries exceeded",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "광주여자대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kwu.ac.kr",
+  "url": "https://www.kwu.ac.kr/mod/board/list.do?MID=KWU_B06010101",
+  "score": 27
  },
  {
   "name": "국민대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kookmin.ac.kr",
+  "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/10/index.do",
+  "score": 43
  },
  {
   "name": "강서대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://gangseo.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "극동대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kdu.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "나사렛대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kornu.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.kornu.ac.kr', port=443): Max retries exceeded with",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "단국대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.dankook.ac.kr",
+  "url": "https://www.dankook.ac.kr/web/kor/apply_noti",
+  "score": 24
  },
  {
   "name": "대구대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.daegu.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": [
+   "https://www.daegu.ac.kr/article/DG159/list?pageIndex=1",
+   "https://www.daegu.ac.kr/banner/list",
+   "https://www.daegu.ac.kr/page/44",
+   "https://www.daegu.ac.kr/page/45"
+  ]
  },
  {
   "name": "대구예술대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.dgau.ac.kr",
+  "url": "https://www.dgau.ac.kr/notice_rec",
+  "score": 16
  },
  {
   "name": "대구가톨릭대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.cu.ac.kr",
+  "url": "https://www.cu.ac.kr/plaza/notice/recruitment",
+  "score": 55
  },
  {
   "name": "세한대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.sehan.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "대신대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.daeshin.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.daeshin.ac.kr', port=443): Max retries exceeded wi",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "대전가톨릭대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.dcatholic.ac.kr",
+  "url": "https://www.dcatholic.ac.kr/bbs/board.php?bo_table=notice&wr_id=25622",
+  "score": 4
  },
  {
   "name": "대전대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.dju.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.dju.ac.kr', port=443): Max retries exceeded with u",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "대진대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.daejin.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.daejin.ac.kr', port=443): Max retries exceeded wit",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "서울기독대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.scu.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "덕성여자대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.duksung.ac.kr",
+  "url": "https://sanhak.duksung.ac.kr/board/notice",
+  "score": 3
  },
  {
   "name": "동국대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.dongguk.edu",
+  "url": "https://www.dongguk.edu/",
+  "score": 33
  },
  {
   "name": "동국대학교(WISE)",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://wise.dongguk.ac.kr",
+  "url": "https://wise.dongguk.ac.kr/article/generalnotice/list",
+  "score": 3
  },
  {
   "name": "동덕여자대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.dongduk.ac.kr",
+  "url": "https://www.dongduk.ac.kr/www/contents/kor-bidding-info.do",
+  "score": 15
  },
  {
   "name": "동서대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.dongseo.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "동신대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.dsu.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "동아대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.donga.ac.kr",
+  "url": "https://www.donga.ac.kr/community/recruitment",
+  "score": 41
  },
  {
   "name": "동양대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.dyu.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.dyu.ac.kr', port=443): Max retries exceeded with u",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "동의대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.deu.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "루터대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.ltu.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.ltu.ac.kr', port=443): Max retries exceeded with u",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "명지대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.mju.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "목원대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.mokwon.ac.kr",
+  "note": "홈페이지 열기 실패: 403 Client Error: Forbidden for url: https://www.mokwon.ac.kr/",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "배재대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.pcu.ac.kr",
+  "url": "https://www.pcu.ac.kr/kor/article/Notify_1",
+  "score": 5
  },
  {
   "name": "부산가톨릭대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.cup.ac.kr",
+  "url": "https://www.cup.ac.kr/entrance/home/front/board/List292.do",
+  "score": 114
  },
  {
   "name": "부산외국어대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.bufs.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "삼육대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.syu.ac.kr",
+  "url": "https://www.syu.ac.kr/university-square/notice/recruitment/",
+  "score": 15
  },
  {
   "name": "상명대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.smu.ac.kr",
+  "url": "https://www.smu.ac.kr/kor/intro/Information4.do",
+  "score": 25
  },
  {
   "name": "상지대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.sangji.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "서강대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.sogang.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": [
+   "https://www.sogang.ac.kr/ko/detail/550854"
+  ]
  },
  {
   "name": "서경대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.skuniv.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "서울신학대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.stu.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "서울여자대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.swu.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "서울장신대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.sjs.ac.kr",
+  "url": "https://www.sjs.ac.kr/",
+  "score": 14
  },
  {
   "name": "서원대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.seowon.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "선문대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.sunmoon.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "성결대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.sungkyul.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "성공회대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.skhu.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "성균관대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.skku.edu",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.skku.edu', port=443): Max retries exceeded with ur",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "성신여자대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.sungshin.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "세명대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.semyung.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.semyung.ac.kr', port=443): Max retries exceeded wi",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "세종대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.sejong.ac.kr",
+  "url": "https://www.sejong.ac.kr/#none",
+  "score": 45
  },
  {
   "name": "수원가톨릭대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.suwoncatholic.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.suwoncatholic.ac.kr', port=443): Max retries excee",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "수원대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.suwon.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "숙명여자대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.sookmyung.ac.kr",
+  "url": "https://www.sookmyung.ac.kr/#a",
+  "score": 11
  },
  {
   "name": "순천향대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.sch.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "숭실대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.ssu.ac.kr",
+  "url": "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/",
+  "score": 16
  },
  {
   "name": "신라대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.silla.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "아신대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.acts.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": [
+   "https://www.acts.ac.kr/design/contents10.asp?code=151310&left=acts4_1",
+   "https://www.acts.ac.kr/modules/board/bd_list.asp?id=acts31&left=acts8_4",
+   "https://www.acts.ac.kr/modules/board/bd_list.asp?id=board_notice&left=unilife4_1",
+   "https://www.acts.ac.kr/modules/board/bd_list.asp?id=mission_talk&left=prom7_1",
+   "https://www.acts.ac.kr/modules/board/bd_list.asp?id=board_notice02&left=unilife4_1"
+  ]
  },
  {
   "name": "아주대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.ajou.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.ajou.ac.kr', port=443): Max retries exceeded with ",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "안양대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.anyang.ac.kr/main/index.do",
+  "url": "https://www.anyang.ac.kr/main/communication/notice.do",
+  "score": 5
  },
  {
   "name": "연세대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.yonsei.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "연세대학교(미래)",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.yonsei.ac.kr/wj",
+  "note": "홈페이지 열기 실패: 404 Client Error: Not Found for url: https://www.yonsei.ac.kr/wj",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "영남대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.yu.ac.kr",
+  "url": "https://www.yu.ac.kr/main/intro/rules.do",
+  "score": 21
  },
  {
   "name": "영남신학대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.ytus.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "유원대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.U1.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": [
+   "https://www.U1.ac.kr/wine/index.do"
+  ]
  },
  {
   "name": "영산선학대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.youngsan.ac.kr",
+  "note": "홈페이지 열기 실패: 403 Client Error: Forbidden for url: https://www.youngsan.ac.kr/",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "용인대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.yongin.ac.kr",
+  "url": "https://www.yongin.ac.kr/cmn/board/SYSTEM_DEFAULT000001/noticeList.do?currentMenuNo=106100000",
+  "score": 3
  },
  {
   "name": "우석대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.woosuk.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.woosuk.ac.kr', port=443): Max retries exceeded wit",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "울산대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.ulsan.ac.kr",
+  "url": "https://recruit.ulsan.ac.kr/Home.aspx?ReturnUrl=%2f",
+  "score": 53
  },
  {
   "name": "원광대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.wku.ac.kr",
+  "url": "https://www.wku.ac.kr/",
+  "score": 47
  },
  {
   "name": "위덕대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.uu.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.uu.ac.kr', port=443): Max retries exceeded with ur",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "을지대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.eulji.ac.kr",
+  "url": "https://www.eulji.ac.kr/?menuno=7333",
+  "score": 8
  },
  {
   "name": "이화여자대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.ewha.ac.kr",
+  "url": "https://www.ewha.ac.kr/#noMenu",
+  "score": 18
  },
  {
   "name": "인제대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.inje.ac.kr",
+  "url": "https://sanhak.inje.ac.kr/M04/M04_S03.php",
+  "score": 26
  },
  {
   "name": "인천가톨릭대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.iccu.ac.kr",
+  "url": "https://www.iccu.ac.kr/#;",
+  "score": 23
  },
  {
   "name": "인하대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.inha.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "장로회신학대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.puts.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.puts.ac.kr', port=443): Max retries exceeded with ",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "전주대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.jj.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "조선대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.chosun.ac.kr",
+  "note": "홈페이지 열기 실패: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "중부대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.joongbu.ac.kr",
+  "url": "https://www.joongbu.ac.kr/#none",
+  "score": 29
  },
  {
   "name": "중앙대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.cau.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": [
+   "https://www.cau.ac.kr/cms/FR_CON/index.do?MENU_ID=1720",
+   "https://www.cau.ac.kr/cms/FR_CON/index.do?MENU_ID=360",
+   "https://www.cau.ac.kr/cms/FR_CON/index.do?MENU_ID=1660",
+   "https://www.cau.ac.kr/cms/FR_CON/index.do?MENU_ID=1670",
+   "https://oia.cau.ac.kr/cauoia/index.do"
+  ]
  },
  {
   "name": "중앙승가대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://admission.sangha.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "백석대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.bu.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "청주대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.cju.ac.kr",
+  "url": "https://www.cju.ac.kr/www/selectBbsNttList.do?bbsNo=1624&key=8573&",
+  "score": 33
  },
  {
   "name": "총신대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.chongshin.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": [
+   "https://www.chongshin.ac.kr/main/intro/corporate-secretariat001.do",
+   "https://www.chongshin.ac.kr/main/plaza/notice.do",
+   "https://www.chongshin.ac.kr/main/plaza/chongshin-news.do",
+   "https://www.chongshin.ac.kr/main/plaza/bid-notice.do",
+   "https://www.chongshin.ac.kr/main/plaza/general-news.do"
+  ]
  },
  {
   "name": "추계예술대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.chugye.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "한국침례신학대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kbtus.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.kbtus.ac.kr', port=443): Max retries exceeded with",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "칼빈대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.calvin.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.calvin.ac.kr', port=443): Max retries exceeded wit",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "평택대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.ptu.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "차의과학대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.cha.ac.kr",
+  "url": "https://www.cha.ac.kr/%eb%8c%80%ed%95%99%ec%83%9d%ed%99%9c/%ec%bb%a4%eb%ae%a4%eb%8b%88%ed%8b%b0/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/%ed%86%b5%ed%95%a9%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/",
+  "score": 32
  },
  {
   "name": "포항공과대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.postech.ac.kr",
+  "url": "https://www.postech.ac.kr/kor/newscenter/budget-settlement-notice.do",
+  "score": 16
  },
  {
   "name": "한국기술교육대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.koreatech.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "한국성서대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.bible.ac.kr",
+  "url": "https://www.bible.ac.kr/ko/campus/recruit",
+  "score": 16
  },
  {
   "name": "한국외국어대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.hufs.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "한국항공대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kau.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "한남대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.hannam.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "한동대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.handong.edu",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "한라대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.halla.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "한림대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.hallym.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "한서대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.hanseo.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "한성대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.hansung.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "한세대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.hansei.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "한신대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.hs.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "한양대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.hanyang.ac.kr",
+  "note": "홈페이지 열기 실패: 403 Client Error: Forbidden for url: https://www.hanyang.ac.kr/",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "한양대학교(ERICA)",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.hanyang.ac.kr",
+  "note": "홈페이지 열기 실패: 403 Client Error: Forbidden for url: https://www.hanyang.ac.kr/",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "서울한영대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://shyu.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": [
+   "https://shyu.ac.kr/fro_end/html/dep_01/1210.php",
+   "https://shyu.ac.kr/fro_end/html/dep_01/1630.php",
+   "https://shyu.ac.kr/fro_end/html/dep_05/5110.php"
+  ]
  },
  {
   "name": "한일장신대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.hanil.ac.kr",
+  "url": "https://www.hanil.ac.kr/portal/default/bbs/list.do?menuId=M0004000100060000",
+  "score": 6
  },
  {
   "name": "협성대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.uhs.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "호남대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.honam.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.honam.ac.kr', port=443): Max retries exceeded with",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "호남신학대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.htus.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "호서대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.hoseo.ac.kr",
+  "note": "홈페이지 열기 실패: 400 Client Error: Bad Request for url: https://www.hoseo.ac.kr/",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "홍익대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.hongik.ac.kr",
+  "url": "https://www.hongik.ac.kr/kr/newscenter/notice.do?mode=list&srCategoryId=35&srStartDt=&srEndDt=&srSearchKey=article_title&srSearchVal=",
+  "score": 16
  },
  {
   "name": "가톨릭꽃동네대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kkot.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "남부대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.nambu.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "예원예술대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.yewon.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "목포가톨릭대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.mcu.ac.kr",
+  "url": "https://www.mcu.ac.kr/bb/bbBoard.php?boardID=NOTICE&pageID=mcu0701000000",
+  "score": 11
  },
  {
   "name": "부산장신대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.bpu.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "금강대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.ggu.ac.kr",
+  "note": "홈페이지 열기 실패: 400 Client Error: Bad Request for url: https://www.ggu.ac.kr/",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "예수대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.jesus.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.jesus.ac.kr', port=443): Read timed out. (read tim",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "광주대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.gwangju.ac.kr",
+  "url": "https://www.gwangju.ac.kr/page/?site=gwangju&mn=540",
+  "score": 21
  },
  {
   "name": "화성의과학대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.hsmu.ac.kr",
+  "url": "https://www.hsmu.ac.kr/web/contents/HSMU40105000.do",
+  "score": 20
  },
  {
   "name": "동명대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.tu.ac.kr",
+  "url": "https://www.tu.ac.kr/",
+  "score": 20
  },
  {
   "name": "영산대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "http://www.ysu.ac.kr",
+  "url": "http://www.ysu.ac.kr/kor/CMS/Board/Board.do?mCode=MN016&searchCategory=c010",
+  "score": 8
  },
  {
   "name": "대전신학대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.daejeon.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.daejeon.ac.kr', port=443): Max retries exceeded wi",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "중원대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.jwu.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "우송대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.wsu.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='sso.wsu.ac.kr', port=443): Max retries exceeded with u",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "김천대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.gimcheon.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "송원대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.songwon.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.songwon.ac.kr', port=443): Max retries exceeded wi",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "경운대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.ikw.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "남서울대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.nsu.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "초당대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.cdu.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "한국공학대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.tukorea.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "제주국제대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.jeju.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.jeju.ac.kr', port=443): Max retries exceeded with ",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "창신대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.cs.ac.kr",
+  "url": "https://www.cs.ac.kr/board/board_intro3",
+  "score": 22
  },
  {
   "name": "울산과학기술원",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.unist.ac.kr",
+  "url": "https://www.unist.ac.kr/unist/etc/notification/employment.do",
+  "score": 24
  },
  {
   "name": "공주교육대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.gjue.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "광주교육대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.gnue.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "대구교육대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.dnue.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "부산교육대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.bnue.ac.kr",
+  "url": "https://www.bnue.ac.kr/board/community01_04",
+  "score": 3
  },
  {
   "name": "서울교육대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.snue.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "경인교육대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.ginue.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "전주교육대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.jnue.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "진주교육대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.cue.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.cue.ac.kr', port=443): Max retries exceeded with u",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "청주교육대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.cje.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "춘천교육대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.cnue.ac.kr",
+  "url": "https://www.cnue.ac.kr/#a",
+  "score": 23
  },
  {
   "name": "한밭대학교(산업대)",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "http://www.hanbat.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "한경대학교(산업대)",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "http://www.hknu.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "진주산업대학교(산업대)",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "http://www.gntech.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "한국산업기술대학교(산업대)",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "http://www.kpu.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "한국방송통신대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.knou.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "남서울대학교(산업대)",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "http://www.nsu.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.nsu.ac.kr', port=443): Max retries exceeded with u",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "우송대학교(산업대)",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "http://www.wsu.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='sso.wsu.ac.kr', port=443): Max retries exceeded with u",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "호원대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.howon.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "초당대학교(산업대)",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "http://www.chodang.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "청운대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.chungwoon.ac.kr",
+  "url": "https://www.chungwoon.ac.kr/home/selectBbsNttList.do?key=820&bbsNo=44",
+  "score": 4
  },
  {
   "name": "경운대학교(산업대)",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "http://www.ikw.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "정석대학",
@@ -1026,408 +1297,539 @@
  },
  {
   "name": "순복음총회신학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kcc.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "경희사이버대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.khcu.ac.kr",
+  "url": "https://www.khcu.ac.kr/notice/list.do?category=CAREER&page=1",
+  "score": 13
  },
  {
   "name": "국제사이버대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.gjcu.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "대구사이버대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.dcu.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "부산디지털대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.bdu.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "서울디지털대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.sdu.ac.kr",
+  "url": "https://www.sdu.ac.kr/ko/cms/FR_CON/index.do?MENU_ID=520",
+  "score": 11
  },
  {
   "name": "서울사이버대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.iscu.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": [
+   "https://www.iscu.ac.kr/#news1",
+   "https://www.iscu.ac.kr/#news2",
+   "https://www.iscu.ac.kr/#news3",
+   "https://scuai.iscu.ac.kr/"
+  ]
  },
  {
   "name": "세종사이버대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://sjcu.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='sjcu.ac.kr', port=443): Max retries exceeded with url:",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "한국열린사이버대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.ocu.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "원광디지털대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.wdu.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "고려사이버대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.cuk.edu",
+  "fail": "채용 게시판 후보 없음",
+  "cands": [
+   "https://www.cuk.edu/cms/FrCon/index.do?MENU_ID=40",
+   "https://www.cuk.edu/cms/FrCon/index.do?MENU_ID=6990",
+   "https://www.cuk.edu/cms/FrCon/index.do?MENU_ID=7900",
+   "https://www.cuk.edu/cms/FrCon/index.do?MENU_ID=250",
+   "https://www.cuk.edu/cms/FrCon/index.do?MENU_ID=260"
+  ]
  },
  {
   "name": "숭실사이버대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kcu.ac",
+  "fail": "채용 게시판 후보 없음",
+  "cands": [
+   "https://www.kcu.ac/tab0101"
+  ]
  },
  {
   "name": "디지털서울문화예술대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.scau.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "한양사이버대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.hycu.ac.kr",
+  "url": "https://www.hycu.ac.kr/user/grNoti/go/index.do",
+  "score": 6
  },
  {
   "name": "사이버한국외국어대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.cufs.ac.kr",
+  "url": "https://www.cufs.ac.kr/#board1",
+  "score": 5
  },
  {
   "name": "화신사이버대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.hscu.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "글로벌사이버대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.global.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "건양사이버대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kycu.ac.kr",
+  "url": "https://www.kycu.ac.kr/cop/bbs/BBSMSTR_000000000080/selectBoardList.do",
+  "score": 30
  },
  {
   "name": "한국과학기술원",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kaist.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "광주과학기술원",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.gist.ac.kr",
+  "url": "https://www.gist.ac.kr/kr/html/sub06/060103.html",
+  "score": 20
  },
  {
   "name": "대구경북과학기술원",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.dgist.ac.kr",
+  "note": "홈페이지 열기 실패: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "한국예술종합학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://Karts.ac.kr",
+  "url": "https://Karts.ac.kr/nri/bbs/NuriBbsList.do?bbsId=BBSNURI_001",
+  "score": 5
  },
  {
   "name": "경남도립거창대학",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.gc.ac.kr",
+  "url": "https://www.gc.ac.kr/CW0401/101002.asp?mi=101002",
+  "score": 19
  },
  {
   "name": "경남도립남해대학",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://univ.namhae.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "경북도립대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.gpc.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "충북도립대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.cpu.ac.kr",
+  "url": "https://www.cpu.ac.kr/job/sub.do?menukey=1451",
+  "score": 8
  },
  {
   "name": "가톨릭상지대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.csj.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "거제대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.koje.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.koje.ac.kr', port=443): Max retries exceeded with ",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "호산대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.hosan.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.hosan.ac.kr', port=443): Max retries exceeded with",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "경민대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kyungmin.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "영남외국어대학",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.yflc.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.yflc.ac.kr', port=443): Max retries exceeded with ",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "경인여자대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kiwu.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "계명문화대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kmcu.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "계원예술대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kaywon.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": [
+   "https://www.kaywon.ac.kr/CmsHome/intro_01_01.aspx",
+   "https://www.kaywon.ac.kr/CmsHome/intro_02_07.aspx",
+   "https://www.kaywon.ac.kr/CmsHome/intro_06_04.aspx",
+   "https://www.kaywon.ac.kr/CmsHome/news_02.aspx",
+   "https://www.kaywon.ac.kr/CmsHome/news_02.aspx?T=L&c=%EA%B5%90%EB%82%B4%EC%86%8C%EC%8B%9D"
+  ]
  },
  {
   "name": "광양보건대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.gy.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.gy.ac.kr', port=443): Max retries exceeded with ur",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "광주보건대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.ghu.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.ghu.ac.kr', port=443): Max retries exceeded with u",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "구미대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.gumi.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "군장대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kunjang.ac.kr",
+  "url": "https://www.kunjang.ac.kr/home/main/board/bbsNormalList.do?encMenuId=7a784d6643426467796f782f5a6962686664486e76673d3d",
+  "score": 15
  },
  {
   "name": "강동대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.gangdong.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "나주대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.naju.ac.kr",
+  "url": "https://www.naju.ac.kr/#none",
+  "score": 16
  },
  {
   "name": "전주기전대학",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kijeon.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.kijeon.ac.kr', port=443): Max retries exceeded wit",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "경북보건대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.gch.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "김포대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://ukp.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "농협대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.nonghyup.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.nonghyup.ac.kr', port=443): Max retries exceeded w",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "대경대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.tk.ac.kr",
+  "url": "https://www.tk.ac.kr/bbs/board.php?bo_table=notice_1",
+  "score": 18
  },
  {
   "name": "대구공업대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.ttc.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "대구보건대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.dhc.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.dhc.ac.kr', port=443): Max retries exceeded with u",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "대구과학대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.tsu.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "대동대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.daedong.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "대림대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.daelim.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "대원대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.daewon.ac.kr",
+  "url": "https://www.daewon.ac.kr/mbs/daewon/jsp/board/list.jsp?boardId=20&id=daewon_050101000000",
+  "score": 22
  },
  {
   "name": "동서울대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.du.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "대전보건대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.hit.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.hit.ac.kr', port=443): Max retries exceeded with u",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "우송정보대학",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.wsi.ac.kr",
+  "url": "https://www.wsi.ac.kr/board/index.jsp?code=square0101",
+  "score": 14
  },
  {
   "name": "대전과학기술대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.dst.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.dst.ac.kr', port=443): Max retries exceeded with u",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "아주자동차대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.motor.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": [
+   "https://www.motor.ac.kr/CmsHome/intro_01_01.aspx",
+   "https://www.motor.ac.kr/CmsHome/intro_05_02.aspx",
+   "https://www.motor.ac.kr/CmsHome/campus_07_03.aspx",
+   "https://www.motor.ac.kr/CmsHome/commu_01.aspx",
+   "https://www.motor.ac.kr/CmsHome/commu_04.aspx"
+  ]
  },
  {
   "name": "재능대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.jeiu.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.jeiu.ac.kr', port=443): Max retries exceeded with ",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "경북과학대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kbsc.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.kbsc.ac.kr', port=443): Max retries exceeded with ",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "동남보건대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.dongnam.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "동강대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.dkc.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.dkc.ac.kr', port=443): Max retries exceeded with u",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "동아방송예술대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.dima.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "동아보건대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.duh.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.duh.ac.kr', port=443): Max retries exceeded with u",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "동양미래대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.dongyang.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "동원대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.tw.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": [
+   "https://www.tw.ac.kr/contents/contents.do?ciIdx=3&menuId=804",
+   "https://www.tw.ac.kr/contents/contents.do?ciIdx=4&menuId=805",
+   "https://www.tw.ac.kr/bbs/board.do?bsIdx=446&menuId=1885",
+   "https://www.tw.ac.kr/bbs/board.do?bsIdx=724&menuId=2600",
+   "https://www.tw.ac.kr/bbs/board.do?bsIdx=584&menuId=2296"
+  ]
  },
  {
   "name": "동의과학대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.dit.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "부산보건대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.bhu.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "두원공과대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.doowon.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "마산대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.masan.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "명지전문대학",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.mjc.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "목포과학대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.msu.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "문경대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.mkc.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "배화여자대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.baewha.ac.kr",
+  "url": "https://www.baewha.ac.kr/bbs/board.do?bsIdx=800&menuId=3383",
+  "score": 4
  },
  {
   "name": "백제예술대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.paekche.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "부산경상대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.bsks.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.bsks.ac.kr', port=443): Max retries exceeded with ",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "부산여자대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.bwc.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.bwc.ac.kr', port=443): Max retries exceeded with u",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "부산과학기술대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://bist.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "부천대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.bc.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "삼육보건대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.shu.ac.kr",
+  "url": "https://www.shu.ac.kr/cms/FrCon/index.do?MENU_ID=790",
+  "score": 4
  },
  {
   "name": "상지영서대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "http://www.sy.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPConnectionPool(host='www.sy.ac.kr', port=80): Max retries exceeded with url:",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "서울예술대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.seoularts.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "서일대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.seoil.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "성심외국어대학",
@@ -1436,183 +1838,227 @@
  },
  {
   "name": "수원여자대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.swc.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "수원과학대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.ssc.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "순천제일대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.suncheon.ac.kr",
+  "note": "홈페이지 열기 실패: 400 Client Error: Bad Request for url: https://www.suncheon.ac.kr/",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "숭의여자대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.sewu.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.sewu.ac.kr', port=443): Max retries exceeded with ",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "신구대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.shingu.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.shingu.ac.kr', port=443): Max retries exceeded wit",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "신성대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.shinsung.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "신안산대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.sau.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "안산대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.ansan.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "동원과학기술대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.dist.ac.kr",
+  "note": "홈페이지 열기 실패: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "여주대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.yit.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "연암대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.yonam.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "영남이공대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.ync.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "강릉영동대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.gyu.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "세경대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.saekyung.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "영진전문대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.yju.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.yju.ac.kr', port=443): Max retries exceeded with u",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "용인예술과학대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.ysc.ac.kr",
+  "url": "http://www.ysc.ac.kr/kor/CMS/Board/Board.do?mCode=MN138",
+  "score": 8
  },
  {
   "name": "울산과학대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.uc.ac.kr",
+  "url": "https://www.uc.ac.kr/ipsi/CMS/Board/Board.do?mCode=MN046",
+  "score": 7
  },
  {
   "name": "한국영상대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.pro.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "원광보건대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.wu.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "유한대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.yuhan.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "인덕대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.induk.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "장안대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.jangan.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "전남과학대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.cntu.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.cntu.ac.kr', port=443): Max retries exceeded with ",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "전주비전대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.jvision.ac.kr",
+  "url": "https://www.jvision.ac.kr/?menu=309",
+  "score": 19
  },
  {
   "name": "전북과학대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.jbsc.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "제주관광대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.jtu.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "조선이공대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.cst.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "충북보건과학대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.chsu.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "진주보건대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.jhc.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "창신대학",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "http://www.cs.ac.kr",
+  "url": "https://www.cs.ac.kr/board/board_intro3",
+  "score": 22
  },
  {
   "name": "창원문성대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.cmu.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.cmu.ac.kr', port=443): Max retries exceeded with u",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "백석문화대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.bscu.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "청강문화산업대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.ck.ac.kr",
+  "url": "https://www.ck.ac.kr/archives/category/ck-notice/hire",
+  "score": 17
  },
  {
   "name": "춘해보건대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.ch.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.ch.ac.kr', port=443): Max retries exceeded with ur",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "대덕대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.ddu.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "충청대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.ok.ac.kr",
+  "url": "https://www.ok.ac.kr/www/selectBbsNttList.do?bbsNo=38&key=148",
+  "score": 11
  },
  {
   "name": "강원관광대학교",
@@ -1621,422 +2067,520 @@
  },
  {
   "name": "국제대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kookje.ac.kr",
+  "url": "https://www.kookje.ac.kr/kor/index.php?pCode=knotice",
+  "score": 7
  },
  {
   "name": "선린대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.sunlin.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "한림성심대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.hsc.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": [
+   "https://www.hsc.ac.kr/sub.do?key=8",
+   "https://www.hsc.ac.kr/sub.do?key=40",
+   "https://www.hsc.ac.kr/sub.do?key=2159",
+   "https://www.hsc.ac.kr/sub.do?key=2160",
+   "https://www.hsc.ac.kr/sub.do?key=2163"
+  ]
  },
  {
   "name": "한양여자대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.hywoman.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "한영대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.hanyeong.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "혜전대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.hj.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "경기과학기술대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.gtec.ac.kr",
+  "url": "https://www.gtec.ac.kr/cms/CmnCommonCon/MainLink.do?GBN=BA&TEMP_CODE=KOR_A&BASE_SITE_NO=2&CONFIG_CD=C1434&CONFIG_SEQ=1&SUB_SEQ=10&SITE_NO=2&BOARD_SEQ=4&BBS_SEQ=245050",
+  "score": 5
  },
  {
   "name": "부산예술대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.busanarts.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.busanarts.ac.kr', port=443): Max retries exceeded ",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "전남도립대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.dorip.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.dorip.ac.kr', port=443): Max retries exceeded with",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "송호대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.songho.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "한국관광대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.ktc.ac.kr",
+  "url": "http://www.ktc.ac.kr/board/board005",
+  "score": 3
  },
  {
   "name": "서정대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.seojeong.ac.kr",
+  "url": "https://sjcore.seojeong.ac.kr",
+  "score": 18
  },
  {
   "name": "송곡대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.songgok.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "웅지세무대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.wat.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "김해대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.gimhae.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "한국승강기대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.klc.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "영진사이버대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.ycc.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "한국복지사이버대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.corea.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "한국골프과학기술대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kg.ac.kr",
+  "url": "https://www.kg.ac.kr/fro_end/html/dep_05/5120.php",
+  "score": 16
  },
  {
   "name": "ICT폴리텍대학",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.ict.ac.kr",
+  "url": "https://www.ict.ac.kr/board/notice",
+  "score": 3
  },
  {
   "name": "한국폴리텍 I 대학 서울정수캠퍼스",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kopo.ac.kr/jungsu/index.do",
+  "url": "https://www.kopo.ac.kr/jungsu/board.do?menu=10524",
+  "score": 17
  },
  {
   "name": "한국폴리텍 I 대학 서울강서캠퍼스",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://kangseo.kopo.ac.kr",
+  "url": "https://kangseo.kopo.ac.kr/kangseo/content.do?menu=244",
+  "score": 4
  },
  {
   "name": "한국폴리텍 I 대학 성남캠퍼스",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://seongnam.kopo.ac.kr",
+  "url": "https://seongnam.kopo.ac.kr/",
+  "score": 6
  },
  {
   "name": "한국폴리텍 II 대학 인천캠퍼스",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kopo.ac.kr/incheon",
+  "url": "https://www.kopo.ac.kr/incheon/board.do?menu=10529",
+  "score": 24
  },
  {
   "name": "한국폴리텍 II 대학 남인천캠퍼스",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kopo.ac.kr/namincheon/index.do",
+  "url": "https://www.kopo.ac.kr/namincheon/board.do?menu=10531",
+  "score": 18
  },
  {
   "name": "한국폴리텍 III 대학 춘천캠퍼스",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kopo.ac.kr/chuncheon/index.do",
+  "url": "https://www.kopo.ac.kr/chuncheon/board.do?menu=10533",
+  "score": 15
  },
  {
   "name": "한국폴리텍 III 대학 강릉캠퍼스",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://kopo.ac.kr/gangneung",
+  "url": "https://kopo.ac.kr/gangneung/board.do?menu=10535",
+  "score": 19
  },
  {
   "name": "한국폴리텍 IV 대학 대전캠퍼스",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kopo.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "한국폴리텍 IV 대학 청주캠퍼스",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://kopo.ac.kr/cheongju",
+  "url": "https://kopo.ac.kr/cheongju/board.do?menu=10537",
+  "score": 20
  },
  {
   "name": "한국폴리텍 IV 대학 아산캠퍼스",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://kopo.ac.kr/asan",
+  "url": "https://kopo.ac.kr/asan/board.do?menu=10538",
+  "score": 20
  },
  {
   "name": "한국폴리텍 IV 대학 충남캠퍼스",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kopo.ac.kr/chungnam",
+  "url": "https://www.kopo.ac.kr/chungnam/board.do?menu=10539",
+  "score": 12
  },
  {
   "name": "한국폴리텍 V 대학 광주캠퍼스",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kopo.ac.kr/gwangju",
+  "url": "https://www.kopo.ac.kr/gwangju/board.do?menu=10541",
+  "score": 19
  },
  {
   "name": "한국폴리텍 V 대학 전북캠퍼스",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kopo.ac.kr/jb/index.do",
+  "url": "https://www.kopo.ac.kr/jb/board.do?menu=10542",
+  "score": 19
  },
  {
   "name": "한국폴리텍 V 대학 전남캠퍼스",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kopo.ac.kr/jeonnam",
+  "note": "홈페이지 열기 실패: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "한국폴리텍 V 대학 익산캠퍼스",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kopo.ac.kr/iksan",
+  "url": "https://www.kopo.ac.kr/iksan/board.do?menu=10544",
+  "score": 18
  },
  {
   "name": "한국폴리텍 VI 대학 대구캠퍼스",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://daegu.kopo.ac.kr",
+  "url": "https://daegu.kopo.ac.kr/daegu/content.do?menu=9451",
+  "score": 5
  },
  {
   "name": "한국폴리텍 VI 대학 구미캠퍼스",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://kopo.ac.kr/gumi",
+  "url": "https://kopo.ac.kr/gumi/board.do?menu=10547",
+  "score": 21
  },
  {
   "name": "한국폴리텍 VII 대학 창원캠퍼스",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://changwon.kopo.ac.kr",
+  "url": "https://changwon.kopo.ac.kr/changwon/content.do?menu=8021",
+  "score": 8
  },
  {
   "name": "한국폴리텍 VII 대학 부산캠퍼스",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kopo.ac.kr/busan",
+  "url": "https://www.kopo.ac.kr/busan/board.do?menu=10552",
+  "score": 17
  },
  {
   "name": "한국폴리텍 VII 대학 울산캠퍼스",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://kopo.ac.kr/ulsan",
+  "url": "https://kopo.ac.kr/ulsan/board.do?menu=10553",
+  "score": 22
  },
  {
   "name": "한국폴리텍 특성화대학 바이오캠퍼스",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://kopo.ac.kr/bio",
+  "url": "https://kopo.ac.kr/bio/board.do?menu=10558",
+  "score": 22
  },
  {
   "name": "한국폴리텍 VI 대학 영남융합기술캠퍼스",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://kopo.ac.kr/yct",
+  "url": "https://kopo.ac.kr/yct/board.do?menu=10559",
+  "score": 18
  },
  {
   "name": "한국폴리텍 특성화대학 반도체융합캠퍼스",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kopo.ac.kr/semi",
+  "url": "https://www.kopo.ac.kr/semi/board.do?menu=10530",
+  "score": 21
  },
  {
   "name": "한국폴리텍 특성화대학 항공캠퍼스",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kopo.ac.kr/kapc",
+  "url": "https://www.kopo.ac.kr/kapc/board.do?menu=10560",
+  "score": 17
  },
  {
   "name": "강원도립대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.gw.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "경남정보대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kit.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "경복대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kbu.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "경북전문대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kbc.ac.kr",
+  "url": "https://www.kbc.ac.kr/#mTabBbs6",
+  "score": 20
  },
  {
   "name": "서라벌대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "http://home.sorabol.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPConnectionPool(host='home.sorabol.ac.kr', port=80): Max retries exceeded wit",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "서영대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.seoyeong.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "성운대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.sw.ac.kr",
+  "url": "https://www.sw.ac.kr/sw/promotion/employment.do",
+  "score": 25
  },
  {
   "name": "수성대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.sc.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "안동과학대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.asc.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "연성대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.yeonsung.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "연암공과대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.yc.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "오산대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.osan.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "인하공업전문대학",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.inhatc.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "제주한라대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.chu.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "청암대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://ca.ac.kr",
+  "url": "https://ca.ac.kr/boardList.do?boardId=CA_32&pageId=www45",
+  "score": 17
  },
  {
   "name": "충남도립대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.cnsu.ac.kr",
+  "url": "https://www.cnsu.ac.kr/univ/unilife/notice.do",
+  "score": 14
  },
  {
   "name": "포항대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.pohang.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "한국복지대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "http://www.knuw.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPConnectionPool(host='www.knuw.ac.kr', port=80): Max retries exceeded with ur",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "인천대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.inu.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "한국폴리텍 VI 대학 영주캠퍼스",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kopo.ac.kr/yeongju",
+  "url": "https://www.kopo.ac.kr/yeongju/board.do?menu=10550",
+  "score": 17
  },
  {
   "name": "신한대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.shinhan.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "가야대학교(김해)",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://WWW.KAYA.AC.KR",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.kaya.ac.kr', port=443): Max retries exceeded with ",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "가야대학교(고령)",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://WWW.KAYA.AC.KR",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.kaya.ac.kr', port=443): Max retries exceeded with ",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "한국폴리텍 III 대학 원주캠퍼스",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://kopo.ac.kr/wonju",
+  "url": "https://kopo.ac.kr/wonju/board.do?menu=10534",
+  "score": 18
  },
  {
   "name": "한국폴리텍 I 대학 제주캠퍼스",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://jeju.kopo.ac.kr",
+  "url": "https://jeju.kopo.ac.kr/jeju/board.do?menu=10527",
+  "score": 5
  },
  {
   "name": "군산간호대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kcn.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "기독간호대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://ccn.ac.kr",
+  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='ccn.ac.kr', port=443): Max retries exceeded with url: ",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "서울여자간호대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.snjc.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "조선간호대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.cnc.ac.kr",
+  "url": "https://www.cnc.ac.kr/",
+  "score": 61
  },
  {
   "name": "한국폴리텍 V 대학 순천캠퍼스",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://kopo.ac.kr/suncheon",
+  "url": "https://kopo.ac.kr/suncheon/board.do?menu=10545",
+  "score": 19
  },
  {
   "name": "한국농수산대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.af.ac.kr",
+  "url": "https://www.af.ac.kr/index.do?menuUid=ff80808193de90040193e16eba64008b",
+  "score": 22
  },
  {
   "name": "한국전통문화대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.knuh.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "한국폴리텍 특성화대학 로봇캠퍼스",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kopo.ac.kr/robot/index.do",
+  "url": "https://www.kopo.ac.kr/robot/board.do?menu=10556",
+  "score": 16
  },
  {
   "name": "한국폴리텍 II 대학 화성캠퍼스",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kopo.ac.kr/hwaseong",
+  "url": "https://www.kopo.ac.kr/hwaseong/board.do?menu=10532",
+  "score": 18
  },
  {
   "name": "한국에너지공과대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kentech.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "한국폴리텍 VII 대학 진주캠퍼스",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://jinju.kopo.ac.kr",
+  "url": "https://jinju.kopo.ac.kr/",
+  "score": 8
  },
  {
   "name": "한국폴리텍 VII 대학 동부산캠퍼스",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.kopo.ac.kr/dongbusan",
+  "url": "https://www.kopo.ac.kr/dongbusan/board.do?menu=10554",
+  "score": 15
  },
  {
   "name": "태재대학교",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.taejae.ac.kr",
+  "fail": "채용 게시판 후보 없음",
+  "cands": []
  },
  {
   "name": "영산대학교(해운대)",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.ysu.ac.kr",
+  "url": "https://www.ysu.ac.kr/kor/CMS/Board/Board.do?mCode=MN016&searchCategory=c010",
+  "score": 8
  },
  {
   "name": "영산대학교(양산)",
-  "home": null,
-  "fail": "홈페이지 못 찾음"
+  "home": "https://www.ysu.ac.kr",
+  "url": "https://www.ysu.ac.kr/kor/CMS/Board/Board.do?mCode=MN016&searchCategory=c010",
+  "score": 8
  }
 ]
