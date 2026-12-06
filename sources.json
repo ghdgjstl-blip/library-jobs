@@ -4,7 +4,8 @@
   "urls": [
    "https://invite.pcu.ac.kr/JB01.do?method=jb0101"
   ],
-  "title_from_row": true
+  "title_from_row": true,
+  "staff": true
  },
  {
   "name": "목원대학교",
@@ -13,7 +14,8 @@
    "https://www.mokwon.ac.kr/kr/html/sub06/0601.html?mode=L&GotoPage=2",
    "https://www.mokwon.ac.kr/kr/html/sub06/0604.html?mode=L&GotoPage=1"
   ],
-  "check_detail": true
+  "check_detail": true,
+  "staff": true
  },
  {
   "name": "KAIST",
@@ -30,14 +32,16 @@
    "https://hannam.ac.kr/kor/community/community_01_1.html?pPageNo=1&pRowCount=30",
    "https://hannam.ac.kr/kor/community/community_01_1.html?pPageNo=2&pRowCount=30"
   ],
-  "check_detail": true
+  "check_detail": true,
+  "staff": true
  },
  {
   "name": "우송대학교",
   "urls": [
    "https://www.wsu.ac.kr/board/index.jsp?code=community0101"
   ],
-  "check_detail": true
+  "check_detail": true,
+  "staff": true
  },
  {
   "name": "충남대 문헌정보학과(사서 공고 모음)",
@@ -659,7 +663,8 @@
    "https://www.snu.ac.kr/snunow/notice/job-openings?page=2",
    "https://www.snu.ac.kr/snunow/notice/job-openings?page=3"
   ],
-  "warn_empty": true
+  "warn_empty": true,
+  "staff": true
  },
  {
   "name": "연세대학교",
@@ -670,7 +675,8 @@
    "https://www.yonsei.ac.kr/bbs/sc/68/artclList.do",
    "https://www.yonsei.ac.kr/bbs/sc/68/artclList.do?page=2"
   ],
-  "warn_empty": true
+  "warn_empty": true,
+  "staff": true
  },
  {
   "name": "연세대학교 미래캠퍼스",
@@ -680,6 +686,7 @@
   "urls": [
    "https://www.yonsei.ac.kr/bbs/wj/112/artclList.do"
   ],
-  "warn_empty": true
+  "warn_empty": true,
+  "staff": true
  }
 ]

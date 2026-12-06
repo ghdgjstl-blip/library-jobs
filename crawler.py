@@ -44,6 +44,8 @@ BROWSER_HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Appl
 def hdr(url):
     # 일부 사이트(DGIST 등)는 크롤러 신분을 차단하므로 일반 브라우저처럼 접속한다
     return BROWSER_HEADERS if "dgist.ac.kr" in url else HEADERS
+STAFF_REG = re.compile(r"정규직|공개\s*채용|신규\s*직원|일반직|행정직|교직원|직원\s*(채용|모집|공개)|사무직")
+STAFF_NO = re.compile(r"계약직|기간제|단기|단시간|시간제|위촉|프로젝트|연구원|연구교수|조교|교원|교수|초빙|임용|파견|인턴|아르바이트|근로학생|대체|육아|경비|미화|시설|조리|간호|병원|의료|전문경력|장애인")
 KST = datetime.timezone(datetime.timedelta(hours=9))
 MAX_DETAIL = 25
 TIMEOUT = 20
@@ -195,10 +197,15 @@ def crawl(src, old):
                             reason = "본문"
                     except Exception:
                         pass
+            staff_cat = ""
+            if not reason and src.get("staff") and STAFF_REG.search(title) and not STAFF_NO.search(title):
+                reason, staff_cat = "행정", "대학(행정직)"   # 사서가 아닌 정규직 교직원(행정직) 공고
             if reason:
                 it = {"school": src["name"], "title": title, "url": url,
                       "date": find_date(row_text), "reason": reason,
                       "deadline": find_deadline(title, row_text, find_date(row_text))}
+                if staff_cat:
+                    it["category"] = staff_cat
                 if CLOSE_PAT.search(title):
                     it["closing"] = True
                 items.append(it)
