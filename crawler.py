@@ -3,6 +3,8 @@
 - 전국 소스(mode: nationwide): 통합 게시판의 검색 결과에서 '제목'이 사서 관련인 글만 채택
 """
 from html import escape as _esc
+import threading
+import concurrent.futures
 import json, re, sys, time, datetime
 from urllib.parse import urljoin, urlparse
 import requests
@@ -46,6 +48,7 @@ KST = datetime.timezone(datetime.timedelta(hours=9))
 MAX_DETAIL = 25
 TIMEOUT = 20
 _cache = {}
+_host_locks = {}   # 같은 사이트는 한 번에 하나씩(예의상 간격), 다른 사이트는 동시에 수집
 _dead_hosts = set()
 _dl_cache = {}      # url -> 이전에 찾은 마감일
 _dl_budget = [60]  # 한 번 실행에서 상세페이지를 열어볼 최대 횟수
@@ -56,6 +59,15 @@ def fetch(url, data=None):
     if key in _cache:
         return _cache[key]
     host = urlparse(url).netloc
+    if host in _dead_hosts:
+        raise RuntimeError(host + " 접속 불가(앞선 요청 시간 초과, 건너뜀)")
+    with _host_locks.setdefault(host, threading.Lock()):
+        return _fetch_locked(url, data, key, host)
+
+
+def _fetch_locked(url, data, key, host):
+    if key in _cache:
+        return _cache[key]
     if host in _dead_hosts:
         raise RuntimeError(host + " 접속 불가(앞선 요청 시간 초과, 건너뜀)")
 
@@ -130,6 +142,7 @@ def body_text(html):
 
 def crawl(src, old):
     items, detail_n = [], 0
+    src["_cand"] = 0
     for page_url in src["urls"]:
         soup = BeautifulSoup(fetch(page_url), "html.parser")
         if src.get("onclick_url"):
@@ -154,6 +167,7 @@ def crawl(src, old):
             if not any(w in row_text for w in RECRUIT) or (any(x in title for x in EXCLUDE_TITLE) and not CLOSE_PAT.search(title)):
                 continue
             seen_rows.add(id(row))
+            src["_cand"] += 1
 
             if src.get("title_from_row") and row is not None and row.name == "tr":
                 cells = [c.get_text(" ", strip=True) for c in row.find_all("td")]
@@ -515,32 +529,40 @@ def main():
     now = datetime.datetime.now(KST)
     today = now.strftime("%Y-%m-%d")
     jobs, errors = {}, []
-    for src in sources:
+
+    def run_src(src):
         if not src.get("urls"):
-            errors.append(f"{src['name']}: URL 미설정")
-            continue
+            return [], f"{src['name']}: URL 미설정"
         try:
             found = crawl_nationwide(src) if src.get("mode") == "nationwide" else crawl(src, old)
-            for it in found:
-                it.setdefault("category", src.get("category", "대학"))
-                key = it["school"] + it["title"] + it["date"]
-                it["first_seen"] = old.get(key, {}).get("first_seen", today)
-                if old.get(key, {}).get("closed"):
-                    it["closed"] = old[key]["closed"]
-                if old.get(key, {}).get("dl_tried"):
-                    it["dl_tried"] = old[key]["dl_tried"]
-                    for f in ("info", "link", "dl_hint", "dl_ver", "lk_ver"):
-                        if old[key].get(f):
-                            it[f] = old[key][f]
-                    if not it.get("deadline") and old[key].get("deadline"):
-                        it["deadline"] = old[key]["deadline"]
-                jobs[key] = it
+            err = ""
             if src.get("warn_empty") and not found:
                 html = fetch(src["urls"][0])
                 i = html.find("articleNo=")
-                errors.append(f"{src['name']}: 0건 수집(페이지 {len(html)}자, 링크 {html.count('<a ')}개, articleNo {html.count('articleNo=')}회, 샘플: {html[max(0, i - 120): i + 160] if i >= 0 else html[:200]})".replace("\n", " "))
+                err = f"{src['name']}: 0건 수집(후보글 {src.get('_cand', 0)}개 검사, 페이지 {len(html)}자, 링크 {html.count('<a ')}개, articleNo {html.count('articleNo=')}회, 샘플: {html[max(0, i - 120): i + 160] if i >= 0 else html[:200]})".replace("\n", " ")
+            return found, err
         except Exception as e:
-            errors.append(f"{src['name']}: {str(e)[:160]}")
+            return [], f"{src['name']}: {str(e)[:160]}"
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
+        results = list(ex.map(run_src, sources))   # 순서는 sources.json 순서 그대로 유지
+    for src, (found, err) in zip(sources, results):
+        if err:
+            errors.append(err)
+        for it in found:
+            it.setdefault("category", src.get("category", "대학"))
+            key = it["school"] + it["title"] + it["date"]
+            it["first_seen"] = old.get(key, {}).get("first_seen", today)
+            if old.get(key, {}).get("closed"):
+                it["closed"] = old[key]["closed"]
+            if old.get(key, {}).get("dl_tried"):
+                it["dl_tried"] = old[key]["dl_tried"]
+                for f in ("info", "link", "dl_hint", "dl_ver", "lk_ver"):
+                    if old[key].get(f):
+                        it[f] = old[key][f]
+                if not it.get("deadline") and old[key].get("deadline"):
+                    it["deadline"] = old[key]["deadline"]
+            jobs[key] = it
     for k, v in old.items():
         if k not in jobs and not (v.get("category") == "공기업" and re.search(r"지킴이|순찰|노무원|환경관리|현장관리|휴게소|경륜|경정|투표권|전문경력|본부장", v["title"])) and not re.search(r"NCS|HISTORY|^채용정보$|^(?:GISTian|공지|채용공고|취업정보|공지사항|취업상담신청|인쇄|기타|알림마당|발전기금|모바일.*메뉴.*|전체 메뉴 닫기)$", v["title"]) and (now.date() - datetime.date.fromisoformat(v["first_seen"])).days <= 30:
             jobs[k] = v
