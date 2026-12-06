@@ -45,7 +45,9 @@ def hdr(url):
     # 일부 사이트(DGIST 등)는 크롤러 신분을 차단하므로 일반 브라우저처럼 접속한다
     return BROWSER_HEADERS if "dgist.ac.kr" in url else HEADERS
 STAFF_REG = re.compile(r"정규직|공개\s*채용|신규\s*직원|일반직|행정직|교직원|직원\s*(채용|모집|공개)|사무직")
-STAFF_NO = re.compile(r"계약직|기간제|단기|단시간|시간제|위촉|프로젝트|연구원|연구교수|조교|교원|교수|초빙|임용|파견|인턴|아르바이트|근로학생|대체|육아|경비|미화|시설|조리|간호|병원|의료|전문경력|장애인")
+ORG_OK = re.compile(r"대학|캠퍼스|사업단|산학협력단|학부|행정실|연구소|연구원|센터|대학원|학과|본부|도서관")
+LIB_T = re.compile(r"사서|도서관|학술정보|문헌정보")
+STAFF_NO = re.compile(r"강사|계약직|기간제|단기|단시간|시간제|위촉|프로젝트|연구원|연구교수|조교|교원|교수|초빙|임용|파견|인턴|아르바이트|근로학생|대체|육아|경비|미화|시설|조리|간호|병원|의료|전문경력|장애인")
 KST = datetime.timezone(datetime.timedelta(hours=9))
 MAX_DETAIL = 25
 TIMEOUT = 20
@@ -200,6 +202,16 @@ def crawl(src, old):
             staff_cat = ""
             if not reason and src.get("staff") and STAFF_REG.search(title) and not STAFF_NO.search(title):
                 reason, staff_cat = "행정", "대학(행정직)"   # 사서가 아닌 정규직 교직원(행정직) 공고
+            if src.get("auto") and reason:
+                # 자동 탐색한 게시판은 메뉴 링크·외부 기업 공고·강의 모집이 섞이기 쉬워서 한 번 더 거른다
+                short = re.sub(r"(대학교|대학)$", "", re.sub(r"\(.*?\)", "", src["name"])).strip()
+                if len(re.sub(r"\s", "", title)) < 9:
+                    reason = ""
+                elif staff_cat:
+                    if not (ORG_OK.search(title) or (len(short) >= 2 and short in title)):
+                        reason = ""
+                elif not LIB_T.search(title):
+                    reason = ""
             if reason:
                 it = {"school": src["name"], "title": title, "url": url,
                       "date": find_date(row_text), "reason": reason,
@@ -526,7 +538,10 @@ def mark_closed(jobs):
 def main():
     sources = json.load(open("sources.json", encoding="utf-8"))
     try:
-        sources += json.load(open("sources_auto.json", encoding="utf-8"))   # 자동 탐색으로 찾은 대학 게시판
+        auto = json.load(open("sources_auto.json", encoding="utf-8"))   # 자동 탐색으로 찾은 대학 게시판
+        for x in auto:
+            x["auto"] = True
+        sources += auto
     except FileNotFoundError:
         pass
     try:
@@ -574,8 +589,9 @@ def main():
                 if not it.get("deadline") and old[key].get("deadline"):
                     it["deadline"] = old[key]["deadline"]
             jobs[key] = it
+    auto_names = {x["name"] for x in sources if x.get("auto")}
     for k, v in old.items():
-        if k not in jobs and not (v.get("category") == "공기업" and re.search(r"지킴이|순찰|노무원|환경관리|현장관리|휴게소|경륜|경정|투표권|전문경력|본부장", v["title"])) and not re.search(r"NCS|HISTORY|^채용정보$|^(?:GISTian|공지|채용공고|취업정보|공지사항|취업상담신청|인쇄|기타|알림마당|발전기금|모바일.*메뉴.*|전체 메뉴 닫기)$", v["title"]) and (now.date() - datetime.date.fromisoformat(v["first_seen"])).days <= 30:
+        if k not in jobs and v.get("school") not in auto_names and not (v.get("category") == "공기업" and re.search(r"지킴이|순찰|노무원|환경관리|현장관리|휴게소|경륜|경정|투표권|전문경력|본부장", v["title"])) and not re.search(r"NCS|HISTORY|^채용정보$|^(?:GISTian|공지|채용공고|취업정보|공지사항|취업상담신청|인쇄|기타|알림마당|발전기금|모바일.*메뉴.*|전체 메뉴 닫기)$", v["title"]) and (now.date() - datetime.date.fromisoformat(v["first_seen"])).days <= 30:
             jobs[k] = v
 
     def fresh(j):
