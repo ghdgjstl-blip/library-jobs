@@ -202,6 +202,8 @@ def crawl(src, old):
             staff_cat = ""
             if not reason and src.get("staff") and STAFF_REG.search(title) and not STAFF_NO.search(title):
                 reason, staff_cat = "행정", "대학(행정직)"   # 사서가 아닌 정규직 교직원(행정직) 공고
+            if src.get("junior") and "조교" in title:
+                continue   # 전문대(폴리텍 포함)의 조교 공고는 제외, 4년제는 유지
             if src.get("auto") and reason:
                 # 자동 탐색한 게시판은 메뉴 링크·외부 기업 공고·강의 모집이 섞이기 쉬워서 한 번 더 거른다
                 short = re.sub(r"(대학교|대학)$", "", re.sub(r"\(.*?\)", "", src["name"])).strip()
