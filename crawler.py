@@ -45,9 +45,9 @@ def hdr(url):
     # 일부 사이트(DGIST 등)는 크롤러 신분을 차단하므로 일반 브라우저처럼 접속한다
     return BROWSER_HEADERS if "dgist.ac.kr" in url else HEADERS
 STAFF_REG = re.compile(r"정규직|공개\s*채용|신규\s*직원|일반직|행정직|교직원|직원\s*(채용|모집|공개)|사무직")
-ORG_OK = re.compile(r"대학|캠퍼스|사업단|산학협력단|학부|행정실|연구소|연구원|센터|대학원|학과|본부|도서관")
+ORG_OK = re.compile(r"대학|캠퍼스|사업단|산학협력단|학부|행정실|연구소|대학원|학과|본부|도서관")
 LIB_T = re.compile(r"사서|도서관|학술정보|문헌정보")
-STAFF_NO = re.compile(r"강사|계약직|기간제|단기|단시간|시간제|위촉|프로젝트|연구원|연구교수|조교|교원|교수|초빙|임용|파견|인턴|아르바이트|근로학생|대체|육아|경비|미화|시설|조리|간호|병원|의료|전문경력|장애인")
+STAFF_NO = re.compile(r"강사|심사|안내|계약직|기간제|단기|단시간|시간제|위촉|프로젝트|연구원|연구교수|조교|교원|교수|초빙|임용|파견|인턴|아르바이트|근로학생|대체|육아|경비|미화|시설|조리|간호|병원|의료|전문경력|장애인")
 KST = datetime.timezone(datetime.timedelta(hours=9))
 MAX_DETAIL = 25
 TIMEOUT = 20
@@ -117,6 +117,19 @@ def find_deadline(title, row_text, posted):
     except ValueError:
         base = None
     m = re.search(r"~\s*(\d{1,2})\s*[/.]\s*(\d{1,2})", title)
+    if m and not base:
+        # 게시일을 모르면 오늘에 가장 가까운 해로 본다(지난 7월 공고가 내년 7월로 둔갑하지 않게)
+        today = datetime.datetime.now(KST).date()
+        best = None
+        for y in (today.year - 1, today.year, today.year + 1):
+            try:
+                d = datetime.date(y, int(m[1]), int(m[2]))
+            except ValueError:
+                continue
+            if best is None or abs((d - today).days) < abs((best - today).days):
+                best = d
+        if best:
+            return best.isoformat()
     if m and base:
         mo, dd = int(m[1]), int(m[2])
         for y in (base.year, base.year + 1):
@@ -598,9 +611,11 @@ def main():
 
     def fresh(j):
         d = j["date"] or j["first_seen"]
-        if j.get("deadline") and j["deadline"] < (now.date() - datetime.timedelta(days=7)).isoformat():
-            return False   # 마감 7일 지난 공고는 숨김
-        return (now.date() - datetime.date.fromisoformat(d)).days <= MAX_AGE_DAYS
+        if j.get("deadline"):
+            if j["deadline"] < today:
+                return False   # 마감일이 지난 공고는 숨김
+            return (now.date() - datetime.date.fromisoformat(d)).days <= 90
+        return (now.date() - datetime.date.fromisoformat(d)).days <= 21   # 마감일을 모르면 3주 지난 공고는 숨김
     live = [j for j in mark_closed(jobs) if fresh(j) and not disabled_only(j["title"]) and not re.search(r"지킴이|전문경력", j["title"])]
     fill_deadlines(live)
     live = [j for j in live if fresh(j)]
