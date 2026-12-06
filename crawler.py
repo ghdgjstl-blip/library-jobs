@@ -169,6 +169,12 @@ def crawl(src, old):
                 if mm:
                     b.name = "a"
                     b["href"] = src["onclick_url"].format(id=mm[1])
+        if src.get("js_url"):
+            # 제목 링크가 javascript:함수('글번호') 형태인 게시판: 글번호로 실제 주소를 만든다
+            for aa in soup.select("a[href^='javascript']"):
+                mm = re.search(r"\('([^']+)'", aa.get("href", ""))
+                if mm:
+                    aa["href"] = src["js_url"].format(id=mm[1])
         seen_rows = set()
         for a in soup.select(src.get("selector", "a")):
             href = a.get("href", "")
@@ -636,7 +642,7 @@ def main():
     sources = json.load(open("sources.json", encoding="utf-8"))
     try:
         auto = json.load(open("sources_auto.json", encoding="utf-8"))   # 자동 탐색으로 찾은 대학 게시판
-        manual = {x["name"] for x in sources} | {"고려대학교(세종)", "홍익대학교", "한양대학교"}
+        manual = {x["name"] for x in sources} | {"고려대학교(세종)", "홍익대학교", "한양대학교", "중앙대학교", "성균관대학교"}
         auto = [x for x in auto if x["name"] not in manual]   # 직접 설정한 학교는 자동 탐색분을 쓰지 않는다
         for x in auto:
             x["auto"] = True

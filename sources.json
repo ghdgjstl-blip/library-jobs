@@ -715,5 +715,30 @@
   ],
   "warn_empty": true,
   "staff": true
+ },
+ {
+  "name": "중앙대학교",
+  "category": "대학",
+  "check_detail": true,
+  "href_must": "BoardView",
+  "js_url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1670&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=17&BOARD_CATEGORY_NO=&BBS_SEQ={id}&pageNo=1",
+  "urls": [
+   "https://www.cau.ac.kr/cms/FR_CON/index.do?MENU_ID=1670"
+  ],
+  "warn_empty": true,
+  "staff": true
+ },
+ {
+  "name": "성균관대학교",
+  "category": "대학",
+  "check_detail": true,
+  "href_must": "articleNo=",
+  "urls": [
+   "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=list&srCategoryId1=20&article.offset=0",
+   "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=list&srCategoryId1=20&article.offset=10",
+   "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=list&srCategoryId1=20&article.offset=20"
+  ],
+  "warn_empty": true,
+  "staff": true
  }
 ]
