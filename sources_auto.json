@@ -1,5 +1,16 @@
 [
  {
+  "name": "국립강릉원주대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://www.kangwon.ac.kr/ko/bbs/716/list.do"
+  ]
+ },
+ {
   "name": "강원대학교",
   "category": "대학",
   "check_detail": true,
@@ -22,6 +33,39 @@
   ]
  },
  {
+  "name": "경상국립대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://www.gnu.ac.kr/main/main.do?intro=OFF"
+  ]
+ },
+ {
+  "name": "국립공주대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://www.kongju.ac.kr/KNU/16917/subview.do"
+  ]
+ },
+ {
+  "name": "국립군산대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://www.kunsan.ac.kr/index.kunsan?menuCd=DOM_000014702000000000"
+  ]
+ },
+ {
   "name": "국립금오공과대학교",
   "category": "대학",
   "check_detail": true,
@@ -30,6 +74,39 @@
   "junior": false,
   "urls": [
    "https://www.kumoh.ac.kr"
+  ]
+ },
+ {
+  "name": "국립목포대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://www.mokpo.ac.kr/www/312/subview.do"
+  ]
+ },
+ {
+  "name": "국립목포해양대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://www.mmu.ac.kr/main/board/393"
+  ]
+ },
+ {
+  "name": "국립부경대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://pknujob.pknu.ac.kr/main/37"
   ]
  },
  {
@@ -44,6 +121,17 @@
   ]
  },
  {
+  "name": "전북대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://www.jbnu.ac.kr/web/news/notice/sub03.do"
+  ]
+ },
+ {
   "name": "제주대학교",
   "category": "대학",
   "check_detail": true,
@@ -55,6 +143,28 @@
   ]
  },
  {
+  "name": "충남대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://plus.cnu.ac.kr/html/kr/"
+  ]
+ },
+ {
+  "name": "한국교원대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://www.knue.ac.kr/www/selectBbsNttList.do?bbsNo=27&key=808"
+  ]
+ },
+ {
   "name": "한국체육대학교",
   "category": "대학",
   "check_detail": true,
@@ -63,6 +173,17 @@
   "junior": false,
   "urls": [
    "https://www.knsu.ac.kr/knsu/unilife/notice.do"
+  ]
+ },
+ {
+  "name": "국립한국해양대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://www.kmou.ac.kr/kmou/main.do"
   ]
  },
  {
@@ -88,6 +209,17 @@
   ]
  },
  {
+  "name": "서울시립대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://www.uos.ac.kr/korNotice/list.do?list_id=FA34&menuid=2000005009004000000"
+  ]
+ },
+ {
   "name": "가톨릭대학교",
   "category": "대학",
   "check_detail": true,
@@ -96,6 +228,17 @@
   "junior": false,
   "urls": [
    "https://www.catholic.ac.kr/ko/service/Job-posting.do"
+  ]
+ },
+ {
+  "name": "감리교신학대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://www.mtu.ac.kr/mtu/board/list.do?mId=368"
   ]
  },
  {
@@ -121,6 +264,17 @@
   ]
  },
  {
+  "name": "건국대학교(글로컬)",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://www.kku.ac.kr/index.do"
+  ]
+ },
+ {
   "name": "건양대학교",
   "category": "대학",
   "check_detail": true,
@@ -129,6 +283,17 @@
   "junior": false,
   "urls": [
    "https://www.konyang.ac.kr/cop/bbs/BBSMSTR_000000000588/selectBoardList.do"
+  ]
+ },
+ {
+  "name": "경기대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://www.kyonggi.ac.kr/www/selectBbsNttList.do?key=5142&bbsNo=683"
   ]
  },
  {
@@ -151,6 +316,17 @@
   "junior": false,
   "urls": [
    "https://www.kduniv.ac.kr/"
+  ]
+ },
+ {
+  "name": "대구한의대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://www.dhu.ac.kr/pages/sub.htm?nav_code=dhu1574335890"
   ]
  },
  {
@@ -187,6 +363,28 @@
   ]
  },
  {
+  "name": "고려대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://www.korea.ac.kr/ko/568/subview.do"
+  ]
+ },
+ {
+  "name": "고려대학교(세종)",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://sejong.korea.ac.kr/koreaSejong/7908/subview.do"
+  ]
+ },
+ {
   "name": "고신대학교",
   "category": "대학",
   "check_detail": true,
@@ -195,6 +393,17 @@
   "junior": false,
   "urls": [
    "https://www.kosin.ac.kr/dream/index.php?pCode=MN7000055"
+  ]
+ },
+ {
+  "name": "광운대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://www.kw.ac.kr/ko/life/notice.jsp"
   ]
  },
  {
@@ -217,6 +426,17 @@
   "junior": false,
   "urls": [
    "https://www.kookmin.ac.kr/user/kmuNews/notice/10/index.do"
+  ]
+ },
+ {
+  "name": "강서대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://gangseo.ac.kr/kcua/mainService"
   ]
  },
  {
@@ -264,6 +484,17 @@
   ]
  },
  {
+  "name": "세한대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://www.sehan.ac.kr/sehan/index.do"
+  ]
+ },
+ {
   "name": "대전가톨릭대학교",
   "category": "대학",
   "check_detail": true,
@@ -272,6 +503,17 @@
   "junior": false,
   "urls": [
    "https://www.dcatholic.ac.kr/bbs/board.php?bo_table=notice&wr_id=25622"
+  ]
+ },
+ {
+  "name": "서울기독대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://www.scu.ac.kr/community/recruitment-notice"
   ]
  },
  {
@@ -316,6 +558,28 @@
   "junior": false,
   "urls": [
    "https://www.dongduk.ac.kr/www/contents/kor-bidding-info.do"
+  ]
+ },
+ {
+  "name": "동서대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://ipsi.dongseo.ac.kr/ipsi/index.php?pCode=inotice&CgCode=jungsi"
+  ]
+ },
+ {
+  "name": "동신대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://www.dsu.ac.kr/kr/index.php?pCode=recruit"
   ]
  },
  {
@@ -407,6 +671,17 @@
   ]
  },
  {
+  "name": "서울여자대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://www.swu.ac.kr/swu/3052/subview.do"
+  ]
+ },
+ {
   "name": "서울장신대학교",
   "category": "대학",
   "check_detail": true,
@@ -418,6 +693,28 @@
   ]
  },
  {
+  "name": "서원대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://www.seowon.ac.kr/seowon/438/subview.do"
+  ]
+ },
+ {
+  "name": "선문대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://job.sunmoon.ac.kr/"
+  ]
+ },
+ {
   "name": "성균관대학교",
   "category": "대학",
   "check_detail": true,
@@ -426,6 +723,28 @@
   "junior": false,
   "urls": [
    "https://job.skku.edu/"
+  ]
+ },
+ {
+  "name": "성신여자대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://www.sungshin.ac.kr/main_kor/11117/subview.do"
+  ]
+ },
+ {
+  "name": "세명대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://www.semyung.ac.kr/prog/vwBoard/bbs05/kor/sub08_02_07/list.do"
   ]
  },
  {
@@ -459,6 +778,17 @@
   "junior": false,
   "urls": [
    "https://scatch.ssu.ac.kr/%ea%b3%b5%ec%a7%80%ec%82%ac%ed%95%ad/"
+  ]
+ },
+ {
+  "name": "신라대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://www.silla.ac.kr/ko/index.php?pCode=1634518550"
   ]
  },
  {
@@ -605,6 +935,17 @@
   ]
  },
  {
+  "name": "인하대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://www.inha.ac.kr/kr/index.do"
+  ]
+ },
+ {
   "name": "중부대학교",
   "category": "대학",
   "check_detail": true,
@@ -627,6 +968,17 @@
   ]
  },
  {
+  "name": "중앙승가대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://www.sangha.ac.kr/SANGHA/?ACT=BOARD_FAQ&FOR"
+  ]
+ },
+ {
   "name": "청주대학교",
   "category": "대학",
   "check_detail": true,
@@ -638,6 +990,28 @@
   ]
  },
  {
+  "name": "총신대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://www.csu.ac.kr/main/plaza/notice-recruit.do"
+  ]
+ },
+ {
+  "name": "추계예술대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://www.chugye.ac.kr/mbs/university/jsp/board/list.jsp?boardId=5204296&id=university_011200000000"
+  ]
+ },
+ {
   "name": "칼빈대학교",
   "category": "대학",
   "check_detail": true,
@@ -646,6 +1020,17 @@
   "junior": false,
   "urls": [
    "http://www.calvin.ac.kr/main/boardList.do?brd_mgrno=720&menu_no=2281"
+  ]
+ },
+ {
+  "name": "평택대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://entrance.ptu.ac.kr/bbs/entrance/306/32800/artclView.do?layout=unknown"
   ]
  },
  {
@@ -682,6 +1067,61 @@
   ]
  },
  {
+  "name": "한국외국어대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://www.hufs.ac.kr/hufs/11284/subview.do"
+  ]
+ },
+ {
+  "name": "한국항공대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://kau.ac.kr/kaulife/recruitment.php"
+  ]
+ },
+ {
+  "name": "한서대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://www.hanseo.ac.kr/boardCnts/list.do?boardID=34&m=0901&s=hs"
+  ]
+ },
+ {
+  "name": "한성대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://www.hansung.ac.kr/hansung/6172/subview.do"
+  ]
+ },
+ {
+  "name": "한세대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://hansei.ac.kr/view.do?no=11698"
+  ]
+ },
+ {
   "name": "서울한영대학교",
   "category": "대학",
   "check_detail": true,
@@ -701,6 +1141,17 @@
   "junior": false,
   "urls": [
    "https://www.hanil.ac.kr/portal/default/bbs/list.do?menuId=M0004000100060000"
+  ]
+ },
+ {
+  "name": "협성대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://www.uhs.ac.kr/uhs/156/subview.do"
   ]
  },
  {
@@ -814,6 +1265,17 @@
   ]
  },
  {
+  "name": "김천대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://www.gimcheon.ac.kr/site/gimcheon/html/sub6/060302.html"
+  ]
+ },
+ {
   "name": "송원대학교",
   "category": "대학",
   "check_detail": true,
@@ -825,6 +1287,17 @@
   ]
  },
  {
+  "name": "남서울대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://www.namseoul.net/submenu.do?menuurl=RnNfVbLHUGrJz9kJgEyRDQ%3d%3d&categoryid=0"
+  ]
+ },
+ {
   "name": "초당대학교",
   "category": "대학",
   "check_detail": true,
@@ -833,6 +1306,17 @@
   "junior": false,
   "urls": [
    "https://admission.cdu.ac.kr/mod/board/view.do?MID=ADM_09010000&DOC_NO=176904905470147&page=1"
+  ]
+ },
+ {
+  "name": "제주국제대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://www.jeju.ac.kr/square/careers.htm"
   ]
  },
  {
@@ -858,6 +1342,28 @@
   ]
  },
  {
+  "name": "공주교육대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://www.gjue.ac.kr/kor/article/BBSMSTR_000000000111"
+  ]
+ },
+ {
+  "name": "광주교육대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://www.gnue.ac.kr/"
+  ]
+ },
+ {
   "name": "부산교육대학교",
   "category": "대학",
   "check_detail": true,
@@ -869,6 +1375,50 @@
   ]
  },
  {
+  "name": "서울교육대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://www.snue.ac.kr/snue/na/ntt/selectNttList.do?mi=1311&bbsId=1084"
+  ]
+ },
+ {
+  "name": "경인교육대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://www.ginue.ac.kr/kor/CMS/Board/Board.do?mCode=MN130"
+  ]
+ },
+ {
+  "name": "진주교육대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "http://www.cue.ac.kr/kor/CMS/Board/Board.do?mCode=MN297"
+  ]
+ },
+ {
+  "name": "청주교육대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://www.cje.ac.kr/web/board/brdList.do?menu_cd=000209"
+  ]
+ },
+ {
   "name": "춘천교육대학교",
   "category": "대학",
   "check_detail": true,
@@ -877,6 +1427,17 @@
   "junior": false,
   "urls": [
    "https://www.cnue.ac.kr/"
+  ]
+ },
+ {
+  "name": "남서울대학교(산업대)",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://www.namseoul.net/submenu.do?menuurl=RnNfVbLHUGrJz9kJgEyRDQ%3d%3d&categoryid=0"
   ]
  },
  {
@@ -913,6 +1474,17 @@
   ]
  },
  {
+  "name": "국제사이버대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://enter.gjcu.ac.kr/info/notice/0S8K9ZRW4VA3X"
+  ]
+ },
+ {
   "name": "서울디지털대학교",
   "category": "대학",
   "check_detail": true,
@@ -946,6 +1518,17 @@
   ]
  },
  {
+  "name": "고려사이버대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://www.koreacu.ac.kr/cms/FrCon/index.do?MENU_ID=290"
+  ]
+ },
+ {
   "name": "한양사이버대학교",
   "category": "대학",
   "check_detail": true,
@@ -976,6 +1559,17 @@
   "junior": false,
   "urls": [
    "https://www.kycu.ac.kr/cop/bbs/BBSMSTR_000000000080/selectBoardList.do"
+  ]
+ },
+ {
+  "name": "한국과학기술원",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://www.kaist.ac.kr/kr/html/footer/0814.html"
   ]
  },
  {
@@ -1023,6 +1617,17 @@
   ]
  },
  {
+  "name": "거제대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": true,
+  "urls": [
+   "https://www.koje.ac.kr/www/board/25"
+  ]
+ },
+ {
   "name": "영남외국어대학",
   "category": "대학",
   "check_detail": true,
@@ -1031,6 +1636,28 @@
   "junior": true,
   "urls": [
    "http://www.yflc.ac.kr/Board/Content.htm?CUMENUCODE=000000006778&PageVersion=2026%252D12%252D06%2B%25BF%25C0%25C8%25C4%2B8%253A14%253A52"
+  ]
+ },
+ {
+  "name": "계원예술대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": true,
+  "urls": [
+   "https://www.kaywon.ac.kr/CmsHome/news_02.aspx?T=L&c=%EC%B1%84%EC%9A%A9%EA%B3%B5%EA%B3%A0"
+  ]
+ },
+ {
+  "name": "광주보건대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": true,
+  "urls": [
+   "https://www.ghu.ac.kr/Department/HealthAdmin/Notice"
   ]
  },
  {
@@ -1122,6 +1749,17 @@
   ]
  },
  {
+  "name": "아주자동차대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": true,
+  "urls": [
+   "https://www.motor.ac.kr/CmsHome/commu_01.aspx"
+  ]
+ },
+ {
   "name": "동남보건대학교",
   "category": "대학",
   "check_detail": true,
@@ -1130,6 +1768,50 @@
   "junior": true,
   "urls": [
    "https://www.dongnam.ac.kr/bbs/main/291/37327/artclView.do?layout=unknown"
+  ]
+ },
+ {
+  "name": "동아보건대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": true,
+  "urls": [
+   "https://www.duh.ac.kr/main/bbs.htm?code=_1&id=33681&b_no=10"
+  ]
+ },
+ {
+  "name": "동양미래대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": true,
+  "urls": [
+   "https://www.dongyang.ac.kr/dmu/4907/subview.do"
+  ]
+ },
+ {
+  "name": "동원대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": true,
+  "urls": [
+   "https://www.tw.ac.kr/bbs/board.do?bsIdx=8&menuId=933"
+  ]
+ },
+ {
+  "name": "두원공과대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": true,
+  "urls": [
+   "https://www.doowon.ac.kr/sites/kr/index.do"
   ]
  },
  {
@@ -1144,6 +1826,28 @@
   ]
  },
  {
+  "name": "부산여자대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": true,
+  "urls": [
+   "https://www.bwc.ac.kr/sch/sub04/sub0404_list.asp"
+  ]
+ },
+ {
+  "name": "부산과학기술대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": true,
+  "urls": [
+   "https://job.bist.ac.kr/page/main/"
+  ]
+ },
+ {
   "name": "삼육보건대학교",
   "category": "대학",
   "check_detail": true,
@@ -1152,6 +1856,17 @@
   "junior": true,
   "urls": [
    "https://www.shu.ac.kr/cms/FrCon/index.do?MENU_ID=790"
+  ]
+ },
+ {
+  "name": "서울예술대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": true,
+  "urls": [
+   "https://www.seoularts.ac.kr/web/cop/bbsWeb/selectBoardList.do?bbsId=BBSMSTR_000000000979"
   ]
  },
  {
@@ -1210,6 +1925,17 @@
   ]
  },
  {
+  "name": "원광보건대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": true,
+  "urls": [
+   "https://www.wu.ac.kr/wu/1438/subview.do"
+  ]
+ },
+ {
   "name": "전남과학대학교",
   "category": "대학",
   "check_detail": true,
@@ -1232,6 +1958,17 @@
   ]
  },
  {
+  "name": "제주관광대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": true,
+  "urls": [
+   "https://jtu.ac.kr/pages/sub.htm?nav_code=jtu1728882090"
+  ]
+ },
+ {
   "name": "창신대학",
   "category": "대학",
   "check_detail": true,
@@ -1240,6 +1977,17 @@
   "junior": false,
   "urls": [
    "https://www.cs.ac.kr/board/board_intro3"
+  ]
+ },
+ {
+  "name": "창원문성대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": true,
+  "urls": [
+   "https://job.cmu.ac.kr/"
   ]
  },
  {
@@ -1287,6 +2035,17 @@
   ]
  },
  {
+  "name": "한양여자대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": true,
+  "urls": [
+   "https://www.hywoman.ac.kr/ko/cms/FrCon/index.do?MENU_ID=4120"
+  ]
+ },
+ {
   "name": "경기과학기술대학교",
   "category": "대학",
   "check_detail": true,
@@ -1295,6 +2054,17 @@
   "junior": true,
   "urls": [
    "https://www.gtec.ac.kr/cms/CmnCommonCon/MainLink.do?GBN=BA&TEMP_CODE=KOR_A&BASE_SITE_NO=2&CONFIG_CD=C1434&CONFIG_SEQ=1&SUB_SEQ=10&SITE_NO=2&BOARD_SEQ=4&BBS_SEQ=245050"
+  ]
+ },
+ {
+  "name": "부산예술대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": true,
+  "urls": [
+   "https://www.pia.ac.kr/page/board/board.php?TREE_NO=1231&DEPTH=3"
   ]
  },
  {
@@ -1317,6 +2087,17 @@
   "junior": true,
   "urls": [
    "https://sjcore.seojeong.ac.kr"
+  ]
+ },
+ {
+  "name": "한국승강기대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": true,
+  "urls": [
+   "https://ipsi.klc.ac.kr/iphak/web/cop/bbs/selectBoardList.do?bbsId=BBSMSTR_000000000371"
   ]
  },
  {
@@ -1595,6 +2376,17 @@
   ]
  },
  {
+  "name": "강원도립대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": true,
+  "urls": [
+   "https://job.gw.ac.kr/"
+  ]
+ },
+ {
   "name": "경복대학교",
   "category": "대학",
   "check_detail": true,
@@ -1617,6 +2409,17 @@
   ]
  },
  {
+  "name": "서영대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": true,
+  "urls": [
+   "https://www.seoyeong.ac.kr/job/main.do"
+  ]
+ },
+ {
   "name": "성운대학교",
   "category": "대학",
   "check_detail": true,
@@ -1625,6 +2428,28 @@
   "junior": true,
   "urls": [
    "https://www.sw.ac.kr/sw/promotion/employment.do"
+  ]
+ },
+ {
+  "name": "인하공업전문대학",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": true,
+  "urls": [
+   "https://www.inhatc.ac.kr/kr/465/subview.do"
+  ]
+ },
+ {
+  "name": "제주한라대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": true,
+  "urls": [
+   "http://jobs.chu.ac.kr/"
   ]
  },
  {
@@ -1650,6 +2475,17 @@
   ]
  },
  {
+  "name": "인천대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://www.inu.ac.kr/inu/1533/subview.do"
+  ]
+ },
+ {
   "name": "한국폴리텍 VI 대학 영주캠퍼스",
   "category": "대학",
   "check_detail": true,
@@ -1658,6 +2494,17 @@
   "junior": true,
   "urls": [
    "https://www.kopo.ac.kr/yeongju/board.do?menu=10550"
+  ]
+ },
+ {
+  "name": "신한대학교",
+  "category": "대학",
+  "check_detail": true,
+  "staff": true,
+  "max_detail": 8,
+  "junior": false,
+  "urls": [
+   "https://jobs.shinhan.ac.kr/"
   ]
  },
  {

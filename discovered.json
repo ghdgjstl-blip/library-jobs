@@ -2,8 +2,10 @@
  {
   "name": "국립강릉원주대학교",
   "home": "https://www.gwnu.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.kangwon.ac.kr/ko/bbs/716/list.do",
+  "score": 37,
+  "js": true
  },
  {
   "name": "강원대학교",
@@ -20,20 +22,26 @@
  {
   "name": "경상국립대학교",
   "home": "https://www.gnu.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.gnu.ac.kr/main/main.do?intro=OFF",
+  "score": 96,
+  "js": true
  },
  {
   "name": "국립공주대학교",
   "home": "https://www.kongju.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.kongju.ac.kr/KNU/16917/subview.do",
+  "score": 20,
+  "js": true
  },
  {
   "name": "국립군산대학교",
   "home": "https://www.kunsan.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.kunsan.ac.kr/index.kunsan?menuCd=DOM_000014702000000000",
+  "score": 20,
+  "js": true
  },
  {
   "name": "국립금오공과대학교",
@@ -44,26 +52,33 @@
  {
   "name": "국립목포대학교",
   "home": "https://www.mokpo.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.mokpo.ac.kr/www/312/subview.do",
+  "score": 26,
+  "js": true
  },
  {
   "name": "국립목포해양대학교",
   "home": "https://www.mmu.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.mmu.ac.kr/main/board/393",
+  "score": 22,
+  "js": true
  },
  {
   "name": "국립부경대학교",
   "home": "https://www.pknu.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://pknujob.pknu.ac.kr/main/37",
+  "score": 15,
+  "js": true
  },
  {
   "name": "부산대학교",
   "home": "https://www.pusan.ac.kr",
   "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "note": "브라우저로도 홈페이지 열기 실패"
  },
  {
   "name": "서울대학교",
@@ -93,13 +108,16 @@
    "http://www.chonnam.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=351",
    "http://www.chonnam.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=284",
    "http://www.chonnam.ac.kr/WebApp/web/HOM/COM/Board/board.aspx?boardID=380"
-  ]
+  ],
+  "note": "브라우저로도 홈페이지 열기 실패"
  },
  {
   "name": "전북대학교",
   "home": "https://www.jbnu.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.jbnu.ac.kr/web/news/notice/sub03.do",
+  "score": 15,
+  "js": true
  },
  {
   "name": "제주대학교",
@@ -116,20 +134,25 @@
  {
   "name": "충남대학교",
   "home": "https://www.cnu.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://plus.cnu.ac.kr/html/kr/",
+  "score": 26,
+  "js": true
  },
  {
   "name": "충북대학교",
   "home": "https://www.chungbuk.ac.kr",
   "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "note": "브라우저로도 홈페이지 열기 실패"
  },
  {
   "name": "한국교원대학교",
   "home": "https://www.knue.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.knue.ac.kr/www/selectBbsNttList.do?bbsNo=27&key=808",
+  "score": 14,
+  "js": true
  },
  {
   "name": "한국체육대학교",
@@ -140,8 +163,10 @@
  {
   "name": "국립한국해양대학교",
   "home": "https://www.kmou.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.kmou.ac.kr/kmou/main.do",
+  "score": 33,
+  "js": true
  },
  {
   "name": "국립한국교통대학교",
@@ -177,8 +202,10 @@
  {
   "name": "서울시립대학교",
   "home": "https://www.uos.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.uos.ac.kr/korNotice/list.do?list_id=FA34&menuid=2000005009004000000",
+  "score": 31,
+  "js": true
  },
  {
   "name": "가톨릭대학교",
@@ -189,8 +216,10 @@
  {
   "name": "감리교신학대학교",
   "home": "https://www.mtu.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.mtu.ac.kr/mtu/board/list.do?mId=368",
+  "score": 55,
+  "js": true
  },
  {
   "name": "강남대학교",
@@ -207,8 +236,10 @@
  {
   "name": "건국대학교(글로컬)",
   "home": "https://www.kku.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.kku.ac.kr/index.do",
+  "score": 49,
+  "js": true
  },
  {
   "name": "건양대학교",
@@ -219,8 +250,10 @@
  {
   "name": "경기대학교",
   "home": "https://www.kyonggi.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.kyonggi.ac.kr/www/selectBbsNttList.do?key=5142&bbsNo=683",
+  "score": 27,
+  "js": true
  },
  {
   "name": "경남대학교",
@@ -237,8 +270,10 @@
  {
   "name": "대구한의대학교",
   "home": "https://www.dhu.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.dhu.ac.kr/pages/sub.htm?nav_code=dhu1574335890",
+  "score": 16,
+  "js": true
  },
  {
   "name": "경성대학교",
@@ -249,7 +284,7 @@
  {
   "name": "가천대학교",
   "home": "https://www.gachon.ac.kr",
-  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.gachon.ac.kr', port=443): Max retries exceeded wit",
+  "note": "브라우저로도 홈페이지 열기 실패",
   "fail": "채용 게시판 후보 없음",
   "cands": []
  },
@@ -257,7 +292,8 @@
   "name": "경일대학교",
   "home": "https://www.kiu.ac.kr",
   "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "note": "브라우저로도 홈페이지 열기 실패"
  },
  {
   "name": "신경주대학교",
@@ -281,14 +317,18 @@
  {
   "name": "고려대학교",
   "home": "https://www.korea.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.korea.ac.kr/ko/568/subview.do",
+  "score": 5,
+  "js": true
  },
  {
   "name": "고려대학교(세종)",
   "home": "https://sejong.korea.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://sejong.korea.ac.kr/koreaSejong/7908/subview.do",
+  "score": 13,
+  "js": true
  },
  {
   "name": "고신대학교",
@@ -306,18 +346,21 @@
   "name": "광신대학교",
   "home": "https://www.kwangshin.ac.kr",
   "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "note": "브라우저로도 홈페이지 열기 실패"
  },
  {
   "name": "광운대학교",
   "home": "https://www.kw.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.kw.ac.kr/ko/life/notice.jsp",
+  "score": 24,
+  "js": true
  },
  {
   "name": "광주가톨릭대학교",
   "home": "https://www.gjcatholic.ac.kr",
-  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.gjcatholic.ac.kr', port=443): Max retries exceeded",
+  "note": "브라우저로도 홈페이지 열기 실패",
   "fail": "채용 게시판 후보 없음",
   "cands": []
  },
@@ -336,8 +379,10 @@
  {
   "name": "강서대학교",
   "home": "https://gangseo.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://gangseo.ac.kr/kcua/mainService",
+  "score": 24,
+  "js": true
  },
  {
   "name": "극동대학교",
@@ -349,7 +394,8 @@
   "name": "나사렛대학교",
   "home": "https://www.kornu.ac.kr",
   "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "note": "브라우저로도 홈페이지 열기 실패"
  },
  {
   "name": "단국대학교",
@@ -378,14 +424,17 @@
  {
   "name": "세한대학교",
   "home": "https://www.sehan.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.sehan.ac.kr/sehan/index.do",
+  "score": 25,
+  "js": true
  },
  {
   "name": "대신대학교",
   "home": "https://www.daeshin.ac.kr",
   "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "note": "브라우저로도 홈페이지 열기 실패"
  },
  {
   "name": "대전가톨릭대학교",
@@ -397,19 +446,23 @@
   "name": "대전대학교",
   "home": "https://www.dju.ac.kr",
   "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "note": "브라우저로도 홈페이지 열기 실패"
  },
  {
   "name": "대진대학교",
   "home": "https://www.daejin.ac.kr",
   "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "note": "브라우저로도 홈페이지 열기 실패"
  },
  {
   "name": "서울기독대학교",
   "home": "https://www.scu.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.scu.ac.kr/community/recruitment-notice",
+  "score": 8,
+  "js": true
  },
  {
   "name": "덕성여자대학교",
@@ -438,14 +491,18 @@
  {
   "name": "동서대학교",
   "home": "https://www.dongseo.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://ipsi.dongseo.ac.kr/ipsi/index.php?pCode=inotice&CgCode=jungsi",
+  "score": 23,
+  "js": true
  },
  {
   "name": "동신대학교",
   "home": "https://www.dsu.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.dsu.ac.kr/kr/index.php?pCode=recruit",
+  "score": 20,
+  "js": true
  },
  {
   "name": "동아대학교",
@@ -547,8 +604,10 @@
  {
   "name": "서울여자대학교",
   "home": "https://www.swu.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.swu.ac.kr/swu/3052/subview.do",
+  "score": 18,
+  "js": true
  },
  {
   "name": "서울장신대학교",
@@ -559,14 +618,18 @@
  {
   "name": "서원대학교",
   "home": "https://www.seowon.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.seowon.ac.kr/seowon/438/subview.do",
+  "score": 15,
+  "js": true
  },
  {
   "name": "선문대학교",
   "home": "https://www.sunmoon.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://job.sunmoon.ac.kr/",
+  "score": 10,
+  "js": true
  },
  {
   "name": "성결대학교",
@@ -589,15 +652,19 @@
  {
   "name": "성신여자대학교",
   "home": "https://www.sungshin.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.sungshin.ac.kr/main_kor/11117/subview.do",
+  "score": 22,
+  "js": true
  },
  {
   "name": "세명대학교",
   "home": "https://www.semyung.ac.kr",
   "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.semyung.ac.kr', port=443): Max retries exceeded wi",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.semyung.ac.kr/prog/vwBoard/bbs05/kor/sub08_02_07/list.do",
+  "score": 20,
+  "js": true
  },
  {
   "name": "세종대학교",
@@ -608,7 +675,7 @@
  {
   "name": "수원가톨릭대학교",
   "home": "https://www.suwoncatholic.ac.kr",
-  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.suwoncatholic.ac.kr', port=443): Max retries excee",
+  "note": "브라우저로도 홈페이지 열기 실패",
   "fail": "채용 게시판 후보 없음",
   "cands": []
  },
@@ -639,8 +706,10 @@
  {
   "name": "신라대학교",
   "home": "https://www.silla.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.silla.ac.kr/ko/index.php?pCode=1634518550",
+  "score": 30,
+  "js": true
  },
  {
   "name": "아신대학교",
@@ -664,13 +733,25 @@
   "name": "연세대학교",
   "home": "https://www.yonsei.ac.kr",
   "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [
+   "https://news.yonsei.ac.kr/en/academia/detail?bbSeq=36084&bbCategory=_BBCATE",
+   "https://news.yonsei.ac.kr/en/academia/detail?bbSeq=36223&bbCategory=_BBCATE",
+   "https://news.yonsei.ac.kr/en/academia/detail?bbSeq=36088&bbCategory=_BBCATE",
+   "https://news.yonsei.ac.kr/en/academia/detail?bbSeq=36305&bbCategory=_BBCATE",
+   "https://news.yonsei.ac.kr/en/academia/detail?bbSeq=36215&bbCategory=_BBCATE"
+  ]
  },
  {
   "name": "연세대학교(미래)",
   "home": "https://yonsei.ac.kr",
   "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [
+   "https://news.yonsei.ac.kr/en/academia/detail?bbSeq=36084&bbCategory=_BBCATE",
+   "https://news.yonsei.ac.kr/en/academia/detail?bbSeq=36223&bbCategory=_BBCATE",
+   "https://news.yonsei.ac.kr/en/academia/detail?bbSeq=36088&bbCategory=_BBCATE",
+   "https://news.yonsei.ac.kr/en/academia/detail?bbSeq=36305&bbCategory=_BBCATE",
+   "https://news.yonsei.ac.kr/en/academia/detail?bbSeq=36215&bbCategory=_BBCATE"
+  ]
  },
  {
   "name": "영남대학교",
@@ -725,7 +806,8 @@
   "name": "위덕대학교",
   "home": "https://www.uu.ac.kr",
   "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "note": "브라우저로도 홈페이지 열기 실패"
  },
  {
   "name": "을지대학교",
@@ -754,14 +836,18 @@
  {
   "name": "인하대학교",
   "home": "https://www.inha.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.inha.ac.kr/kr/index.do",
+  "score": 20,
+  "js": true
  },
  {
   "name": "장로회신학대학교",
   "home": "http://www.puts.ac.kr",
   "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [
+   "https://pclass.puts.ac.kr/catalogs/6a0c93c4d8c3cdabc00f4d42/boards_v2/5/posts"
+  ]
  },
  {
   "name": "전주대학교",
@@ -773,7 +859,8 @@
   "name": "조선대학교",
   "home": "http://www.chosun.ac.kr",
   "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "note": "브라우저로도 홈페이지 열기 실패"
  },
  {
   "name": "중부대학교",
@@ -790,8 +877,10 @@
  {
   "name": "중앙승가대학교",
   "home": "https://admission.sangha.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.sangha.ac.kr/SANGHA/?ACT=BOARD_FAQ&FOR",
+  "score": 7,
+  "js": true
  },
  {
   "name": "백석대학교",
@@ -808,20 +897,24 @@
  {
   "name": "총신대학교",
   "home": "https://www.chongshin.ac.kr",
-  "fail": "채용 게시판 후보 없음",
   "cands": [
    "https://www.chongshin.ac.kr/main/intro/corporate-secretariat001.do",
    "https://www.chongshin.ac.kr/main/intro/board-meeting.do",
    "https://www.chongshin.ac.kr/main/campus/student-council-board.do",
    "https://www.chongshin.ac.kr/main/campus/career-and-employment-support.do",
    "https://www.chongshin.ac.kr/main/plaza/notice.do"
-  ]
+  ],
+  "url": "https://www.csu.ac.kr/main/plaza/notice-recruit.do",
+  "score": 50,
+  "js": true
  },
  {
   "name": "추계예술대학교",
   "home": "https://www.chugye.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.chugye.ac.kr/mbs/university/jsp/board/list.jsp?boardId=5204296&id=university_011200000000",
+  "score": 33,
+  "js": true
  },
  {
   "name": "한국침례신학대학교",
@@ -829,7 +922,8 @@
   "fail": "채용 게시판 후보 없음",
   "cands": [
    "https://www.kbtus.ac.kr/kor/CMS/Board/Board.do?mCode=MN108&mode=view&mgr_seq=67&board_seq=38213"
-  ]
+  ],
+  "note": "브라우저로도 홈페이지 열기 실패"
  },
  {
   "name": "칼빈대학교",
@@ -840,8 +934,10 @@
  {
   "name": "평택대학교",
   "home": "https://www.ptu.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://entrance.ptu.ac.kr/bbs/entrance/306/32800/artclView.do?layout=unknown",
+  "score": 6,
+  "js": true
  },
  {
   "name": "차의과학대학교",
@@ -870,20 +966,26 @@
  {
   "name": "한국외국어대학교",
   "home": "https://www.hufs.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.hufs.ac.kr/hufs/11284/subview.do",
+  "score": 17,
+  "js": true
  },
  {
   "name": "한국항공대학교",
   "home": "https://www.kau.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://kau.ac.kr/kaulife/recruitment.php",
+  "score": 38,
+  "js": true
  },
  {
   "name": "한남대학교",
   "home": "https://www.hannam.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.hannam.ac.kr/kor/community/community_01_1.html",
+  "score": 12,
+  "js": true
  },
  {
   "name": "한동대학교",
@@ -906,20 +1008,26 @@
  {
   "name": "한서대학교",
   "home": "https://www.hanseo.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.hanseo.ac.kr/boardCnts/list.do?boardID=34&m=0901&s=hs",
+  "score": 4,
+  "js": true
  },
  {
   "name": "한성대학교",
   "home": "https://www.hansung.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.hansung.ac.kr/hansung/6172/subview.do",
+  "score": 14,
+  "js": true
  },
  {
   "name": "한세대학교",
   "home": "https://www.hansei.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://hansei.ac.kr/view.do?no=11698",
+  "score": 14,
+  "js": true
  },
  {
   "name": "한신대학교",
@@ -956,8 +1064,10 @@
  {
   "name": "협성대학교",
   "home": "https://www.uhs.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.uhs.ac.kr/uhs/156/subview.do",
+  "score": 13,
+  "js": true
  },
  {
   "name": "호남대학교",
@@ -1070,8 +1180,10 @@
  {
   "name": "김천대학교",
   "home": "https://www.gimcheon.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.gimcheon.ac.kr/site/gimcheon/html/sub6/060302.html",
+  "score": 40,
+  "js": true
  },
  {
   "name": "송원대학교",
@@ -1088,8 +1200,10 @@
  {
   "name": "남서울대학교",
   "home": "https://www.nsu.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.namseoul.net/submenu.do?menuurl=RnNfVbLHUGrJz9kJgEyRDQ%3d%3d&categoryid=0",
+  "score": 8,
+  "js": true
  },
  {
   "name": "초당대학교",
@@ -1107,8 +1221,10 @@
   "name": "제주국제대학교",
   "home": "https://www.jeju.ac.kr",
   "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.jeju.ac.kr', port=443): Max retries exceeded with ",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.jeju.ac.kr/square/careers.htm",
+  "score": 42,
+  "js": true
  },
  {
   "name": "창신대학교",
@@ -1125,14 +1241,18 @@
  {
   "name": "공주교육대학교",
   "home": "https://www.gjue.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.gjue.ac.kr/kor/article/BBSMSTR_000000000111",
+  "score": 13,
+  "js": true
  },
  {
   "name": "광주교육대학교",
   "home": "https://www.gnue.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.gnue.ac.kr/",
+  "score": 26,
+  "js": true
  },
  {
   "name": "대구교육대학교",
@@ -1149,33 +1269,44 @@
  {
   "name": "서울교육대학교",
   "home": "https://www.snue.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.snue.ac.kr/snue/na/ntt/selectNttList.do?mi=1311&bbsId=1084",
+  "score": 19,
+  "js": true
  },
  {
   "name": "경인교육대학교",
   "home": "https://www.ginue.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.ginue.ac.kr/kor/CMS/Board/Board.do?mCode=MN130",
+  "score": 21,
+  "js": true
  },
  {
   "name": "전주교육대학교",
   "home": "https://www.jnue.kr",
   "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [
+   "https://www.jnue.kr/portal/gs/bbs/view.do?menuId=M0021000100000000&boardSeq=16110",
+   "https://www.jnue.kr/portal/gs/bbs/view.do?menuId=M0021000100000000&boardSeq=16317"
+  ]
  },
  {
   "name": "진주교육대학교",
   "home": "https://www.cue.ac.kr",
   "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.cue.ac.kr', port=443): Max retries exceeded with u",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "http://www.cue.ac.kr/kor/CMS/Board/Board.do?mCode=MN297",
+  "score": 17,
+  "js": true
  },
  {
   "name": "청주교육대학교",
   "home": "https://www.cje.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.cje.ac.kr/web/board/brdList.do?menu_cd=000209",
+  "score": 13,
+  "js": true
  },
  {
   "name": "춘천교육대학교",
@@ -1217,8 +1348,10 @@
  {
   "name": "남서울대학교(산업대)",
   "home": "http://www.nsu.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.namseoul.net/submenu.do?menuurl=RnNfVbLHUGrJz9kJgEyRDQ%3d%3d&categoryid=0",
+  "score": 8,
+  "js": true
  },
  {
   "name": "우송대학교(산업대)",
@@ -1270,10 +1403,12 @@
  {
   "name": "국제사이버대학교",
   "home": "https://www.gjcu.ac.kr",
-  "fail": "채용 게시판 후보 없음",
   "cands": [
    "https://enter.gjcu.ac.kr/info/notice/0S8K9ZRW4VA3X"
-  ]
+  ],
+  "url": "https://enter.gjcu.ac.kr/info/notice/0S8K9ZRW4VA3X",
+  "score": 3,
+  "js": true
  },
  {
   "name": "대구사이버대학교",
@@ -1309,7 +1444,9 @@
   "name": "한국열린사이버대학교",
   "home": "https://www.ocu.ac.kr",
   "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [
+   "http://go.ocu.ac.kr/Board.do?cmd=viewBoardContentList&menuInfoId=menu_00032"
+  ]
  },
  {
   "name": "원광디지털대학교",
@@ -1320,14 +1457,16 @@
  {
   "name": "고려사이버대학교",
   "home": "https://www.cuk.edu",
-  "fail": "채용 게시판 후보 없음",
   "cands": [
    "https://www.cuk.edu/cms/FrCon/index.do?MENU_ID=40",
    "https://www.cuk.edu/cms/FrCon/index.do?MENU_ID=6990",
    "https://www.cuk.edu/cms/FrCon/index.do?MENU_ID=7900",
    "https://www.cuk.edu/cms/FrCon/index.do?MENU_ID=250",
    "https://www.cuk.edu/cms/FrCon/index.do?MENU_ID=260"
-  ]
+  ],
+  "url": "https://www.koreacu.ac.kr/cms/FrCon/index.do?MENU_ID=290",
+  "score": 7,
+  "js": true
  },
  {
   "name": "숭실사이버대학교",
@@ -1382,8 +1521,10 @@
  {
   "name": "한국과학기술원",
   "home": "https://www.kaist.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.kaist.ac.kr/kr/html/footer/0814.html",
+  "score": 23,
+  "js": true
  },
  {
   "name": "광주과학기술원",
@@ -1401,7 +1542,8 @@
    "http://www.dgist.ac.kr/bbs/BBSMSTR_000000000188/list.do",
    "http://www.dgist.ac.kr/bbs/BBSMSTR_000000000189/list.do",
    "http://www.dgist.ac.kr/bbs/BBSMSTR_000000000190/list.do"
-  ]
+  ],
+  "note": "브라우저로도 홈페이지 열기 실패"
  },
  {
   "name": "한국예술종합학교",
@@ -1419,7 +1561,9 @@
   "name": "경남도립남해대학",
   "home": "https://univ.namhae.ac.kr",
   "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [
+   "https://www.namhae.ac.kr/iphak/web/cop/bbs/selectBoardList.do?bbsId=BBSMSTR_000000000381"
+  ]
  },
  {
   "name": "경북도립대학교",
@@ -1443,14 +1587,17 @@
   "name": "거제대학교",
   "home": "https://www.koje.ac.kr",
   "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.koje.ac.kr', port=443): Max retries exceeded with ",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.koje.ac.kr/www/board/25",
+  "score": 23,
+  "js": true
  },
  {
   "name": "호산대학교",
   "home": "https://www.hosan.ac.kr",
   "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "note": "브라우저로도 홈페이지 열기 실패"
  },
  {
   "name": "경민대학교",
@@ -1479,19 +1626,21 @@
  {
   "name": "계원예술대학교",
   "home": "https://www.kaywon.ac.kr",
-  "fail": "채용 게시판 후보 없음",
   "cands": [
    "https://www.kaywon.ac.kr/CmsHome/intro_01_01.aspx",
    "https://www.kaywon.ac.kr/CmsHome/intro_02_07.aspx",
    "https://www.kaywon.ac.kr/CmsHome/intro_06_04.aspx",
    "https://www.kaywon.ac.kr/CmsHome/news_02.aspx",
    "https://www.kaywon.ac.kr/CmsHome/news_02.aspx?T=L&c=%EA%B5%90%EB%82%B4%EC%86%8C%EC%8B%9D"
-  ]
+  ],
+  "url": "https://www.kaywon.ac.kr/CmsHome/news_02.aspx?T=L&c=%EC%B1%84%EC%9A%A9%EA%B3%B5%EA%B3%A0",
+  "score": 18,
+  "js": true
  },
  {
   "name": "광양보건대학교",
   "home": "https://www.gy.ac.kr",
-  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.gy.ac.kr', port=443): Max retries exceeded with ur",
+  "note": "브라우저로도 홈페이지 열기 실패",
   "fail": "채용 게시판 후보 없음",
   "cands": []
  },
@@ -1499,8 +1648,10 @@
   "name": "광주보건대학교",
   "home": "https://www.ghu.ac.kr",
   "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.ghu.ac.kr', port=443): Max retries exceeded with u",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.ghu.ac.kr/Department/HealthAdmin/Notice",
+  "score": 11,
+  "js": true
  },
  {
   "name": "구미대학교",
@@ -1548,7 +1699,8 @@
   "name": "농협대학교",
   "home": "https://www.nonghyup.ac.kr",
   "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "note": "브라우저로도 홈페이지 열기 실패"
  },
  {
   "name": "대경대학교",
@@ -1584,7 +1736,9 @@
   "name": "대림대학교",
   "home": "https://www.daelim.ac.kr",
   "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [
+   "https://ent.daelim.ac.kr/cms/FrBoardCon/BoardView.do?MENU_ID=540&CONTENTS_NO=&SITE_NO=4&BOARD_SEQ=2&BBS_SEQ=126064&P_BBS_SEQ=&pageNo=1"
+  ]
  },
  {
   "name": "대원대학교",
@@ -1596,13 +1750,19 @@
   "name": "동서울대학교",
   "home": "https://www.du.ac.kr",
   "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [
+   "https://enter.du.ac.kr/detail.do?mainNotice=Y&board_seq=7254",
+   "https://enter.du.ac.kr/detail.do?mainNotice=Y&board_seq=7212",
+   "https://enter.du.ac.kr/detail.do?mainNotice=Y&board_seq=7213",
+   "https://enter.du.ac.kr/detail.do?mainNotice=Y&board_seq=7242"
+  ]
  },
  {
   "name": "대전보건대학교",
   "home": "https://www.hit.ac.kr",
   "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "note": "브라우저로도 홈페이지 열기 실패"
  },
  {
   "name": "우송정보대학",
@@ -1619,14 +1779,16 @@
  {
   "name": "아주자동차대학교",
   "home": "https://www.motor.ac.kr",
-  "fail": "채용 게시판 후보 없음",
   "cands": [
    "https://www.motor.ac.kr/CmsHome/intro_01_01.aspx",
    "https://www.motor.ac.kr/CmsHome/intro_05_02.aspx",
    "https://www.motor.ac.kr/CmsHome/campus_07_03.aspx",
    "https://www.motor.ac.kr/CmsHome/commu_01.aspx",
    "https://www.motor.ac.kr/CmsHome/commu_04.aspx"
-  ]
+  ],
+  "url": "https://www.motor.ac.kr/CmsHome/commu_01.aspx",
+  "score": 6,
+  "js": true
  },
  {
   "name": "재능대학교",
@@ -1638,7 +1800,8 @@
   "name": "경북과학대학교",
   "home": "https://www.kbsc.ac.kr",
   "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "note": "브라우저로도 홈페이지 열기 실패"
  },
  {
   "name": "동남보건대학교",
@@ -1649,7 +1812,7 @@
  {
   "name": "동강대학교",
   "home": "https://www.dkc.ac.kr",
-  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.dkc.ac.kr', port=443): Max retries exceeded with u",
+  "note": "브라우저로도 홈페이지 열기 실패",
   "fail": "채용 게시판 후보 없음",
   "cands": []
  },
@@ -1663,26 +1826,32 @@
   "name": "동아보건대학교",
   "home": "https://www.duh.ac.kr",
   "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.duh.ac.kr', port=443): Max retries exceeded with u",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.duh.ac.kr/main/bbs.htm?code=_1&id=33681&b_no=10",
+  "score": 11,
+  "js": true
  },
  {
   "name": "동양미래대학교",
   "home": "https://www.dongyang.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.dongyang.ac.kr/dmu/4907/subview.do",
+  "score": 14,
+  "js": true
  },
  {
   "name": "동원대학교",
   "home": "https://www.tw.ac.kr",
-  "fail": "채용 게시판 후보 없음",
   "cands": [
    "https://www.tw.ac.kr/contents/contents.do?ciIdx=3&menuId=804",
    "https://www.tw.ac.kr/contents/contents.do?ciIdx=4&menuId=805",
    "https://www.tw.ac.kr/bbs/board.do?bsIdx=744&menuId=2613",
    "https://www.tw.ac.kr/bbs/board.do?bsIdx=62&menuId=1142",
    "https://www.tw.ac.kr/bbs/board.do?bsIdx=424&menuId=1853"
-  ]
+  ],
+  "url": "https://www.tw.ac.kr/bbs/board.do?bsIdx=8&menuId=933",
+  "score": 13,
+  "js": true
  },
  {
   "name": "동의과학대학교",
@@ -1704,8 +1873,10 @@
  {
   "name": "두원공과대학교",
   "home": "https://www.doowon.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.doowon.ac.kr/sites/kr/index.do",
+  "score": 28,
+  "js": true
  },
  {
   "name": "마산대학교",
@@ -1753,14 +1924,18 @@
   "name": "부산여자대학교",
   "home": "https://www.bwc.ac.kr",
   "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.bwc.ac.kr', port=443): Max retries exceeded with u",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.bwc.ac.kr/sch/sub04/sub0404_list.asp",
+  "score": 7,
+  "js": true
  },
  {
   "name": "부산과학기술대학교",
   "home": "https://bist.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://job.bist.ac.kr/page/main/",
+  "score": 28,
+  "js": true
  },
  {
   "name": "부천대학교",
@@ -1777,15 +1952,17 @@
  {
   "name": "상지영서대학교",
   "home": "http://www.sy.ac.kr",
-  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.sy.ac.kr', port=443): Max retries exceeded with ur",
+  "note": "브라우저로도 홈페이지 열기 실패",
   "fail": "채용 게시판 후보 없음",
   "cands": []
  },
  {
   "name": "서울예술대학교",
   "home": "https://www.seoularts.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.seoularts.ac.kr/web/cop/bbsWeb/selectBoardList.do?bbsId=BBSMSTR_000000000979",
+  "score": 18,
+  "js": true
  },
  {
   "name": "서일대학교",
@@ -1820,14 +1997,18 @@
   "name": "숭의여자대학교",
   "home": "https://www.sewu.ac.kr",
   "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "note": "브라우저로도 홈페이지 열기 실패"
  },
  {
   "name": "신구대학교",
   "home": "https://www.shingu.ac.kr",
   "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.shingu.ac.kr', port=443): Max retries exceeded wit",
   "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [
+   "https://enter.shingu.ac.kr/cms/FR_BBS_CON/BoardView.do?pageNo=1&pagePerCnt=10&MENU_ID=510&CONTENTS_NO=&SITE_NO=58&BOARD_SEQ=1&BBS_SEQ=274&PWD=&SEARCH_FLD=&SEARCH=",
+   "https://enter.shingu.ac.kr/cms/FR_BBS_CON/BoardView.do?pageNo=1&pagePerCnt=10&MENU_ID=510&CONTENTS_NO=&SITE_NO=58&BOARD_SEQ=1&BBS_SEQ=273&PWD=&SEARCH_FLD=&SEARCH="
+  ]
  },
  {
   "name": "신성대학교",
@@ -1910,8 +2091,10 @@
  {
   "name": "원광보건대학교",
   "home": "https://www.wu.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.wu.ac.kr/wu/1438/subview.do",
+  "score": 17,
+  "js": true
  },
  {
   "name": "유한대학교",
@@ -1957,8 +2140,10 @@
  {
   "name": "제주관광대학교",
   "home": "https://www.jtu.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://jtu.ac.kr/pages/sub.htm?nav_code=jtu1728882090",
+  "score": 18,
+  "js": true
  },
  {
   "name": "조선이공대학교",
@@ -1972,7 +2157,8 @@
   "name": "충북보건과학대학교",
   "home": "https://www.chsu.ac.kr",
   "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "note": "브라우저로도 홈페이지 열기 실패"
  },
  {
   "name": "진주보건대학교",
@@ -1990,8 +2176,10 @@
   "name": "창원문성대학교",
   "home": "https://www.cmu.ac.kr",
   "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.cmu.ac.kr', port=443): Max retries exceeded with u",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://job.cmu.ac.kr/",
+  "score": 20,
+  "js": true
  },
  {
   "name": "백석문화대학교",
@@ -2049,8 +2237,10 @@
  {
   "name": "한양여자대학교",
   "home": "https://www.hywoman.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.hywoman.ac.kr/ko/cms/FrCon/index.do?MENU_ID=4120",
+  "score": 29,
+  "js": true
  },
  {
   "name": "한영대학교",
@@ -2062,7 +2252,13 @@
   "name": "혜전대학교",
   "home": "https://www.hj.ac.kr",
   "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [
+   "https://www.hj.ac.kr/hj/na/ntt/selectNttList.do?mi=4020601&bbsId=34",
+   "https://www.hj.ac.kr/hj/na/ntt/selectNttInfo.do?nttSn=5162427&bbsId=34&mi=4020601",
+   "https://www.hj.ac.kr/hj/na/ntt/selectNttInfo.do?nttSn=5162878&bbsId=34&mi=4020601",
+   "https://www.hj.ac.kr/hj/na/ntt/selectNttInfo.do?nttSn=5162646&bbsId=34&mi=4020601",
+   "https://www.hj.ac.kr/hj/na/ntt/selectNttInfo.do?nttSn=5162526&bbsId=34&mi=4020601"
+  ]
  },
  {
   "name": "경기과학기술대학교",
@@ -2073,13 +2269,15 @@
  {
   "name": "부산예술대학교",
   "home": "https://www.busanarts.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.pia.ac.kr/page/board/board.php?TREE_NO=1231&DEPTH=3",
+  "score": 10,
+  "js": true
  },
  {
   "name": "전남도립대학교",
   "home": "https://www.dorip.ac.kr",
-  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.dorip.ac.kr', port=443): Max retries exceeded with",
+  "note": "브라우저로도 홈페이지 열기 실패",
   "fail": "채용 게시판 후보 없음",
   "cands": []
  },
@@ -2105,7 +2303,10 @@
   "name": "송곡대학교",
   "home": "https://www.songgok.ac.kr",
   "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [
+   "http://www.songgok.ac.kr/medinfo/CMS/Board/Board.do?mCode=MN010",
+   "https://www.songgok.ac.kr/medinfo/Main.do"
+  ]
  },
  {
   "name": "웅지세무대학교",
@@ -2122,8 +2323,10 @@
  {
   "name": "한국승강기대학교",
   "home": "https://www.klc.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://ipsi.klc.ac.kr/iphak/web/cop/bbs/selectBoardList.do?bbsId=BBSMSTR_000000000371",
+  "score": 3,
+  "js": true
  },
  {
   "name": "영진사이버대학교",
@@ -2298,8 +2501,10 @@
  {
   "name": "강원도립대학교",
   "home": "https://www.gw.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://job.gw.ac.kr/",
+  "score": 270,
+  "js": true
  },
  {
   "name": "경남정보대학교",
@@ -2322,15 +2527,17 @@
  {
   "name": "서라벌대학교",
   "home": "http://home.sorabol.ac.kr",
-  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.home.sorabol.ac.kr', port=443): Max retries exceed",
+  "note": "브라우저로도 홈페이지 열기 실패",
   "fail": "채용 게시판 후보 없음",
   "cands": []
  },
  {
   "name": "서영대학교",
   "home": "https://www.seoyeong.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.seoyeong.ac.kr/job/main.do",
+  "score": 38,
+  "js": true
  },
  {
   "name": "성운대학교",
@@ -2354,7 +2561,9 @@
   "name": "연성대학교",
   "home": "https://www.yeonsung.ac.kr",
   "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [
+   "https://ipsi.yeonsung.ac.kr/ipsi/cust/brd/brdDetail.do?&menuId=MN000000000000035&subMenuId=MN000000000000050&boardId=BI000000000001936&menuAuth=AU000000000000001,AU000000000000001&brdCls=CARD"
+  ]
  },
  {
   "name": "연암공과대학교",
@@ -2371,14 +2580,18 @@
  {
   "name": "인하공업전문대학",
   "home": "https://www.inhatc.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.inhatc.ac.kr/kr/465/subview.do",
+  "score": 19,
+  "js": true
  },
  {
   "name": "제주한라대학교",
   "home": "https://www.chu.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "http://jobs.chu.ac.kr/",
+  "score": 20,
+  "js": true
  },
  {
   "name": "청암대학교",
@@ -2401,15 +2614,17 @@
  {
   "name": "한국복지대학교",
   "home": "http://www.knuw.ac.kr",
-  "note": "홈페이지 열기 실패: HTTPSConnectionPool(host='www.knuw.ac.kr', port=443): Max retries exceeded with ",
+  "note": "브라우저로도 홈페이지 열기 실패",
   "fail": "채용 게시판 후보 없음",
   "cands": []
  },
  {
   "name": "인천대학교",
   "home": "https://www.inu.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://www.inu.ac.kr/inu/1533/subview.do",
+  "score": 14,
+  "js": true
  },
  {
   "name": "한국폴리텍 VI 대학 영주캠퍼스",
@@ -2420,20 +2635,24 @@
  {
   "name": "신한대학교",
   "home": "https://www.shinhan.ac.kr",
-  "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "url": "https://jobs.shinhan.ac.kr/",
+  "score": 34,
+  "js": true
  },
  {
   "name": "가야대학교(김해)",
   "home": "https://WWW.KAYA.AC.KR",
   "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "note": "브라우저로도 홈페이지 열기 실패"
  },
  {
   "name": "가야대학교(고령)",
   "home": "https://WWW.KAYA.AC.KR",
   "fail": "채용 게시판 후보 없음",
-  "cands": []
+  "cands": [],
+  "note": "브라우저로도 홈페이지 열기 실패"
  },
  {
   "name": "한국폴리텍 III 대학 원주캠퍼스",
