@@ -62,8 +62,34 @@ def score_page(url):
     return n + s, n
 
 
+def wikidata_site(kw):
+    """위키데이터에서 학교 공식 홈페이지(P856)를 찾는다"""
+    api = "https://www.wikidata.org/w/api.php"
+    H = {"User-Agent": "library-jobs-bot/1.0 (https://github.com/ghdgjstl-blip/library-jobs)"}
+    r = requests.get(api, params={"action": "wbsearchentities", "search": kw, "language": "ko", "uselang": "ko", "type": "item", "limit": 5, "format": "json"}, headers=H, timeout=15)
+    ids = [x["id"] for x in r.json().get("search", []) if x.get("label", "").replace(" ", "") == kw.replace(" ", "")] or [x["id"] for x in r.json().get("search", [])[:2]]
+    if not ids:
+        return None
+    r = requests.get(api, params={"action": "wbgetentities", "ids": "|".join(ids), "props": "claims", "format": "json"}, headers=H, timeout=15)
+    for i in ids:
+        for c in r.json().get("entities", {}).get(i, {}).get("claims", {}).get("P856", []):
+            try:
+                u = c["mainsnak"]["datavalue"]["value"]
+            except KeyError:
+                continue
+            if urlparse(u).netloc.lower().endswith(".ac.kr"):
+                return u
+    return None
+
+
 def homepage_of(name):
     kw = clean(name)
+    try:
+        u = wikidata_site(kw)
+        if u:
+            return urlparse(u).scheme + "://" + urlparse(u).netloc.lower(), u
+    except Exception:
+        pass
     for q in (kw + " 홈페이지", kw + " 직원 채용 공고"):
         for u in search(q):
             host = urlparse(u).netloc.lower()
