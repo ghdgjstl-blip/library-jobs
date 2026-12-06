@@ -1,26 +1,30 @@
 {
   "v": 3,
-  "updated": "2026-12-06 20:44 KST",
+  "updated": "2026-12-06 21:30 KST",
   "errors": [
     "목원대학교: 403 Client Error: Forbidden for url: https://www.mokwon.ac.kr/kr/html/sub06/0601.html?mode=L&GotoPage=1",
     "우송대학교: HTTPSConnectionPool(host='sso.wsu.ac.kr', port=443): Max retries exceeded with url: /svc/tk/Auth.eps?id=www&ac=N&RelayState=%2Fboard%2Findex.jsp%3Fcode%3Dcommun",
     "충남대 문헌정보학과(사서 공고 모음): 504 Server Error: Gateway Time-out for url: https://lis.cnu.ac.kr/lis/notice/notice-job.do",
     "DGIST(대구경북과학기술원): ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
     "국립금오공과대학교: HTTPSConnectionPool(host='www.kumoh.ac.kr', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.kumoh.ac.kr', ",
-    "제주대학교: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
     "국립한국교통대학교: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
-    "경성대학교: HTTPConnectionPool(host='kscms.ks.ac.kr', port=80): Max retries exceeded with url: /kor/CMS/Board/Board.do?mCode=MN107 (Caused by ConnectTimeoutError(<HTTPConne",
     "동양대학교: HTTPSConnectionPool(host='dyujob.dyu.ac.kr', port=443): Max retries exceeded with url: /board/notice (Caused by ConnectTimeoutError(<HTTPSConnection(host='dyujo",
+    "세명대학교: HTTPSConnectionPool(host='www.semyung.ac.kr', port=443): Max retries exceeded with url: /prog/vwBoard/bbs05/kor/sub08_02_07/list.do (Caused by SSLError(SSLError",
     "아신대학교: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
-    "아주대학교: HTTPSConnectionPool(host='www.ajou.ac.kr', port=443): Max retries exceeded with url: /kr/guide/recruit.do (Caused by ConnectTimeoutError(<HTTPSConnection(host='",
+    "아주대학교: HTTPSConnectionPool(host='www.ajou.ac.kr', port=443): Max retries exceeded with url: /kr/guide/recruit.do (Caused by NewConnectionError(\"HTTPSConnection(host='w",
     "영산선학대학교: 403 Client Error: Forbidden for url: https://youngsan.ac.kr/bbs/board.php?bo_table=info4",
     "예수대학교: 502 Server Error: Bad Gateway for url: https://www.jesus.ac.kr/?menu=81",
     "대전신학대학교: HTTPSConnectionPool(host='www.daejeon.ac.kr', port=443): Max retries exceeded with url: /bbs/board.php?bo_table=A01_03 (Caused by ConnectTimeoutError(<HTTPSConn",
     "송원대학교: HTTPSConnectionPool(host='www.songwon.ac.kr', port=443): Max retries exceeded with url: /sb/SE_Board.asp?action=read&SEQ=102&pgKey=238&boardID=recruit (Caused b",
+    "제주국제대학교: HTTPSConnectionPool(host='www.jeju.ac.kr', port=443): Max retries exceeded with url: /square/careers.htm (Caused by SSLError(SSLError(1, '[SSL: SSLV3_ALERT_HAND",
+    "진주교육대학교: HTTPSConnectionPool(host='www.cue.ac.kr', port=443): Max retries exceeded with url: /kor/CMS/Board/Board.do?mCode=MN297 (Caused by SSLError(SSLError(1, '[SSL: S",
+    "거제대학교: HTTPSConnectionPool(host='www.koje.ac.kr', port=443): Max retries exceeded with url: /www/board/25 (Caused by SSLError(SSLError(1, '[SSL: SSLV3_ALERT_HANDSHAKE_",
+    "광주보건대학교: HTTPSConnectionPool(host='www.ghu.ac.kr', port=443): Max retries exceeded with url: /Department/HealthAdmin/Notice (Caused by SSLError(SSLError(1, '[SSL: WRONG_",
     "전주기전대학: HTTPSConnectionPool(host='www.kijeon.ac.kr', port=443): Max retries exceeded with url: /kor/CMS/Board/Board.do?mCode=MN163 (Caused by ConnectTimeoutError(<HTTPS",
     "대구보건대학교: HTTPSConnectionPool(host='www.dhc.ac.kr', port=443): Max retries exceeded with url: /dhc/community/board_view.jsp?pg=1&intDepth=0&viewPgNum=01&strBoardID=mNotic",
     "대전과학기술대학교: HTTPSConnectionPool(host='www.dst.ac.kr', port=443): Max retries exceeded with url: /kor/CMS/Board/Board.do?mCode=MN308 (Caused by ConnectTimeoutError(<HTTPSCon",
-    "강릉영동대학교: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+    "동아보건대학교: HTTPSConnectionPool(host='www.duh.ac.kr', port=443): Max retries exceeded with url: /main/bbs.htm?code=_1&id=33681&b_no=10 (Caused by SSLError(SSLError(1, '[SSL",
+    "부산여자대학교: HTTPSConnectionPool(host='www.bwc.ac.kr', port=443): Max retries exceeded with url: /sch/sub04/sub0404_list.asp (Caused by SSLError(SSLError(1, '[SSL: SSLV3_ALE",
     "전남과학대학교: 400 Client Error: Bad Request for url: https://www.cntu.ac.kr/menu.es?mid=a20601040000"
   ],
   "jobs": [
@@ -94,6 +98,17 @@
       "also": [
         "https://www.korea.kr/archive/recruitInfoView.do?dataId=400789"
       ]
+    },
+    {
+      "school": "고려대학교(세종)",
+      "title": "3 세종캠퍼스 직원채용 고려대학교 세종캠퍼스 직원채용지원시스템입니다.",
+      "url": "https://gms.korea.ac.kr:8051/recruit/index_staff.jsp",
+      "date": "",
+      "reason": "행정",
+      "deadline": "",
+      "category": "대학(행정직)",
+      "region": "세종",
+      "first_seen": "2026-12-06"
     },
     {
       "school": "국민대학교",
@@ -214,6 +229,7 @@
       "dl_ver": 2,
       "lk_ver": 2,
       "also": [
+        "https://www.sw.ac.kr/sw/promotion/employment.do?mode=view&articleNo=5302&article.offset=0&articleLimit=10",
         "https://www.sw.ac.kr/sw/promotion/employment.do?mode=view&articleNo=5302&article.offset=0&articleLimit=10",
         "https://www.sw.ac.kr/sw/promotion/employment.do?mode=view&articleNo=5302&article.offset=0&articleLimit=10",
         "https://www.sw.ac.kr/sw/promotion/employment.do?mode=view&articleNo=5302&article.offset=0&articleLimit=10",
@@ -393,6 +409,46 @@
       "dl_ver": 2,
       "lk_ver": 2,
       "region": "대구"
+    },
+    {
+      "school": "인하대학교",
+      "title": "[인하나눔봉사팀] 2026년 대한민국 1도 올리기, 사랑의 연탄 나눔 봉사활동 참가자 모집 작성일 2026.12.04. 작성자 엄인해 인하나눔봉사팀에서는 2026학년도 인하대학교X대한항공 사회봉사단 연탄 나눔 봉사활동 참가자를 다음과 같이 모집합니다.학생, 교직원 등 인하 구성원들의 많은 관심과 참여를 부탁드립니",
+      "url": "https://www.inha.ac.kr/bbs/kr/8/46357/artclView.do?layout=unknown",
+      "date": "2026-12-04",
+      "reason": "행정",
+      "deadline": "2026-12-21",
+      "category": "대학(행정직)",
+      "region": "인천",
+      "first_seen": "2026-12-06",
+      "dl_tried": 5,
+      "dl_ver": 2,
+      "lk_ver": 2
+    },
+    {
+      "school": "서울교육대학교",
+      "title": "국립대학육성사업 전담직원 채용 공고",
+      "url": "https://www.snue.ac.kr/snue/na/ntt/selectNttList.do?mi=1311&bbsId=1084",
+      "date": "2026-12-04",
+      "reason": "행정",
+      "deadline": "",
+      "category": "대학(행정직)",
+      "region": "서울",
+      "first_seen": "2026-12-06",
+      "dl_hint": {
+        "len": 2579,
+        "snip": [
+          "학생증(교직원증) 주차안내 캠퍼스투어 시설도우미 원격지원서비스 교직원로그인 교내 주요사이트 교육전문대학원 도서관 서록관(기숙사) 미디어센터 국제교류센터 국제어학원 초등교육연구원 학생성장지원팀 인공지능융합교육원 인권센"
+        ],
+        "att": [
+          "대학원입학"
+        ]
+      },
+      "info": {
+        "type": "임기제"
+      },
+      "dl_tried": 5,
+      "dl_ver": 2,
+      "lk_ver": 2
     },
     {
       "school": "대원대학교",
@@ -663,37 +719,6 @@
       "region": "강원"
     },
     {
-      "school": "대구대학교",
-      "title": "[(재)대구디지털혁신진흥원] 2026년 제1차 신규직원 ...",
-      "url": "https://www.daegu.ac.kr/article/DG163/list",
-      "date": "2026-12-02",
-      "reason": "행정",
-      "deadline": "",
-      "category": "대학(행정직)",
-      "region": "경북",
-      "first_seen": "2026-12-06",
-      "dl_hint": {
-        "len": 2672,
-        "snip": [
-          "민원 처리 절차 전자민원 신청 정책제안/건의 공익제보 접수 학생복지 식당 편의 복지시설 학생통학버스 캠퍼스보험 응급환자 대처요령 스포츠 시설 이용 운동장 사용신청 학생회관 사용신청 IT서비스 IT서비스 안내 무선인터",
-          "강지현 2026-12-02 235 3618 직원채용 (접수중) 대구대학교 계약직원(DU스마트팜교육센터) 신 ... 이주연 2026-12-02 149 3617 외부채용공고 [(재)속초문화관광재단] 문화도시센터 기간제 ",
-          "신혜정 2026-12-02 102 3615 직원채용 (접수중) 대구대학교 계약직원(대학혁신지원사업) 신규채 ... 이주연 2026-12-01 243 3614 직원채용 (접수중) 대구대학교 계약직원(인공지능시스템학과)",
-          "이주연 2026-12-01 243 3614 직원채용 (접수중) 대구대학교 계약직원(인공지능시스템학과) 신규 ... 이주연 2026-12-01 120 1 2 3 4 5 6 7 8 9 10 > >> 페이지 상단으로 이동"
-        ],
-        "att": [
-          "학사안내 매뉴얼",
-          "",
-          ""
-        ]
-      },
-      "info": {
-        "type": "인턴"
-      },
-      "dl_tried": 5,
-      "dl_ver": 2,
-      "lk_ver": 2
-    },
-    {
       "school": "차의과학대학교",
       "title": "차의과학대학교 대학원행정실 직원 채용 공고 (~12. 9. (수)까지)",
       "url": "https://www.cha.ac.kr/%EB%8C%80%ED%95%99%EC%83%9D%ED%99%9C/%EC%BB%A4%EB%AE%A4%EB%8B%88%ED%8B%B0/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/%ED%86%B5%ED%95%A9%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/?mod=document&uid=23149",
@@ -706,6 +731,23 @@
       "dl_ver": 2,
       "lk_ver": 2,
       "region": "경기"
+    },
+    {
+      "school": "한성대학교",
+      "title": "채용정보 [대한상공회의소] 2027 인력개발사업단 정규직 채용 (~12/14, 14:00)",
+      "url": "https://www.hansung.ac.kr/bbs/hansung/2127/226449/artclView.do",
+      "date": "2026-12-02",
+      "reason": "행정",
+      "deadline": "2026-12-14",
+      "category": "대학(행정직)",
+      "region": "서울",
+      "first_seen": "2026-12-06",
+      "info": {
+        "type": "정규직"
+      },
+      "dl_tried": 5,
+      "dl_ver": 2,
+      "lk_ver": 2
     },
     {
       "school": "GIST(광주과학기술원)",
@@ -1288,6 +1330,25 @@
       "lk_ver": 2
     },
     {
+      "school": "인하공업전문대학",
+      "title": "첨단산업 인재양성 부트캠프 사업단 직원 채용 공고",
+      "url": "https://www.inhatc.ac.kr/bbs/kr/19/111447/artclView.do",
+      "date": "2026-11-25",
+      "reason": "행정",
+      "deadline": "",
+      "category": "대학(행정직)",
+      "region": "인천",
+      "first_seen": "2026-12-06",
+      "dl_hint": {
+        "len": 113,
+        "snip": [],
+        "att": []
+      },
+      "dl_tried": 5,
+      "dl_ver": 2,
+      "lk_ver": 2
+    },
+    {
       "school": "GIST(광주과학기술원)",
       "title": "광주과학기술원 기계로봇공학과 행정지원직(육아휴직대체) 채용 공고",
       "url": "https://www.gist.ac.kr/kr/html/sub06/060103.html?mode=V&no=224805&GotoPage=2",
@@ -1426,6 +1487,56 @@
       "dl_tried": 5
     },
     {
+      "school": "한세대학교",
+      "title": "한세대학교 직원 채용 공고-인사·행정 분야",
+      "url": "https://hansei.ac.kr/view.do?no=11698",
+      "date": "2026-11-23",
+      "reason": "행정",
+      "deadline": "",
+      "category": "대학(행정직)",
+      "region": "경기",
+      "first_seen": "2026-12-06",
+      "dl_hint": {
+        "len": 8209,
+        "snip": [
+          "치료대학원 예술대학원 휴먼서비스대학원 주요서비스 원격지원서비스 한세포털 학사행정업무시스템 교직원 그룹웨어 학생 이메일 시스템 학부 수강신청 학생역량개발시스템 전자출결 e-class 서버실출입신청 인터넷 증명서 발급 "
+        ],
+        "att": [
+          "교내전화번호안내 (pdf)",
+          "교내전화번호안내 (pdf)",
+          "교내전화번호안내 (pdf)"
+        ]
+      },
+      "dl_tried": 5,
+      "dl_ver": 2,
+      "lk_ver": 2
+    },
+    {
+      "school": "한세대학교",
+      "title": "한세대학교 직원 채용 공고-국제교류교육원",
+      "url": "https://hansei.ac.kr/view.do?no=11698",
+      "date": "2026-11-23",
+      "reason": "행정",
+      "deadline": "",
+      "category": "대학(행정직)",
+      "region": "경기",
+      "first_seen": "2026-12-06",
+      "dl_hint": {
+        "len": 8209,
+        "snip": [
+          "치료대학원 예술대학원 휴먼서비스대학원 주요서비스 원격지원서비스 한세포털 학사행정업무시스템 교직원 그룹웨어 학생 이메일 시스템 학부 수강신청 학생역량개발시스템 전자출결 e-class 서버실출입신청 인터넷 증명서 발급 "
+        ],
+        "att": [
+          "교내전화번호안내 (pdf)",
+          "교내전화번호안내 (pdf)",
+          "교내전화번호안내 (pdf)"
+        ]
+      },
+      "dl_tried": 5,
+      "dl_ver": 2,
+      "lk_ver": 2
+    },
+    {
       "school": "한국골프과학기술대학교",
       "title": "한국골프과학기술대학교 교학처 정규직 직원 공개 채용",
       "url": "https://www.kg.ac.kr/fro_end/html/dep_05/5120.php?pagetype=&bbs_idx=2152&pageno=1&pagekind=c&bbsid=notices_general&cafeid=&ref_code=&keyword=&keyfield=&category=&search_year=&search_month=&qstr=&c_pagesize=10&use_eng=&gopage=/fro_end/html/dep_05/5120.php?",
@@ -1504,6 +1615,25 @@
           "다운로드"
         ]
       },
+      "dl_ver": 2,
+      "lk_ver": 2
+    },
+    {
+      "school": "인하공업전문대학",
+      "title": "공간정보빅데이터학과 학과사무실 직원 채용 공고",
+      "url": "https://www.inhatc.ac.kr/bbs/kr/19/111262/artclView.do",
+      "date": "2026-11-16",
+      "reason": "행정",
+      "deadline": "",
+      "category": "대학(행정직)",
+      "region": "인천",
+      "first_seen": "2026-12-06",
+      "dl_hint": {
+        "len": 112,
+        "snip": [],
+        "att": []
+      },
+      "dl_tried": 5,
       "dl_ver": 2,
       "lk_ver": 2
     },
