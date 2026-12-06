@@ -1,24 +1,21 @@
 {
   "v": 3,
-  "updated": "2026-12-07 00:41 KST",
+  "updated": "2026-12-07 00:55 KST",
   "errors": [
     "목원대학교: 403 Client Error: Forbidden for url: https://www.mokwon.ac.kr/kr/html/sub06/0601.html?mode=L&GotoPage=1",
+    "충남대 문헌정보학과(사서 공고 모음): 504 Server Error: Gateway Time-out for url: https://lis.cnu.ac.kr/lis/notice/notice-job.do",
     "정책브리핑 채용정보(나라일터): ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
-    "알리오플러스(정출연·연구소 행정직): www.alioplus.go.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
+    "알리오플러스(정출연·연구소 행정직): HTTPSConnectionPool(host='www.alioplus.go.kr', port=443): Read timed out. (read timeout=40)",
     "DGIST(대구경북과학기술원): ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
-    "알리오플러스(공기업·공공기관 행정·사무직): HTTPSConnectionPool(host='www.alioplus.go.kr', port=443): Read timed out. (read timeout=40)",
+    "알리오플러스(공기업·공공기관 행정·사무직): www.alioplus.go.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
     "한양대학교: 403 Client Error: Forbidden for url: https://www.hanyang.ac.kr/notice_all?p_p_id=kr_ac_hanyang_noticeBoard_web_portlet_NoticeBoardPortlet&p_p_lifecycle=0&p_p_st",
-    "중앙대학교: 0건 수집(후보글 0개 검사, 페이지 1021041자, 링크 565개, articleNo 0회, 샘플:     <!DOCTYPE html> <html lang=\"ko\"> \r \r <head>\r <meta charset=\"UTF-8\">\r <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, minimum-scale=1, maximum-scale=1\">\r <meta http-equiv=\"X-U)",
-    "동국대학교: www.dongguk.edu 접속 불가(앞선 요청 시간 초과, 건너뜀)",
     "국립금오공과대학교: HTTPSConnectionPool(host='www.kumoh.ac.kr', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.kumoh.ac.kr', ",
     "국립한국교통대학교: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
     "가톨릭대학교: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
-    "건양대학교: HTTPSConnectionPool(host='www.konyang.ac.kr', port=443): Max retries exceeded with url: /cop/bbs/BBSMSTR_000000000588/selectBoardList.do (Caused by ConnectTimeo",
-    "경남대학교: HTTPSConnectionPool(host='www.kyungnam.ac.kr', port=443): Max retries exceeded with url: /ko/4285/subview.do (Caused by ConnectTimeoutError(<HTTPSConnection(hos",
     "동양대학교: HTTPSConnectionPool(host='dyujob.dyu.ac.kr', port=443): Max retries exceeded with url: /board/notice (Caused by ConnectTimeoutError(<HTTPSConnection(host='dyujo",
     "세명대학교: HTTPSConnectionPool(host='www.semyung.ac.kr', port=443): Max retries exceeded with url: /prog/vwBoard/bbs05/kor/sub08_02_07/list.do (Caused by SSLError(SSLError",
     "아신대학교: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
-    "아주대학교: HTTPSConnectionPool(host='www.ajou.ac.kr', port=443): Max retries exceeded with url: /kr/guide/recruit.do (Caused by NewConnectionError(\"HTTPSConnection(host='w",
+    "아주대학교: HTTPSConnectionPool(host='www.ajou.ac.kr', port=443): Max retries exceeded with url: /kr/guide/recruit.do (Caused by ConnectTimeoutError(<HTTPSConnection(host='",
     "영산선학대학교: 403 Client Error: Forbidden for url: https://youngsan.ac.kr/bbs/board.php?bo_table=info4",
     "예수대학교: 502 Server Error: Bad Gateway for url: https://www.jesus.ac.kr/?menu=81",
     "대전신학대학교: HTTPSConnectionPool(host='www.daejeon.ac.kr', port=443): Max retries exceeded with url: /bbs/board.php?bo_table=A01_03 (Caused by ConnectTimeoutError(<HTTPSConn",
@@ -31,21 +28,10 @@
     "대구보건대학교: HTTPSConnectionPool(host='www.dhc.ac.kr', port=443): Max retries exceeded with url: /dhc/community/board_view.jsp?pg=1&intDepth=0&viewPgNum=01&strBoardID=mNotic",
     "대전과학기술대학교: HTTPSConnectionPool(host='www.dst.ac.kr', port=443): Max retries exceeded with url: /kor/CMS/Board/Board.do?mCode=MN308 (Caused by ConnectTimeoutError(<HTTPSCon",
     "동아보건대학교: HTTPSConnectionPool(host='www.duh.ac.kr', port=443): Max retries exceeded with url: /main/bbs.htm?code=_1&id=33681&b_no=10 (Caused by SSLError(SSLError(1, '[SSL",
+    "배화여자대학교: HTTPSConnectionPool(host='www.baewha.ac.kr', port=443): Read timed out. (read timeout=40)",
     "부산여자대학교: HTTPSConnectionPool(host='www.bwc.ac.kr', port=443): Max retries exceeded with url: /sch/sub04/sub0404_list.asp (Caused by SSLError(SSLError(1, '[SSL: SSLV3_ALE",
-    "한국폴리텍 II 대학 남인천캠퍼스: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
-    "한국폴리텍 III 대학 춘천캠퍼스: www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
-    "한국폴리텍 IV 대학 충남캠퍼스: www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
-    "한국폴리텍 V 대학 광주캠퍼스: www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
-    "한국폴리텍 V 대학 전북캠퍼스: www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
-    "한국폴리텍 V 대학 전남캠퍼스: www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
-    "한국폴리텍 V 대학 익산캠퍼스: www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
-    "한국폴리텍 VII 대학 부산캠퍼스: www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
-    "한국폴리텍 특성화대학 반도체융합캠퍼스: www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
-    "한국폴리텍 특성화대학 항공캠퍼스: www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
-    "한국폴리텍 VI 대학 영주캠퍼스: www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
-    "한국폴리텍 특성화대학 로봇캠퍼스: www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
-    "한국폴리텍 II 대학 화성캠퍼스: www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
-    "한국폴리텍 VII 대학 동부산캠퍼스: www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)"
+    "전남과학대학교: 400 Client Error: Bad Request for url: https://www.cntu.ac.kr/menu.es?mid=a20601040000",
+    "한림성심대학교: HTTPSConnectionPool(host='www.hsc.ac.kr', port=443): Read timed out. (read timeout=40)"
   ],
   "jobs": [
     {
@@ -124,6 +110,7 @@
         "https://www.kangwon.ac.kr/ko/bbs/716/detail.do?pstSn=5281&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
         "https://www.kangwon.ac.kr/ko/bbs/716/detail.do?pstSn=5281&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
         "https://www.kangwon.ac.kr/ko/bbs/716/detail.do?pstSn=5281&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
+        "https://www.kangwon.ac.kr/ko/bbs/716/detail.do?pstSn=5281&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
         "https://www.kangwon.ac.kr/ko/bbs/716/detail.do?pstSn=5281&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0"
       ]
     },
@@ -147,6 +134,7 @@
         "https://www.kangwon.ac.kr/ko/bbs/716/detail.do?pstSn=5280&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
         "https://www.kangwon.ac.kr/ko/bbs/716/detail.do?pstSn=5280&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
         "https://www.kangwon.ac.kr/ko/bbs/716/detail.do?pstSn=5280&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
+        "https://www.kangwon.ac.kr/ko/bbs/716/detail.do?pstSn=5280&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
         "https://www.kangwon.ac.kr/ko/bbs/716/detail.do?pstSn=5280&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0"
       ]
     },
@@ -160,10 +148,10 @@
       "category": "대학(행정직)",
       "region": "부산",
       "first_seen": "2026-12-07",
+      "dl_tried": 5,
       "info": {
         "type": "계약직"
       },
-      "dl_tried": 5,
       "dl_ver": 2,
       "lk_ver": 2,
       "also": [
@@ -186,17 +174,6 @@
       },
       "dl_ver": 2,
       "lk_ver": 2
-    },
-    {
-      "school": "중부대학교",
-      "title": "2026.11. 30 채용 중부대학교 경기도 지역성장인재양성체계(앵커)사업 직원 채용 공..",
-      "url": "https://www.joongbu.ac.kr/board.es?mid=a10504070000&bid=0447&list_no=359825&act=view",
-      "date": "",
-      "reason": "행정",
-      "deadline": "",
-      "category": "대학(행정직)",
-      "region": "충남",
-      "first_seen": "2026-12-07"
     },
     {
       "school": "성운대학교",
@@ -925,6 +902,7 @@
         "https://www.kangwon.ac.kr/ko/bbs/716/detail.do?pstSn=5285&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
         "https://www.kangwon.ac.kr/ko/bbs/716/detail.do?pstSn=5285&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
         "https://www.kangwon.ac.kr/ko/bbs/716/detail.do?pstSn=5285&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
+        "https://www.kangwon.ac.kr/ko/bbs/716/detail.do?pstSn=5285&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
         "https://www.kangwon.ac.kr/ko/bbs/716/detail.do?pstSn=5285&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0"
       ]
     },
@@ -1344,6 +1322,27 @@
       "lk_ver": 2
     },
     {
+      "school": "동국대학교",
+      "title": "동국대학교 산학협력단 한시계약직(연구관리) 채용공고 2026.12.03. 조회 384",
+      "url": "https://www.dongguk.edu/article/EMPLHIRE/detail/26767203",
+      "date": "2026-12-03",
+      "reason": "행정",
+      "deadline": "2026-12-11",
+      "category": "대학(행정직)",
+      "region": "서울",
+      "first_seen": "2026-12-07",
+      "info": {
+        "type": "계약직"
+      },
+      "dl_tried": 5,
+      "dl_ver": 2,
+      "lk_ver": 2,
+      "also": [
+        "https://www.dongguk.edu/article/EMPLHIRE/detail/26767203",
+        "https://www.dongguk.edu/article/EMPLHIRE/detail/26767203"
+      ]
+    },
+    {
       "school": "경희대학교",
       "title": "경희대학교 국제캠퍼스 국제교육원 부서계약직 채용 공고",
       "url": "https://k-recruit.khu.ac.kr/hjis2/other/board_list1.jsp?program_div=3",
@@ -1353,15 +1352,15 @@
       "category": "대학(행정직)",
       "region": "서울",
       "first_seen": "2026-12-07",
+      "dl_tried": 5,
+      "info": {
+        "type": "계약직"
+      },
       "dl_hint": {
         "len": 398,
         "snip": [],
         "att": []
       },
-      "info": {
-        "type": "계약직"
-      },
-      "dl_tried": 5,
       "dl_ver": 2,
       "lk_ver": 2
     },
@@ -1484,16 +1483,10 @@
       "url": "https://changwon.kopo.ac.kr/changwon/board.do?menu=3403&mode=view&post=792179&pageIndex=1",
       "date": "2026-12-03",
       "reason": "행정",
-      "deadline": "2026-12-31",
+      "deadline": "",
       "category": "대학(행정직)",
       "region": "경남",
-      "first_seen": "2026-12-07",
-      "info": {
-        "type": "계약직"
-      },
-      "dl_tried": 5,
-      "dl_ver": 2,
-      "lk_ver": 2
+      "first_seen": "2026-12-07"
     },
     {
       "school": "한국조세재정연구원",
@@ -1618,6 +1611,7 @@
         "https://www.kangwon.ac.kr/ko/bbs/716/detail.do?pstSn=5279&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
         "https://www.kangwon.ac.kr/ko/bbs/716/detail.do?pstSn=5279&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
         "https://www.kangwon.ac.kr/ko/bbs/716/detail.do?pstSn=5279&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
+        "https://www.kangwon.ac.kr/ko/bbs/716/detail.do?pstSn=5279&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
         "https://www.kangwon.ac.kr/ko/bbs/716/detail.do?pstSn=5279&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0"
       ]
     },
@@ -1665,6 +1659,7 @@
       "dl_ver": 2,
       "lk_ver": 2,
       "also": [
+        "https://www.knu.ac.kr/wbbs/wbbs/bbs/btin/viewBtin.action?bbs_cde=&btin.bbs_cde=&btin.doc_no=1338896&btin.appl_no=000000&btin.page=/>&btin.search_type=&btin.search_text=&popupDeco=&btin.note_div=row&menu_idx=220",
         "https://www.knu.ac.kr/wbbs/wbbs/bbs/btin/viewBtin.action?bbs_cde=&btin.bbs_cde=&btin.doc_no=1338896&btin.appl_no=000000&btin.page=/>&btin.search_type=&btin.search_text=&popupDeco=&btin.note_div=row&menu_idx=220",
         "https://www.knu.ac.kr/wbbs/wbbs/bbs/btin/viewBtin.action?bbs_cde=&btin.bbs_cde=&btin.doc_no=1338896&btin.appl_no=000000&btin.page=/>&btin.search_type=&btin.search_text=&popupDeco=&btin.note_div=row&menu_idx=220",
         "https://www.knu.ac.kr/wbbs/wbbs/bbs/btin/viewBtin.action?bbs_cde=&btin.bbs_cde=&btin.doc_no=1338896&btin.appl_no=000000&btin.page=/>&btin.search_type=&btin.search_text=&popupDeco=&btin.note_div=row&menu_idx=220",
@@ -2236,13 +2231,31 @@
       "category": "대학(행정직)",
       "region": "서울",
       "first_seen": "2026-12-07",
+      "dl_tried": 5,
+      "info": {
+        "type": "기간제"
+      },
       "dl_hint": {
         "len": 398,
         "snip": [],
         "att": []
       },
+      "dl_ver": 2,
+      "lk_ver": 2
+    },
+    {
+      "school": "중앙대학교",
+      "category": "대학(행정직)",
+      "title": "산학협력단 한시계약직원 채용 공고",
+      "region": "서울",
+      "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1670&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=17&BOARD_CATEGORY_NO=&BBS_SEQ=1863&pageNo=1",
+      "date": "2026-11-30",
+      "reason": "직접",
+      "deadline": "2026-12-13",
+      "first_seen": "2026-12-07",
       "info": {
-        "type": "기간제"
+        "type": "계약직",
+        "pay": "연봉 3,181 만원"
       },
       "dl_tried": 5,
       "dl_ver": 2,
@@ -2524,6 +2537,29 @@
       "lk_ver": 2
     },
     {
+      "school": "경남대학교",
+      "title": "경남대학교 지방대학 특성화 선도대학 육성사업 전담 직원 채용 공고",
+      "url": "https://www.kyungnam.ac.kr/bbs/ko/1134/201677/artclView.do",
+      "date": "2026-11-27",
+      "reason": "행정",
+      "deadline": "",
+      "category": "대학(행정직)",
+      "region": "경남",
+      "first_seen": "2026-12-07",
+      "dl_hint": {
+        "len": 166,
+        "snip": [
+          " 특성화 선도대학 육성사업 전담직원 채용 공고문 및 지원서 양식.hwp"
+        ],
+        "att": [
+          "20261127_지방대학 특성화 선도대학 육성사업 전담직원 채용 공고문 "
+        ]
+      },
+      "dl_tried": 5,
+      "dl_ver": 2,
+      "lk_ver": 2
+    },
+    {
       "school": "대구한의대학교",
       "title": "2026-18차 대구한의대학교 산학협력단 신규 계약직원 채용 공고",
       "url": "https://www.dhu.ac.kr/pages/sub.htm?mode=view&mv_data=aWR4PTE1MDQ0Nzkmc3RhcnRQYWdlPTAmbGlzdE5vPTE2NjImdGFibGU9Y3NfYmJzX2RhdGEmbmF2X2NvZGU9ZGh1MTU3NDMzNTg5MCZjb2RlPWV2ZW50JnNlYXJjaF9pdGVtPSZzZWFyY2hfb3JkZXI9Jm9yZGVyX2xpc3Q9Jmxpc3Rfc2NhbGU9JnZpZXdfbGV2ZWw9JnZpZXdfY2F0ZT0mdmlld19jYXRlMj0=||",
@@ -2579,13 +2615,39 @@
       "category": "대학(행정직)",
       "region": "서울",
       "first_seen": "2026-12-07",
+      "dl_tried": 5,
+      "info": {
+        "type": "계약직"
+      },
       "dl_hint": {
         "len": 398,
         "snip": [],
         "att": []
       },
+      "dl_ver": 2,
+      "lk_ver": 2
+    },
+    {
+      "school": "경남대학교",
+      "title": "경남대학교 학사관리팀 기간제 직원(촉탁직) 채용 공고",
+      "url": "https://www.kyungnam.ac.kr/bbs/ko/1134/201666/artclView.do",
+      "date": "2026-11-26",
+      "reason": "행정",
+      "deadline": "",
+      "category": "대학(행정직)",
+      "region": "경남",
+      "first_seen": "2026-12-07",
+      "dl_hint": {
+        "len": 153,
+        "snip": [
+          "6_학사관리팀 기간제 직원(촉탁직) 채용 공고문 및 지원서 양식.hwp"
+        ],
+        "att": [
+          "20261126_학사관리팀 기간제 직원(촉탁직) 채용 공고문 및 지원서 "
+        ]
+      },
       "info": {
-        "type": "계약직"
+        "type": "기간제"
       },
       "dl_tried": 5,
       "dl_ver": 2,
@@ -2593,7 +2655,7 @@
     },
     {
       "school": "동아대학교",
-      "title": "[일반대학원(건강과학과)] BK21사업 계약직원 채용 공고 UPDATED 상시 2026-11-26 2,619",
+      "title": "[일반대학원(건강과학과)] BK21사업 계약직원 채용 공고 UPDATED 상시 2026-11-26 2,621",
       "url": "https://www.donga.ac.kr/article/bbs-65/8583360?from=%2Fcommunity%2Frecruitment",
       "date": "2026-11-26",
       "reason": "행정",
@@ -2850,6 +2912,27 @@
       "category": "과기원",
       "first_seen": "2026-12-02",
       "dl_tried": 5
+    },
+    {
+      "school": "동국대학교",
+      "title": "2027학년도 학교법인 동국대학교 산하기관(대학/의료원) 정규직원 채용공고(~12/7(월) 15시까지) 2026.11.23. 조회 11376",
+      "url": "https://www.dongguk.edu/article/EMPLHIRE/detail/26767078",
+      "date": "2026-11-23",
+      "reason": "행정",
+      "deadline": "2026-12-07",
+      "category": "대학(행정직)",
+      "region": "서울",
+      "first_seen": "2026-12-07",
+      "info": {
+        "type": "정규직"
+      },
+      "dl_tried": 5,
+      "dl_ver": 2,
+      "lk_ver": 2,
+      "also": [
+        "https://www.dongguk.edu/article/EMPLHIRE/detail/26767078",
+        "https://www.dongguk.edu/article/EMPLHIRE/detail/26767078"
+      ]
     },
     {
       "school": "서울과학기술대학교",
