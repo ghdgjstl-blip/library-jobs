@@ -562,6 +562,12 @@ def mark_closed(jobs):
     return [j for j in jobs.values() if not j.get("closing")]
 
 
+try:
+    REGIONS = json.load(open("regions.json", encoding="utf-8"))
+except Exception:
+    REGIONS = {}
+
+
 def main():
     sources = json.load(open("sources.json", encoding="utf-8"))
     try:
@@ -608,6 +614,8 @@ def main():
         if err:
             errors.append(err)
         for it in found:
+            if it["school"] in REGIONS and not it.get("region"):
+                it["region"] = REGIONS[it["school"]]   # 학교개황의 소재지
             it.setdefault("category", src.get("category", "대학"))
             key = it["school"] + it["title"] + it["date"]
             it["first_seen"] = old.get(key, {}).get("first_seen", today)

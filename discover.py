@@ -103,6 +103,39 @@ def homepage_of(name):
     return None, None
 
 
+HUB = re.compile(r"공지|알림|소식|커뮤니티|대학생활|학교생활|대학본부|행정|인사|취업|정보마당|참여")
+HREF_KW = re.compile(r"recruit|career|job|notice|gongji|chaeyong|bbs|board|채용", re.I)
+
+
+def open_home(home):
+    last = None
+    host = urlparse(home).netloc
+    for u in (home, home.replace("https://", "http://"), "https://" + host.replace("www.", "", 1), "https://www." + host.replace("www.", "", 1)):
+        try:
+            return u, get(u)
+        except Exception as e:
+            last = e
+    raise last
+
+
+def collect(base, html, cands, wide=True):
+    soup = BeautifulSoup(html, "html.parser")
+    root = urlparse(base).netloc.split(".", 1)[-1]
+    hubs = []
+    for a in soup.find_all("a", href=True):
+        t = " ".join(a.get_text(" ", strip=True).split())
+        h = urljoin(base, a["href"]).split("#")[0]
+        if not h.startswith("http") or not urlparse(h).netloc.endswith(root):
+            continue
+        if MENU.search(t) and len(t) < 25:
+            cands[h] = cands.get(h, 0) + (3 if "채용" in t else 1)
+        elif wide and HREF_KW.search(h) and not re.search(r"\.(pdf|hwp|zip|jpg|png)$", h, re.I):
+            cands.setdefault(h, 0)
+        if HUB.search(t) and len(t) < 15:
+            hubs.append(h)
+    return hubs
+
+
 def find_board(name):
     home, hit = homepage_of(name)
     res = {"name": name, "home": home}
@@ -110,20 +143,19 @@ def find_board(name):
         res["fail"] = "홈페이지 못 찾음"
         return res
     cands = {}
-    if hit and REC.search(hit + ""):
-        cands[hit] = 5
     try:
-        soup = BeautifulSoup(get(home), "html.parser")
-        for a in soup.find_all("a", href=True):
-            t = " ".join(a.get_text(" ", strip=True).split())
-            h = urljoin(home + "/", a["href"])
-            if h.startswith("http") and urlparse(h).netloc.endswith(urlparse(home).netloc.split(".", 1)[-1]) and MENU.search(t) and len(t) < 20:
-                cands.setdefault(h, 0)
-                cands[h] += 3 if "채용" in t else 1
+        base, html = open_home(home)
+        res["home"] = base
+        hubs = collect(base, html, cands)
+        for h in list(dict.fromkeys(hubs))[:6]:   # 한 단계 더 들어가 하위 메뉴에서 채용·공지 게시판을 찾는다
+            try:
+                collect(h, get(h), cands, wide=False)
+            except Exception:
+                pass
     except Exception as e:
         res["note"] = "홈페이지 열기 실패: " + str(e)[:80]
     best = (0, None, 0)
-    for u, _ in sorted(cands.items(), key=lambda x: -x[1])[:10]:
+    for u, w in sorted(cands.items(), key=lambda x: -x[1])[:16]:
         sc, n = score_page(u)
         if sc > best[0]:
             best = (sc, u, n)
@@ -137,16 +169,20 @@ def find_board(name):
 
 def main():
     names = [l.strip() for l in open("univ_list.txt", encoding="utf-8") if l.strip() and l.strip() != "학교명"]
-    only = sys.argv[1:] 
-    if only:
-        names = [n for n in names if n in only]
+    prev = {}
+    try:
+        prev = {r["name"]: r for r in json.load(open("discovered.json", encoding="utf-8"))}
+    except Exception:
+        pass
+    todo = [n for n in names if not prev.get(n, {}).get("url")]   # 이미 찾은 학교는 건너뛴다
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
-        out = list(ex.map(find_board, names))
-    json.dump(out, open("discovered.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    ok = sum(1 for r in out if r.get("url"))
-    print(f"{ok}/{len(out)} 게시판 발견")
-    for r in out[:15]:
-        print(r)
+        out = list(ex.map(find_board, todo))
+    for r in out:
+        prev[r["name"]] = r
+    res = [prev[n] for n in names if n in prev]
+    json.dump(res, open("discovered.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    ok = sum(1 for r in res if r.get("url"))
+    print(f"{ok}/{len(res)} 게시판 발견 (이번에 {sum(1 for r in out if r.get('url'))}곳 추가)")
 
 
 if __name__ == "__main__":

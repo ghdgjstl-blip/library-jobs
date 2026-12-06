@@ -321,6 +321,7 @@ var RKEY = [
  ["경남",/경상남도|경남|창원|진주|김해|국방기술진흥연구소|전기연구원/],["경북",/경상북도|경북|포항|구미|김천|안동/],
  ["강원",/강원|춘천|원주|강릉/],["제주",/제주/]];
 function region(j){
+  if(j.region && RORDER.indexOf(j.region)>=0) return j.region;
   var m = /^\[(서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충북|충남|전북|전남|경북|경남|제주)\]/.exec(j.title);
   if(m) return m[1];
   var s = (j.school.replace(/충남대 문헌정보학과\(사서 공고 모음\)/,"")+" "+j.title);
