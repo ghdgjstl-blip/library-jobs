@@ -270,7 +270,7 @@ def crawl_ku(src):
             if r.get("nper406_sit") != "진행중":
                 return items
             t = r["nper406_noti_title_kor"].strip()
-            if not re.search(r"직원|사서|사무|채용", t) or re.search(r"교원|교수|연구원|연구교수|조교|인턴|강사|초빙|임용", t):
+            if not re.search(r"직원|사서|사무|채용", t) or re.search(r"교원|교수|연구원|연구교수|조교|인턴|강사|초빙|임용|펠로우", t):
                 continue
             lib = bool(re.search(r"사서|도서관|학술정보", t))
             if not lib and KU_NO.search(t):
@@ -669,7 +669,7 @@ def main():
             jobs[key] = it
     auto_names = {x["name"] for x in sources if x.get("auto")}
     for k, v in old.items():
-        if k not in jobs and v.get("school") not in auto_names and not (v.get("category") == "공기업" and re.search(r"지킴이|순찰|노무원|환경관리|현장관리|휴게소|경륜|경정|투표권|전문경력|본부장", v["title"])) and not re.search(r"NCS|HISTORY|^채용정보$|^(?:GISTian|공지|채용공고|취업정보|공지사항|취업상담신청|인쇄|기타|알림마당|발전기금|모바일.*메뉴.*|전체 메뉴 닫기)$", v["title"]) and (now.date() - datetime.date.fromisoformat(v["first_seen"])).days <= 30:
+        if k not in jobs and v.get("school") not in auto_names and not (v.get("school", "").startswith("고려대학교") and (KU_NO.search(v["title"]) or "펠로우" in v["title"])) and not (v.get("category") == "공기업" and re.search(r"지킴이|순찰|노무원|환경관리|현장관리|휴게소|경륜|경정|투표권|전문경력|본부장", v["title"])) and not re.search(r"NCS|HISTORY|^채용정보$|^(?:GISTian|공지|채용공고|취업정보|공지사항|취업상담신청|인쇄|기타|알림마당|발전기금|모바일.*메뉴.*|전체 메뉴 닫기)$", v["title"]) and (now.date() - datetime.date.fromisoformat(v["first_seen"])).days <= 30:
             jobs[k] = v
 
     def fresh(j):
