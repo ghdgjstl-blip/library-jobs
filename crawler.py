@@ -251,6 +251,9 @@ def auto_ok(src, it):
     return bool(LIB_T.search(t))
 
 
+KU_NO = re.compile(r"농장|안전|시설|출판|편집|상담|병원|의료|간호|조리|미화|경비|운전|청소|기숙사|체육|연구소|산학협력단.{0,12}(연구|과제)")
+
+
 def crawl_ku(src):
     """고려대 채용시스템(gmsportal): 진행중 공고를 JSON으로 받아 사서직/행정직으로 나눈다."""
     items = []
@@ -267,11 +270,11 @@ def crawl_ku(src):
             if r.get("nper406_sit") != "진행중":
                 return items
             t = r["nper406_noti_title_kor"].strip()
-            if not re.search(r"직원|사서|사무", t) or re.search(r"교원|교수|연구원|조교|인턴|강사", t):
+            if not re.search(r"직원|사서|사무|채용", t) or re.search(r"교원|교수|연구원|연구교수|조교|인턴|강사|초빙|임용", t):
                 continue
             lib = bool(re.search(r"사서|도서관|학술정보", t))
-            if not lib and (STAFF_NO.search(t) or not STAFF_REG.search(t)):
-                continue
+            if not lib and KU_NO.search(t):
+                continue   # 고려대는 계약직·프로젝트 직원도 보여주고, 행정과 무관한 부서만 뺀다
             st, en = r.get("nper405_st_dt", ""), r.get("nper405_end_dt", "")
             fd = lambda x: f"{x[:4]}-{x[4:6]}-{x[6:8]}" if len(x) == 8 else ""
             seju = r.get("nper406_campus_nm") == "세종"
