@@ -251,6 +251,34 @@ def auto_ok(src, it):
     return bool(LIB_T.search(t))
 
 
+def crawl_ku(src):
+    """고려대 채용시스템(gmsportal): 진행중 공고를 JSON으로 받아 사서직/행정직으로 나눈다."""
+    items = []
+    url = src["urls"][0]
+    for p in range(2):
+        data = {"page_cnt": "50", "start_page": str(p * 50 + 1), "end_page": str(p * 50 + 50), "campus": "", "title": "", "apply_id": ""}
+        rows = json.loads(fetch(url, data))["root"]["mainList"]
+        for r in rows:
+            if r.get("nper406_sit") != "진행중":
+                return items
+            t = r["nper406_noti_title_kor"].strip()
+            if not re.search(r"직원|사서|사무", t) or re.search(r"교원|교수|연구원|조교|인턴|강사", t):
+                continue
+            lib = bool(re.search(r"사서|도서관|학술정보", t))
+            if not lib and (STAFF_NO.search(t) or not STAFF_REG.search(t)):
+                continue
+            st, en = r.get("nper405_st_dt", ""), r.get("nper405_end_dt", "")
+            fd = lambda x: f"{x[:4]}-{x[4:6]}-{x[6:8]}" if len(x) == 8 else ""
+            seju = r.get("nper406_campus_nm") == "세종"
+            items.append({"school": "고려대학교(세종)" if seju else "고려대학교", "category": "대학" if lib else "대학(행정직)",
+                          "title": t, "region": "세종" if seju else "서울",
+                          "url": "https://gmsportal.korea.ac.kr/modules/ngen/njob/NPER3202Q.xrf?menu_pgm_id=NJOB02.NPER3202Q.00&recruit_noti_no=%s&req_gbn=ext" % r["nper406_recruit_noti_no"],
+                          "date": fd(st), "reason": "직접", "deadline": fd(en)})
+        if len(rows) < 50:
+            break
+    return items
+
+
 def crawl_nationwide(src):
     items = []
     for u in src["urls"]:
@@ -572,6 +600,8 @@ def main():
     sources = json.load(open("sources.json", encoding="utf-8"))
     try:
         auto = json.load(open("sources_auto.json", encoding="utf-8"))   # 자동 탐색으로 찾은 대학 게시판
+        manual = {x["name"] for x in sources} | {"고려대학교(세종)"}
+        auto = [x for x in auto if x["name"] not in manual]   # 직접 설정한 학교는 자동 탐색분을 쓰지 않는다
         for x in auto:
             x["auto"] = True
         sources += auto
@@ -593,7 +623,7 @@ def main():
         if not src.get("urls"):
             return [], f"{src['name']}: URL 미설정"
         try:
-            found = crawl_nationwide(src) if src.get("mode") == "nationwide" else crawl(src, old)
+            found = crawl_ku(src) if src.get("mode") == "korea_univ" else crawl_nationwide(src) if src.get("mode") == "nationwide" else crawl(src, old)
             err = ""
             if src.get("warn_empty") and not found:
                 html = fetch(src["urls"][0])

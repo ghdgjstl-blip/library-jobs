@@ -688,5 +688,13 @@
   ],
   "warn_empty": true,
   "staff": true
+ },
+ {
+  "name": "고려대학교",
+  "category": "대학",
+  "mode": "korea_univ",
+  "urls": [
+   "https://gmsportal.korea.ac.kr/njob/nPER3201Q/list.do"
+  ]
  }
 ]
