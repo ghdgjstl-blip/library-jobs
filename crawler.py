@@ -169,6 +169,12 @@ def crawl(src, old):
                 if mm:
                     b.name = "a"
                     b["href"] = src["onclick_url"].format(id=mm[1])
+        if src.get("a_onclick_url"):
+            # href가 '#'이고 onclick="함수(글번호)"로 상세로 가는 게시판
+            for aa in soup.select("a[onclick]"):
+                mm = re.search(r"\((\d+)\)", aa.get("onclick", ""))
+                if mm:
+                    aa["href"] = src["a_onclick_url"].format(id=mm[1])
         if src.get("js_url"):
             # 제목 링크가 javascript:함수('글번호') 형태인 게시판: 글번호로 실제 주소를 만든다
             for aa in soup.select("a[href^='javascript']"):
@@ -219,7 +225,7 @@ def crawl(src, old):
                     except Exception:
                         pass
             staff_cat = ""
-            if not reason and src.get("staff") and STAFF_REG.search(title) and not STAFF_NO.search(title):
+            if not reason and src.get("staff") and STAFF_REG.search(title) and (not STAFF_NO.search(title) or (src.get("staff_ok") and re.search(src["staff_ok"], title))):
                 reason, staff_cat = "행정", "대학(행정직)"   # 사서가 아닌 정규직 교직원(행정직) 공고
             if src.get("junior") and "조교" in title:
                 continue   # 전문대(폴리텍 포함)의 조교 공고는 제외, 4년제는 유지
@@ -642,7 +648,7 @@ def main():
     sources = json.load(open("sources.json", encoding="utf-8"))
     try:
         auto = json.load(open("sources_auto.json", encoding="utf-8"))   # 자동 탐색으로 찾은 대학 게시판
-        manual = {x["name"] for x in sources} | {"고려대학교(세종)", "홍익대학교", "한양대학교", "중앙대학교", "성균관대학교"}
+        manual = {x["name"] for x in sources} | {"고려대학교(세종)", "홍익대학교", "한양대학교", "중앙대학교", "성균관대학교", "동국대학교"}
         auto = [x for x in auto if x["name"] not in manual]   # 직접 설정한 학교는 자동 탐색분을 쓰지 않는다
         for x in auto:
             x["auto"] = True

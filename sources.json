@@ -740,5 +740,19 @@
   ],
   "warn_empty": true,
   "staff": true
+ },
+ {
+  "name": "동국대학교",
+  "category": "대학",
+  "check_detail": true,
+  "href_must": "EMPLHIRE/detail",
+  "a_onclick_url": "https://www.dongguk.edu/article/EMPLHIRE/detail/{id}",
+  "urls": [
+   "https://www.dongguk.edu/article/EMPLHIRE/list?pageIndex=1&",
+   "https://www.dongguk.edu/article/EMPLHIRE/list?pageIndex=2&"
+  ],
+  "warn_empty": true,
+  "staff": true,
+  "staff_ok": "정규직원\\s*채용"
  }
 ]
