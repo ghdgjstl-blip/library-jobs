@@ -8,6 +8,15 @@ TO = 20000
 
 
 async def anchors(page):
+    for _ in range(3):   # 페이지가 이동 중이면 잠시 기다렸다 다시 읽는다
+        try:
+            return await _anchors(page)
+        except Exception:
+            await asyncio.sleep(1.5)
+    return []
+
+
+async def _anchors(page):
     return await page.evaluate("""() => Array.from(document.querySelectorAll('a[href]')).map(a => [(a.textContent||'').replace(/\\s+/g,' ').trim(), a.href])""")
 
 
@@ -100,7 +109,8 @@ async def main():
         br = await p.chromium.launch()
         ctx = await br.new_context(ignore_https_errors=True, locale="ko-KR",
                                    user_agent=D.UA["User-Agent"])
-        await asyncio.gather(*[work(ctx, r, sem) for r in todo])
+        res = await asyncio.gather(*[work(ctx, r, sem) for r in todo], return_exceptions=True)
+        print("오류로 건너뜀:", sum(1 for x in res if isinstance(x, Exception)))
         await br.close()
     json.dump(d, open("discovered.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(sum(1 for r in d if r.get("url")), "/", len(d), "(브라우저로 추가", sum(1 for r in todo if r.get("js")), ")")
