@@ -47,7 +47,7 @@ def hdr(url):
 STAFF_REG = re.compile(r"정규직|공개\s*채용|신규\s*직원|일반직|행정직|교직원|직원\s*(채용|모집|공개)|사무직")
 ORG_OK = re.compile(r"대학|캠퍼스|사업단|산학협력단|학부|행정실|연구소|대학원|학과|본부|도서관")
 LIB_T = re.compile(r"사서|도서관|학술정보|문헌정보")
-STAFF_NO = re.compile(r"강사|심사|안내|계약직|기간제|단기|단시간|시간제|위촉|프로젝트|연구원|연구교수|조교|교원|교수|초빙|임용|파견|인턴|아르바이트|근로학생|대체|육아|경비|미화|시설|조리|간호|병원|의료|전문경력|장애인")
+STAFF_NO = re.compile(r"취업\s*\[|주식회사|\(주\)|㈜|투어|증권|은행|보험|건설|제약|선물|캐피탈|카드|강사|심사|안내|계약직|기간제|단기|단시간|시간제|위촉|프로젝트|연구원|연구교수|조교|교원|교수|초빙|임용|파견|인턴|아르바이트|근로학생|대체|육아|경비|미화|시설|조리|간호|병원|의료|전문경력|장애인")
 KST = datetime.timezone(datetime.timedelta(hours=9))
 MAX_DETAIL = 25
 TIMEOUT = 20
@@ -593,6 +593,9 @@ def main():
                 html = fetch(src["urls"][0])
                 i = html.find("articleNo=")
                 err = f"{src['name']}: 0건 수집(후보글 {src.get('_cand', 0)}개 검사, 페이지 {len(html)}자, 링크 {html.count('<a ')}개, articleNo {html.count('articleNo=')}회, 샘플: {html[max(0, i - 120): i + 160] if i >= 0 else html[:200]})".replace("\n", " ")
+            for it in found:
+                if not it.get("deadline"):   # 이전 결과를 재사용한 항목도 제목의 마감일을 다시 읽는다
+                    it["deadline"] = find_deadline(it.get("title", ""), it.get("title", ""), it.get("date", ""))
             if src.get("auto"):
                 found = [it for it in found if auto_ok(src, it)]   # 이전 결과를 재사용한 항목도 같은 기준으로 다시 거른다
             return found, err
