@@ -82,7 +82,12 @@ def wikidata_site(kw):
     return None
 
 
+HOME = json.load(open("homepages.json", encoding="utf-8"))
+
+
 def homepage_of(name):
+    if name in HOME:
+        return HOME[name], None
     kw = clean(name)
     try:
         u = wikidata_site(kw)
@@ -131,7 +136,7 @@ def find_board(name):
 
 
 def main():
-    names = [l.strip() for l in open("univ_list.txt", encoding="utf-8") if l.strip()]
+    names = [l.strip() for l in open("univ_list.txt", encoding="utf-8") if l.strip() and l.strip() != "학교명"]
     only = sys.argv[1:] 
     if only:
         names = [n for n in names if n in only]
