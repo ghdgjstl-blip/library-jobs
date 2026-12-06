@@ -254,6 +254,34 @@ def auto_ok(src, it):
 KU_NO = re.compile(r"프로젝트|농장|안전|시설|출판|편집|상담|병원|의료|간호|조리|미화|경비|운전|청소|기숙사|체육|연구소|산학협력단.{0,12}(연구|과제)")
 
 
+def crawl_hongik(src):
+    """홍익대 직원채용(ninsa): 진행 중 공고를 읽고, 상세에 사서직이 있으면 사서직으로 분류한다."""
+    items = []
+    base = "https://ninsa.hongik.ac.kr/applicant/"
+    soup = BeautifulSoup(fetch(base + "recruit.jsp"), "html.parser")
+    for tr in soup.select("table.table_board tbody tr"):
+        f = tr.find("form")
+        tds = tr.find_all("td")
+        if not f or len(tds) < 3 or "접수중" not in tds[2].get_text():
+            continue
+        vals = {i["name"]: i.get("value", "") for i in f.find_all("input")}
+        title = vals.get("p_subject", "").strip()
+        m = re.findall(r"(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일", tds[1].get_text(" "))
+        fd = lambda t: "%s-%02d-%02d" % (t[0], int(t[1]), int(t[2]))
+        st, dl = (fd(m[0]), fd(m[-1])) if m else ("", "")
+        det = ""
+        try:
+            det = BeautifulSoup(fetch(base + "recruit_view.jsp", vals), "html.parser").get_text(" ")
+        except Exception:
+            pass
+        lib = "사서" in det
+        part = re.findall(r"(서울|세종)캠퍼스\s*([가-힣()]+?직(?:\([가-힣]+\))?)", det.replace(" ", ""))
+        items.append({"school": "홍익대학교", "category": "대학" if lib else "대학(행정직)",
+                      "title": title + (" · 사서직 포함" if lib else ""), "region": "서울",
+                      "url": base + "recruit.jsp", "date": st, "reason": "직접", "deadline": dl})
+    return items
+
+
 def crawl_ku(src):
     """고려대 채용시스템(gmsportal): 진행중 공고를 JSON으로 받아 사서직/행정직으로 나눈다."""
     items = []
@@ -608,7 +636,7 @@ def main():
     sources = json.load(open("sources.json", encoding="utf-8"))
     try:
         auto = json.load(open("sources_auto.json", encoding="utf-8"))   # 자동 탐색으로 찾은 대학 게시판
-        manual = {x["name"] for x in sources} | {"고려대학교(세종)"}
+        manual = {x["name"] for x in sources} | {"고려대학교(세종)", "홍익대학교"}
         auto = [x for x in auto if x["name"] not in manual]   # 직접 설정한 학교는 자동 탐색분을 쓰지 않는다
         for x in auto:
             x["auto"] = True
@@ -631,7 +659,7 @@ def main():
         if not src.get("urls"):
             return [], f"{src['name']}: URL 미설정"
         try:
-            found = crawl_ku(src) if src.get("mode") == "korea_univ" else crawl_nationwide(src) if src.get("mode") == "nationwide" else crawl(src, old)
+            found = crawl_hongik(src) if src.get("mode") == "hongik" else crawl_ku(src) if src.get("mode") == "korea_univ" else crawl_nationwide(src) if src.get("mode") == "nationwide" else crawl(src, old)
             err = ""
             if src.get("warn_empty") and not found:
                 html = fetch(src["urls"][0])

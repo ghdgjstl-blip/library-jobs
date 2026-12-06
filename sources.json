@@ -696,5 +696,13 @@
   "urls": [
    "https://gmsportal.korea.ac.kr/njob/nPER3201Q/list.do"
   ]
+ },
+ {
+  "name": "홍익대학교",
+  "category": "대학",
+  "mode": "hongik",
+  "urls": [
+   "https://ninsa.hongik.ac.kr/applicant/recruit.jsp"
+  ]
  }
 ]
