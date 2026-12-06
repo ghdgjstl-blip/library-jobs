@@ -257,7 +257,12 @@ def crawl_ku(src):
     url = src["urls"][0]
     for p in range(2):
         data = {"page_cnt": "50", "start_page": str(p * 50 + 1), "end_page": str(p * 50 + 50), "campus": "", "title": "", "apply_id": ""}
-        rows = json.loads(fetch(url, data))["root"]["mainList"]
+        txt = fetch(url, data)
+        if txt.lstrip().startswith("<"):
+            import xml.etree.ElementTree as ET
+            rows = [{c.tag: (c.text or "") for c in row} for row in ET.fromstring(txt.encode("utf-8")).iter("row")]
+        else:
+            rows = json.loads(txt)["root"]["mainList"]
         for r in rows:
             if r.get("nper406_sit") != "진행중":
                 return items
