@@ -190,7 +190,7 @@ def crawl(src, old):
                 if key in old:
                     items.append(old[key])
                     continue
-                if detail_n < MAX_DETAIL:
+                if detail_n < src.get("max_detail", MAX_DETAIL):
                     detail_n += 1
                     try:
                         if PAT.search(body_text(fetch(url))):
@@ -525,6 +525,10 @@ def mark_closed(jobs):
 
 def main():
     sources = json.load(open("sources.json", encoding="utf-8"))
+    try:
+        sources += json.load(open("sources_auto.json", encoding="utf-8"))   # 자동 탐색으로 찾은 대학 게시판
+    except FileNotFoundError:
+        pass
     try:
         prev = json.load(open(OUT, encoding="utf-8"))
         for j in prev["jobs"]:
