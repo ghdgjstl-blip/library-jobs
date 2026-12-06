@@ -7,7 +7,7 @@ import threading
 import concurrent.futures
 import json, re, sys, time, datetime
 from urllib.parse import urljoin, urlparse
-import requests
+import os, requests
 from bs4 import BeautifulSoup
 import urllib3
 urllib3.disable_warnings()
@@ -643,6 +643,10 @@ def main():
         return (now.date() - datetime.date.fromisoformat(d)).days <= 21   # 마감일을 모르면 3주 지난 공고는 숨김
     live = [j for j in mark_closed(jobs) if fresh(j) and not disabled_only(j["title"]) and not re.search(r"지킴이|전문경력", j["title"])]
     fill_deadlines(live)
+    if os.environ.get("CRAWL_DEBUG"):
+        for j in jobs.values():
+            if j.get("category") in ("공기업", "국공립·공공") and (j["date"] or j["first_seen"]) >= "2026-11-01":
+                print("DBG", "KEEP" if (j in live and fresh(j)) else "DROP", j.get("category"), j["school"][:12], "|", j["title"][:60], "| dl=", j.get("deadline"), "| closed=", j.get("closed"), "| dt=", j["date"])
     live = [j for j in live if fresh(j)]
     live.sort(key=lambda j: (j["date"] or j["first_seen"]), reverse=True)
     for j in live:
