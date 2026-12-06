@@ -717,18 +717,6 @@
   "staff": true
  },
  {
-  "name": "중앙대학교",
-  "category": "대학",
-  "check_detail": true,
-  "href_must": "BoardView",
-  "js_url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1670&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=17&BOARD_CATEGORY_NO=&BBS_SEQ={id}&pageNo=1",
-  "urls": [
-   "https://www.cau.ac.kr/cms/FR_CON/index.do?MENU_ID=1670"
-  ],
-  "warn_empty": true,
-  "staff": true
- },
- {
   "name": "성균관대학교",
   "category": "대학",
   "check_detail": true,
@@ -776,6 +764,14 @@
    "https://www.ewha.ac.kr/ewha/news/notice.do?mode=list&srCategoryId1=27&article.offset=0&articleLimit=10",
    "https://www.ewha.ac.kr/ewha/news/notice.do?mode=list&srCategoryId1=27&article.offset=10&articleLimit=10",
    "https://www.ewha.ac.kr/ewha/news/notice.do?mode=list&srCategoryId1=27&article.offset=20&articleLimit=10"
+  ]
+ },
+ {
+  "name": "중앙대학교",
+  "category": "대학",
+  "mode": "cau",
+  "urls": [
+   "https://www.cau.ac.kr/ajax/FR_SVC/BBSViewList2.do"
   ]
  }
 ]

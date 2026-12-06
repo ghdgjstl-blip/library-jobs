@@ -294,6 +294,26 @@ def crawl_hongik(src):
     return items
 
 
+def crawl_cau(src):
+    """중앙대 채용공고: 목록이 AJAX(JSON)로 내려오므로 직접 호출한다. 진행중 공고만, 직원/사서만 남긴다."""
+    items = []
+    data = {"pageNo": "1", "pagePerCnt": "40", "MENU_ID": "1670", "SITE_NO": "2", "BOARD_SEQ": "17", "S_CATE_SEQ": "", "BOARD_TYPE": "C0306",
+            "BOARD_CATEGORY_NO": "", "P_TAB_NO": "", "TAB_NO": "", "SEARCH_FLD": "SUBJECT", "SEARCH": ""}
+    rows = json.loads(fetch("https://www.cau.ac.kr/ajax/FR_SVC/BBSViewList2.do", data))["data"]["list"]
+    for r in rows:
+        t = re.sub(r"^\[공지\]\s*", "", r["SUBJECT"].strip())
+        if r.get("GONGO_GUBUN") not in ("ING", None) :
+            continue
+        lib = bool(re.search(r"사서|도서관|학술정보", t))
+        if not lib and (not STAFF_REG.search(t) or STAFF_NO.search(t) or re.search(r"연구행정|전문연구|전임연구", t) and False):
+            continue
+        fd = lambda x: (x or "")[:10].replace(".", "-")
+        items.append({"school": "중앙대학교", "category": "대학" if lib else "대학(행정직)", "title": t, "region": "서울",
+                      "url": "https://www.cau.ac.kr/cms/FR_CON/BoardView.do?MENU_ID=1670&CONTENTS_NO=&SITE_NO=2&P_TAB_NO=&TAB_NO=&BOARD_SEQ=17&BOARD_CATEGORY_NO=&BBS_SEQ=%s&pageNo=1" % r["BBS_SEQ"],
+                      "date": fd(r.get("WRITE_DATE")), "reason": "직접", "deadline": fd(r.get("TO_DATE"))})
+    return items
+
+
 def crawl_ku(src):
     """고려대 채용시스템(gmsportal): 진행중 공고를 JSON으로 받아 사서직/행정직으로 나눈다."""
     items = []
@@ -671,7 +691,7 @@ def main():
         if not src.get("urls"):
             return [], f"{src['name']}: URL 미설정"
         try:
-            found = crawl_hongik(src) if src.get("mode") == "hongik" else crawl_ku(src) if src.get("mode") == "korea_univ" else crawl_nationwide(src) if src.get("mode") == "nationwide" else crawl(src, old)
+            found = crawl_cau(src) if src.get("mode") == "cau" else crawl_hongik(src) if src.get("mode") == "hongik" else crawl_ku(src) if src.get("mode") == "korea_univ" else crawl_nationwide(src) if src.get("mode") == "nationwide" else crawl(src, old)
             err = ""
             if src.get("warn_empty") and not found:
                 html = fetch(src["urls"][0])
