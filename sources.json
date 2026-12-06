@@ -754,5 +754,28 @@
   "warn_empty": true,
   "staff": true,
   "staff_ok": "정규직원\\s*채용"
+ },
+ {
+  "name": "경희대학교",
+  "category": "대학",
+  "selector": "table.table_list a",
+  "staff": true,
+  "urls": [
+   "https://k-recruit.khu.ac.kr/hjis2/index.jsp"
+  ],
+  "warn_empty": true
+ },
+ {
+  "name": "이화여자대학교",
+  "category": "대학",
+  "check_detail": true,
+  "href_must": "mode=view&articleNo",
+  "staff": true,
+  "warn_empty": true,
+  "urls": [
+   "https://www.ewha.ac.kr/ewha/news/notice.do?mode=list&srCategoryId1=27&article.offset=0&articleLimit=10",
+   "https://www.ewha.ac.kr/ewha/news/notice.do?mode=list&srCategoryId1=27&article.offset=10&articleLimit=10",
+   "https://www.ewha.ac.kr/ewha/news/notice.do?mode=list&srCategoryId1=27&article.offset=20&articleLimit=10"
+  ]
  }
 ]
