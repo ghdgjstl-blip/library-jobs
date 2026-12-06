@@ -773,5 +773,28 @@
   "urls": [
    "https://www.cau.ac.kr/ajax/FR_SVC/BBSViewList2.do"
   ]
+ },
+ {
+  "name": "정책브리핑 채용정보(국립대 직원)",
+  "mode": "nationwide",
+  "category": "대학(행정직)",
+  "selector": "a[href*='recruitInfoView']",
+  "org_pat": "대학교|대학$|대학 |교육대|과학기술원",
+  "org_not": "병원|의료원|산학협력단|부속|사이버|대학원대",
+  "irr": true,
+  "urls": [
+   "https://www.korea.kr/archive/recruitInfoList.do?srchWord=%EB%8C%80%ED%95%99%ED%9A%8C%EA%B3%84&pageIndex=1",
+   "https://www.korea.kr/archive/recruitInfoList.do?srchWord=%EB%8C%80%ED%95%99%ED%9A%8C%EA%B3%84&pageIndex=2",
+   "https://www.korea.kr/archive/recruitInfoList.do?srchWord=%EA%B3%84%EC%95%BD%EC%A7%81%EC%9B%90&pageIndex=1",
+   "https://www.korea.kr/archive/recruitInfoList.do?srchWord=%EA%B3%84%EC%95%BD%EC%A7%81%EC%9B%90&pageIndex=2",
+   "https://www.korea.kr/archive/recruitInfoList.do?srchWord=%EC%9E%90%EC%B2%B4%EC%A7%81%EC%9B%90&pageIndex=1",
+   "https://www.korea.kr/archive/recruitInfoList.do?srchWord=%EC%9E%90%EC%B2%B4%EC%A7%81%EC%9B%90&pageIndex=2",
+   "https://www.korea.kr/archive/recruitInfoList.do?srchWord=%EC%82%AC%EB%AC%B4%EC%8B%A4%EB%AC%B4&pageIndex=1",
+   "https://www.korea.kr/archive/recruitInfoList.do?srchWord=%EC%82%AC%EB%AC%B4%EC%8B%A4%EB%AC%B4&pageIndex=2",
+   "https://www.korea.kr/archive/recruitInfoList.do?srchWord=%ED%96%89%EC%A0%95%EC%A7%81%EC%9B%90&pageIndex=1",
+   "https://www.korea.kr/archive/recruitInfoList.do?srchWord=%ED%96%89%EC%A0%95%EC%A7%81%EC%9B%90&pageIndex=2",
+   "https://www.korea.kr/archive/recruitInfoList.do?srchWord=%ED%96%89%EC%A0%95%EC%9B%90&pageIndex=1",
+   "https://www.korea.kr/archive/recruitInfoList.do?srchWord=%ED%96%89%EC%A0%95%EC%9B%90&pageIndex=2"
+  ]
  }
 ]

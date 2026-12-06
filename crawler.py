@@ -383,6 +383,10 @@ def crawl_nationwide(src):
             if src.get("org_pat"):
                 if not re.search(src["org_pat"], org or "") or any(x in title for x in R_EXCLUDE):
                     continue
+                if src.get("irr") and (IRR.search(title) or RES.search(title) or STAFF_NO.search(title)):
+                    continue
+                if src.get("org_not") and re.search(src["org_not"], org or ""):
+                    continue
                 if not (ADM.search(title) or (GEN.search(title) and not RES.search(title))):
                     continue
             elif src.get("title_pat"):
