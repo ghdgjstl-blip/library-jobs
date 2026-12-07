@@ -706,17 +706,6 @@
   ]
  },
  {
-  "name": "한양대학교",
-  "category": "대학",
-  "check_detail": true,
-  "href_must": "entryId",
-  "urls": [
-   "https://www.hanyang.ac.kr/notice_all?p_p_id=kr_ac_hanyang_noticeBoard_web_portlet_NoticeBoardPortlet&p_p_lifecycle=0&p_p_state=normal&p_p_mode=view&_kr_ac_hanyang_noticeBoard_web_portlet_NoticeBoardPortlet_action=view&_kr_ac_hanyang_noticeBoard_web_portlet_NoticeBoardPortlet_sCategoryId=224311302"
-  ],
-  "warn_empty": true,
-  "staff": true
- },
- {
   "name": "성균관대학교",
   "category": "대학",
   "check_detail": true,
@@ -830,17 +819,6 @@
   "max_detail": 10,
   "junior": false,
   "href_must": "articleNo="
- },
- {
-  "name": "서울시립대학교",
-  "category": "대학",
-  "urls": [
-   "https://www.uos.ac.kr/korNotice/list.do?list_id=FA34&menuid=2000005009004000000"
-  ],
-  "staff": true,
-  "check_detail": true,
-  "max_detail": 10,
-  "junior": false
  },
  {
   "name": "총신대학교",
@@ -1028,6 +1006,29 @@
   "staff": true,
   "check_detail": true,
   "max_detail": 10,
+  "junior": false
+ },
+ {
+  "name": "한양대학교",
+  "category": "대학",
+  "urls": [
+   "https://hyu.careerlink.kr/jobs",
+   "https://hyu.careerlink.kr/jobs?page=2"
+  ],
+  "staff": true,
+  "staff_any": "직원",
+  "href_must": "/jobs/RC",
+  "junior": false
+ },
+ {
+  "name": "서울시립대학교",
+  "category": "대학",
+  "urls": [
+   "https://research.uos.ac.kr/notice?field_notice_category_target_id=209"
+  ],
+  "staff": true,
+  "staff_any": "전임직원\\s*채용공고",
+  "href_must": "/node/",
   "junior": false
  }
 ]
