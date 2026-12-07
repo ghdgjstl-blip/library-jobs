@@ -436,6 +436,9 @@ _tried = set()
 _dl_budget2 = [200]
 
 
+DL_RANGE = re.compile(r"(20\d\d)\s*\.\s*(\d{1,2})\s*\.\s*(\d{1,2})\s*\.?\s*(?:\([^)]{1,3}\))?\s*(?:\d{1,2}\s*:\s*\d{2})?\s*[~～∼]\s*(?:(20\d\d)\s*\.\s*)?(\d{1,2})\s*\.\s*(\d{1,2})")
+
+
 def deadline_from_text(txt, posted):
     """공고 본문에서 접수 마감일(YYYY-MM-DD) 추출. 못 찾으면 빈 문자열."""
     txt = " ".join(txt.split())
@@ -461,6 +464,13 @@ def deadline_from_text(txt, posted):
     for m in DL_UNTIL.finditer(txt):
         try:
             cands.append((m.start(), datetime.date(int(m[1]), int(m[2]), int(m[3]))))
+        except ValueError:
+            pass
+    for m in DL_RANGE.finditer(txt):          # "2026. 12. 10.(목) 10:00 ～ 12. 16.(수) 24:00" 처럼 뒤쪽 날짜에 연도가 없는 접수기간
+        try:
+            y1, m1 = int(m[1]), int(m[2])
+            y2 = int(m[4]) if m[4] else (y1 if int(m[5]) >= m1 else y1 + 1)
+            cands.append((m.start(), datetime.date(y2, int(m[5]), int(m[6]))))
         except ValueError:
             pass
     if base:
@@ -522,7 +532,7 @@ BAD_HOST = re.compile(r"alio\.go\.kr|alioplus|mofe\.go\.kr|youtube|facebook|inst
 
 def fill_deadlines(jobs):
     """상세 페이지(필요하면 첨부 PDF)를 열어 마감일이 비어 있으면 채우고, 공고 요약도 만든다."""
-    todo = [j for j in jobs if (j.get("dl_tried") != 5 or (not j.get("deadline") and j.get("dl_ver") != 2) or ("nst.re.kr" in j.get("url", "") and j.get("lk_ver") != 2)) and j.get("url")]
+    todo = [j for j in jobs if (j.get("dl_tried") != 5 or (not j.get("deadline") and j.get("dl_ver") != 3) or ("nst.re.kr" in j.get("url", "") and j.get("lk_ver") != 2)) and j.get("url")]
     todo.sort(key=lambda j: j["date"] or j["first_seen"], reverse=True)
     for j in todo:
         if _dl_budget2[0] <= 0:
@@ -598,7 +608,7 @@ def fill_deadlines(jobs):
             if info:
                 j["info"] = info
             j["dl_tried"] = 5
-            j["dl_ver"] = 2   # 마감일 패턴 개선 후 한 번 다시 시도했다는 표시
+            j["dl_ver"] = 3   # 마감일 패턴 개선 후 한 번 다시 시도했다는 표시
             j["lk_ver"] = 2   # 연구소 링크를 확인·보정했다는 표시
         except Exception:
             pass   # 접속 실패는 다음에 다시 시도
