@@ -435,6 +435,7 @@ $("syncOff").addEventListener("click", function(){
 });
 syncLabel(); if(syncCode) syncNow();
 fetch("jobs.json?"+Date.now()).then(function(r){return r.json()}).then(function(d){
+  d.jobs = d.jobs.filter(function(j){ return j && j.title && j.school; });
   d.jobs.forEach(function(j){ j.title = j.title.replace(/\s*\d{4}[.\-]\d{2}[.\-]\d{2}\s*\/\s*[^\/]+$/,"").replace(/^\[[^\]]*(연구|과학|진흥|기술)[^\]]*\]\s*/,"").replace(/^\(수정\)\s*/,"").trim(); });
   d.jobs.forEach(function(j){
     if(j.school.indexOf("충남대 문헌정보학과")===0){
