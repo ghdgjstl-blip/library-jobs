@@ -765,6 +765,14 @@ def main():
         t0 = re.sub(r"^(공지|채용|경력|신입|상시|새글)\s+", "", t0)
         t0 = re.sub(r"^(공지|채용|경력|신입|상시|새글)\s+", "", t0)
         t0 = re.sub(r"\s+상시$", "", t0)
+        t0 = re.sub(r"\s*#\S.*$", "", t0) if len(t0) > 70 else t0              # 본문 미리보기 뒤의 #태그 꼬리
+        if len(t0) > 70:                                                          # 본문 미리보기가 붙은 긴 제목은 '…채용 공고'까지만
+            m = re.match(r"(.{8,90}?(?:채용|모집|선발)(?:\s*(?:공고|안내|공지))?)(?=\W|$)", t0)
+            t0 = m.group(1) if m else t0[:70].rstrip() + "…"
+        if j.get("category") == "대학(행정직)" and (j.get("info") or {}).get("cert") == "사서자격증 필요":
+            j["category"] = "대학"                                                 # 사서자격증이 필요한 직원 공고는 사서 탭으로
+            if "사서" not in t0:
+                t0 += " · 사서자격증 필요"
         j["title"] = t0.strip() or j["title"]
     result = dedupe(live)
     for j in result:
