@@ -775,6 +775,13 @@ def main():
                 t0 += " · 사서자격증 필요"
         j["title"] = t0.strip() or j["title"]
     result = dedupe(live)
+    result = [j for j in result if j.get("title") and j.get("url")]            # 제목·주소가 없는 깨진 항목 제거
+    for j in result:
+        t0 = j["title"]
+        if len(t0) > 70:
+            t0 = re.sub(r"\s*#\S.*$", "", t0)
+            m = re.match(r"(.{8,90}?(?:채용|모집|선발)(?:\s*(?:공고|안내|공지))?)(?=\W|$)", t0)
+            j["title"] = m.group(1) if m else t0[:70].rstrip() + "…"
     for j in result:
         if j.get("link"):
             j["link"] = j["link"].replace("&amp;", "&")
