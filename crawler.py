@@ -786,6 +786,13 @@ def main():
         j["title"] = t0.strip() or j["title"]
     result = dedupe(live)
     result = [j for j in result if j.get("title") and j.get("url")]
+    _seen_u = set()
+    _tmp = []
+    for j in result:                                                            # 같은 링크가 두 번 들어간 경우 하나만 남긴다
+        if j["url"] in _seen_u:
+            continue
+        _seen_u.add(j["url"]); _tmp.append(j)
+    result = _tmp
     def _core(t):
         t = re.sub(r"\([^)]*\)|새글|채용|공고|안내|모집|공개|\s+", "", t)
         return t
