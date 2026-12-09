@@ -779,13 +779,20 @@ def main():
         if len(t0) > 70:                                                          # 본문 미리보기가 붙은 긴 제목은 '…채용 공고'까지만
             m = re.match(r"(.{8,90}?(?:채용|모집|선발)(?:\s*(?:공고|안내|공지))?)(?=\W|$)", t0)
             t0 = m.group(1) if m else t0[:70].rstrip() + "…"
-        if j.get("category") == "대학(행정직)" and (j.get("info") or {}).get("cert") == "사서자격증 필요":
+        if j.get("category") in ("대학(행정직)", "과기원", "정출연·연구소") and (j.get("info") or {}).get("cert") == "사서자격증 필요" and (j.get("info") or {}).get("type") != "인턴":
             j["category"] = "대학"                                                 # 사서자격증이 필요한 직원 공고는 사서 탭으로
             if "사서" not in t0:
                 t0 += " · 사서자격증 필요"
         j["title"] = t0.strip() or j["title"]
     result = dedupe(live)
-    result = [j for j in result if j.get("title") and j.get("url")]            # 제목·주소가 없는 깨진 항목 제거
+    result = [j for j in result if j.get("title") and j.get("url")]
+    def _core(t):
+        t = re.sub(r"\([^)]*\)|새글|채용|공고|안내|모집|공개|\s+", "", t)
+        return t
+    AGG = ("숙명여대 문헌정보학과", "충남대 문헌정보학과")
+    direct = [_core(j["title"]) for j in result if not j["school"].startswith(AGG)]
+    result = [j for j in result if not (j["school"].startswith(AGG) and len(_core(j["title"])) >= 8 and any(_core(j["title"]) in d or d in _core(j["title"]) for d in direct if len(d) >= 8))]   # 취업정보 모음 게시판의 중복 공고 제거
+            # 제목·주소가 없는 깨진 항목 제거
     for j in result:
         t0 = j["title"]
         if len(t0) > 70:
