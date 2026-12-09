@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -24,3 +25,8 @@ jobs:
           git commit -m "update jobs"
           git pull --rebase -X theirs
           git push
+      - name: keepalive
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow enable crawl.yml --repo "$GITHUB_REPOSITORY"
