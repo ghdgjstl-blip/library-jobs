@@ -107,6 +107,7 @@ def _fetch_locked(url, data, key, host):
 
 
 def find_date(text):
+    text = re.sub(r"\[?\s*20\d\d\s*[.\-/]\s*\d{1,2}\s*[.\-/]\s*\d{1,2}\s*\.?\s*(?:부|자)\s*\]?", " ", text)   # "[2027.1.1.부]" 임용일은 게시일이 아님
     m = re.search(r"(20\d{2})[.\-/](\d{1,2})[.\-/](\d{1,2})", text)
     return f"{m[1]}-{int(m[2]):02d}-{int(m[3]):02d}" if m else ""
 
@@ -430,7 +431,7 @@ DIS_MIX = re.compile(r"일반|비장애|병행|동시|포함|통합|(사서|사�
 
 def disabled_only(t):
     """장애인 제한경쟁(장애인만 지원 가능)이면 True. 일반과 함께 뽑으면 False."""
-    return "장애인" in t and not DIS_MIX.search(t)
+    return ("장애인" in t or re.search(r"\(장애\)|\[장애\]|장애\s*제한|장애\s*전형", t) is not None) and not DIS_MIX.search(t)
 
 
 DL_KEY = re.compile(r"(접수|모집|공고|지원|마감|원서|서류)[^~]{0,30}?~\s*(?:(20\d{2})\s*[.\-/년]\s*)?(\d{1,2})\s*[.\-/월]\s*(\d{1,2})")
@@ -446,6 +447,7 @@ DL_RANGE = re.compile(r"(20\d\d)\s*\.\s*(\d{1,2})\s*\.\s*(\d{1,2})\s*\.?\s*(?:\(
 def deadline_from_text(txt, posted):
     """공고 본문에서 접수 마감일(YYYY-MM-DD) 추출. 못 찾으면 빈 문자열."""
     txt = " ".join(txt.split())
+    txt = re.sub(r"\[?\s*20\d\d\s*\.\s*\d{1,2}\s*\.\s*\d{1,2}\s*\.?\s*(?:부|자)\s*\]?", " ", txt)   # "[2027.1.1.부]" 같은 임용일은 마감일이 아님
     try:
         base = datetime.date.fromisoformat(posted) if posted else None
     except ValueError:
