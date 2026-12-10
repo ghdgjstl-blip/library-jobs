@@ -1,19 +1,7 @@
-import asyncio,re
-from playwright.async_api import async_playwright
-async def main():
-    async with async_playwright() as pw:
-        b=await pw.chromium.launch();ctx=await b.new_context(user_agent="Mozilla/5.0",ignore_https_errors=True)
-        p=await ctx.new_page()
-        reqs=[]
-        p.on("response",lambda r: reqs.append((r.status,r.request.method,r.url)) if ("jobnotice" in r.url or "json" in r.url) else None)
-        for u in ["https://kins.recruiter.co.kr/app/jobnotice/list","https://kins.recruiter.co.kr/career/jobs"]:
-            try:
-                await p.goto(u,timeout=30000,wait_until="domcontentloaded")
-                try: await p.wait_for_load_state("networkidle",timeout=10000)
-                except: pass
-                t=await p.evaluate("document.body.innerText.slice(0,600)")
-                a=await p.evaluate("""()=>Array.from(document.querySelectorAll('a[href]')).map(a=>[(a.textContent||'').replace(/\\s+/g,' ').trim(),a.href]).filter(x=>x[0].length>6).slice(0,25)""")
-                print("==",u,p.url);print(t.replace("\n"," | "));[print(x) for x in a]
-            except Exception as e: print("ERR",u,str(e)[:100])
-        for r in reqs[:15]: print(r)
-asyncio.run(main())
+import requests,re,json
+H={"User-Agent":"Mozilla/5.0","X-Requested-With":"XMLHttpRequest","Referer":"https://kins.recruiter.co.kr/app/jobnotice/list"}
+r=requests.get("https://kins.recruiter.co.kr/app/jobnotice/list",headers=H,timeout=30)
+print("GET",r.status_code,len(r.text),"jobnoticeSn" in r.text, re.findall(r"jobnoticeSn=\d+",r.text)[:5])
+for d in [{}, {"pageIndex":"1"}, {"currentPage":"1","pageSize":"20"}]:
+    r=requests.post("https://kins.recruiter.co.kr/app/jobnotice/list.json",data=d,headers=H,timeout=30)
+    print("POST",d,r.status_code,len(r.text),r.text[:700].replace("\n"," "))
