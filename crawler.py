@@ -106,6 +106,23 @@ def _fetch_locked(url, data, key, host):
     return r.text
 
 
+def _bar(n, total, el, eta):
+    """진행률 게이지바. 윈도우에서는 로그로 가지 않고 검은 창(CON)에만 한 줄로 갱신해 보여준다."""
+    w = 30
+    fill = w * n // total
+    line = "\r[%s%s] %3d%%  %d/%d  경과 %d분 %02d초  남은 약 %d분   " % ("#" * fill, "-" * (w - fill), n * 100 // total, n, total, el // 60, el % 60, eta // 60 + 1)
+    try:
+        if os.name == "nt":
+            with open("CON", "w") as c:
+                c.write(line + ("\n" if n >= total else ""))
+                c.flush()
+        else:
+            sys.stderr.write(line + ("\n" if n >= total else ""))
+            sys.stderr.flush()
+    except Exception:
+        pass
+
+
 def find_date(text):
     text = re.sub(r"\[?\s*20\d\d\s*[.\-/]\s*\d{1,2}\s*[.\-/]\s*\d{1,2}\s*\.?\s*(?:부|자)\s*\]?", " ", text)   # "[2027.1.1.부]" 임용일은 게시일이 아님
     m = re.search(r"(20\d{2})[.\-/](\d{1,2})[.\-/](\d{1,2})", text)
@@ -763,7 +780,7 @@ def main():
             n = _prog["n"]
             el = time.time() - _prog["t0"]
             eta = el / n * (_total - n)
-            print("진행 %d/%d (%d%%) | 경과 %d분 %02d초 | 남은 예상 약 %d분 | %s" % (n, _total, n * 100 // _total, el // 60, el % 60, eta // 60 + 1, src["name"][:20]), flush=True)
+            _bar(n, _total, el, eta)
         return r
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
@@ -834,6 +851,23 @@ def main():
         j["title"] = t0.strip() or j["title"]
     result = dedupe(live)
     result = [j for j in result if j.get("title") and j.get("url")]
+    _STOP = set("공고 채용 공개채용 공개 모집 안내 신규 직원 인력 한국 차 년 년도 상반기 하반기".split())
+    def _tok(t):
+        return {w for w in re.findall(r"[가-힣A-Za-z]+|\d+", t) if w not in _STOP}
+    _keep = []
+    for j in result:
+        dup = False
+        if j.get("category") in ("정출연·연구소", "공기업") and j.get("deadline"):
+            ta = _tok(j["title"])
+            for k in _keep:
+                if k["school"] == j["school"] and k.get("deadline") == j["deadline"] and k.get("category") == j["category"]:
+                    tb = _tok(k["title"])
+                    if ta and tb and len(ta & tb) / min(len(ta), len(tb)) >= 0.75:
+                        dup = True
+                        break
+        if not dup:
+            _keep.append(j)
+    result = _keep
     _seen_u = set()
     _tmp = []
     for j in result:                                                            # 같은 링크가 두 번 들어간 경우 하나만 남긴다
