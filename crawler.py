@@ -333,6 +333,8 @@ def crawl_recruiter(src):
         t = (r.get("jobnoticeName") or "").strip()
         if not t or disabled_only(t) or re.search(r"입찰|합격|발표|결과", t):
             continue
+        if src.get("filter", True) and (IRR.search(t) or (RES.search(t) and not ADM.search(t)) or not (ADM.search(t) or GEN.search(t))):
+            continue                                                  # 연구직·시설직 등은 빼고 행정/직원/계약직/인턴만
         items.append({"school": src["name"], "category": src.get("category", "정출연·연구소"), "title": t, "region": src.get("region", ""),
                       "url": "%s/app/jobnotice/view?systemKindCode=%s&jobnoticeSn=%s" % (base, r.get("systemKindCode") or "MRS2", r["jobnoticeSn"]),
                       "date": fd((r.get("applyStartDate") or {}).get("time")), "reason": "직접",

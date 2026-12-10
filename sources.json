@@ -1828,5 +1828,165 @@
   "urls": [
    "https://kinac.recruiter.co.kr"
   ]
+ },
+ {
+  "name": "극지연구소",
+  "mode": "recruiter",
+  "category": "정출연·연구소",
+  "urls": [
+   "https://kopri.recruiter.co.kr"
+  ]
+ },
+ {
+  "name": "한국식품연구원",
+  "mode": "recruiter",
+  "category": "정출연·연구소",
+  "urls": [
+   "https://kfri.recruiter.co.kr"
+  ]
+ },
+ {
+  "name": "정보통신정책연구원",
+  "mode": "recruiter",
+  "category": "정출연·연구소",
+  "urls": [
+   "https://kisdi.recruiter.co.kr"
+  ]
+ },
+ {
+  "name": "과학기술정책연구원",
+  "mode": "recruiter",
+  "category": "정출연·연구소",
+  "urls": [
+   "https://stepi.recruiter.co.kr"
+  ]
+ },
+ {
+  "name": "한국교육과정평가원",
+  "mode": "recruiter",
+  "category": "정출연·연구소",
+  "urls": [
+   "https://kice.recruiter.co.kr"
+  ]
+ },
+ {
+  "name": "대외경제정책연구원",
+  "mode": "recruiter",
+  "category": "정출연·연구소",
+  "urls": [
+   "https://kiep.recruiter.co.kr"
+  ]
+ },
+ {
+  "name": "한국농촌경제연구원",
+  "mode": "recruiter",
+  "category": "정출연·연구소",
+  "urls": [
+   "https://krei.recruiter.co.kr"
+  ]
+ },
+ {
+  "name": "한국조세재정연구원",
+  "mode": "recruiter",
+  "category": "정출연·연구소",
+  "urls": [
+   "https://kipf.recruiter.co.kr"
+  ]
+ },
+ {
+  "name": "기초과학연구원",
+  "mode": "recruiter",
+  "category": "정출연·연구소",
+  "urls": [
+   "https://ibs.recruiter.co.kr"
+  ]
+ },
+ {
+  "name": "한국개발연구원",
+  "mode": "recruiter",
+  "category": "정출연·연구소",
+  "urls": [
+   "https://kdi.recruiter.co.kr"
+  ]
+ },
+ {
+  "name": "한국노동연구원",
+  "mode": "recruiter",
+  "category": "정출연·연구소",
+  "urls": [
+   "https://kli.recruiter.co.kr"
+  ]
+ },
+ {
+  "name": "한국보건사회연구원",
+  "mode": "recruiter",
+  "category": "정출연·연구소",
+  "urls": [
+   "https://kihasa.recruiter.co.kr"
+  ]
+ },
+ {
+  "name": "한국여성정책연구원",
+  "mode": "recruiter",
+  "category": "정출연·연구소",
+  "urls": [
+   "https://kwdi.recruiter.co.kr"
+  ]
+ },
+ {
+  "name": "한국청소년정책연구원",
+  "mode": "recruiter",
+  "category": "정출연·연구소",
+  "urls": [
+   "https://nypi.recruiter.co.kr"
+  ]
+ },
+ {
+  "name": "산업연구원",
+  "mode": "recruiter",
+  "category": "정출연·연구소",
+  "urls": [
+   "https://kiet.recruiter.co.kr"
+  ]
+ },
+ {
+  "name": "한국교육개발원",
+  "mode": "recruiter",
+  "category": "정출연·연구소",
+  "urls": [
+   "https://kedi.recruiter.co.kr"
+  ]
+ },
+ {
+  "name": "한국문화관광연구원",
+  "mode": "recruiter",
+  "category": "정출연·연구소",
+  "urls": [
+   "https://kcti.recruiter.co.kr"
+  ]
+ },
+ {
+  "name": "에너지경제연구원",
+  "mode": "recruiter",
+  "category": "정출연·연구소",
+  "urls": [
+   "https://keei.recruiter.co.kr"
+  ]
+ },
+ {
+  "name": "한국해양수산개발원",
+  "mode": "recruiter",
+  "category": "정출연·연구소",
+  "urls": [
+   "https://kmi.recruiter.co.kr"
+  ]
+ },
+ {
+  "name": "한국뇌연구원",
+  "mode": "recruiter",
+  "category": "정출연·연구소",
+  "urls": [
+   "https://kbri.recruiter.co.kr"
+  ]
  }
 ]
