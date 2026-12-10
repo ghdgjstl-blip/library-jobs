@@ -319,6 +319,27 @@ def crawl_cau(src):
     return items
 
 
+def crawl_recruiter(src):
+    """recruiter.co.kr 계열 공공기관 채용사이트(list.json): 접수중 공고만, 장애인 제한경쟁·입찰은 제외."""
+    items = []
+    base = src["urls"][0].rstrip("/")
+    txt = fetch(base + "/app/jobnotice/list.json", {"currentPage": "1", "pageSize": "30"})
+    rows = json.loads(txt).get("list", [])
+    kst = datetime.timezone(datetime.timedelta(hours=9))
+    fd = lambda ms: datetime.datetime.fromtimestamp(ms / 1000, kst).date().isoformat() if ms else ""
+    for r in rows:
+        if r.get("receiptState") != "접수중":
+            continue
+        t = (r.get("jobnoticeName") or "").strip()
+        if not t or disabled_only(t) or re.search(r"입찰|합격|발표|결과", t):
+            continue
+        items.append({"school": src["name"], "category": src.get("category", "정출연·연구소"), "title": t, "region": src.get("region", ""),
+                      "url": "%s/app/jobnotice/view?systemKindCode=%s&jobnoticeSn=%s" % (base, r.get("systemKindCode") or "MRS2", r["jobnoticeSn"]),
+                      "date": fd((r.get("applyStartDate") or {}).get("time")), "reason": "직접",
+                      "deadline": fd((r.get("applyEndDate") or {}).get("time"))})
+    return items
+
+
 def crawl_ku(src):
     """고려대 채용시스템(gmsportal): 진행중 공고를 JSON으로 받아 사서직/행정직으로 나눈다."""
     items = []
@@ -711,7 +732,7 @@ def main():
         if not src.get("urls"):
             return [], f"{src['name']}: URL 미설정"
         try:
-            found = crawl_cau(src) if src.get("mode") == "cau" else crawl_hongik(src) if src.get("mode") == "hongik" else crawl_ku(src) if src.get("mode") == "korea_univ" else crawl_nationwide(src) if src.get("mode") == "nationwide" else crawl(src, old)
+            found = crawl_recruiter(src) if src.get("mode") == "recruiter" else crawl_cau(src) if src.get("mode") == "cau" else crawl_hongik(src) if src.get("mode") == "hongik" else crawl_ku(src) if src.get("mode") == "korea_univ" else crawl_nationwide(src) if src.get("mode") == "nationwide" else crawl(src, old)
             err = ""
             if src.get("warn_empty") and not found:
                 html = fetch(src["urls"][0])

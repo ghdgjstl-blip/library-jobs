@@ -1810,5 +1810,23 @@
   "staff_any": "전임직원\\s*채용공고",
   "href_must": "/node/",
   "junior": false
+ },
+ {
+  "name": "한국원자력안전기술원",
+  "mode": "recruiter",
+  "category": "정출연·연구소",
+  "region": "대전",
+  "urls": [
+   "https://kins.recruiter.co.kr"
+  ]
+ },
+ {
+  "name": "한국원자력통제기술원",
+  "mode": "recruiter",
+  "category": "정출연·연구소",
+  "region": "대전",
+  "urls": [
+   "https://kinac.recruiter.co.kr"
+  ]
  }
 ]
