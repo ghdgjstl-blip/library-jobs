@@ -232,7 +232,7 @@ def crawl(src, old):
                     except Exception:
                         pass
             staff_cat = ""
-            if not reason and src.get("staff") and (STAFF_REG.search(title) or (src.get("staff_any") and re.search(src["staff_any"], title))) and (not STAFF_NO.search(title) or (src.get("staff_ok") and re.search(src["staff_ok"], title))) and not (src.get("exclude") and re.search(src["exclude"], title)):
+            if not reason and src.get("staff") and (STAFF_REG.search(title) or (src.get("staff_any") and re.search(src["staff_any"], title))) and (not STAFF_NO.search(title) or (src.get("staff_ok") and re.search(src["staff_ok"], title))) and not (src.get("exclude") and re.search(src["exclude"], title) and not re.search(r"행정|사무|경영지원|지원직", title)):
                 reason, staff_cat = "행정", src.get("staff_cat", "대학(행정직)")   # 사서가 아닌 정규직 교직원(행정직) 공고
             if src.get("junior") and "조교" in title:
                 continue   # 전문대(폴리텍 포함)의 조교 공고는 제외, 4년제는 유지
