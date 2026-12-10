@@ -202,6 +202,8 @@ def crawl(src, old):
                 continue
             seen_rows.add(id(row))
             src["_cand"] += 1
+            if re.match(r"^\W*(?:접수\s*)?(?:마감|종료)", title) or (src.get("top") and src["_cand"] > src["top"] * len(src["urls"])):
+                continue   # 이미 마감된 글, 또는 최신 N건 이후의 지난 공고
 
             if src.get("title_from_row") and row is not None and row.name == "tr":
                 cells = [c.get_text(" ", strip=True) for c in row.find_all("td")]
