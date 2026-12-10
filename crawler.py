@@ -10,6 +10,10 @@ from urllib.parse import urljoin, urlparse
 import os, requests
 from bs4 import BeautifulSoup
 import urllib3
+try:
+    sys.stdout.reconfigure(errors="replace")   # 윈도우 창에서 특수문자 때문에 멈추지 않게
+except Exception:
+    pass
 urllib3.disable_warnings()
 
 VERSION = 3
@@ -719,6 +723,21 @@ def main():
             return found, err
         except Exception as e:
             return [], f"{src['name']}: {str(e)[:160]}"
+
+    _prog = {"n": 0, "t0": time.time()}
+    _plock = threading.Lock()
+    _total = len(sources)
+    _run_src = run_src
+
+    def run_src(src):                                                     # 진행률 표시(PC 창에서 확인용)
+        r = _run_src(src)
+        with _plock:
+            _prog["n"] += 1
+            n = _prog["n"]
+            el = time.time() - _prog["t0"]
+            eta = el / n * (_total - n)
+            print("진행 %d/%d (%d%%) | 경과 %d분 %02d초 | 남은 예상 약 %d분 | %s" % (n, _total, n * 100 // _total, el // 60, el % 60, eta // 60 + 1, src["name"][:20]), flush=True)
+        return r
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
         results = list(ex.map(run_src, sources))   # 순서는 sources.json 순서 그대로 유지
