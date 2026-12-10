@@ -136,7 +136,7 @@
   "mode": "nationwide",
   "category": "정출연·연구소",
   "selector": "a[href*='informationRecruitDtl']",
-  "org_pat": "연구원|연구소|연구회|연구재단|과학기술|연구개발|연구기관",
+  "org_pat": "연구원|연구소|연구회|연구재단|과학기술|연구개발|연구기관|기술원|과학원|기술정보|원자력|핵융합|천문|지질|항공우주|표준과학|한의학|생명공학|에너지기술|철도기술|건설기술|해양과학|극지|우주|안전기술|통제기술|정보원|연구센터",
   "urls": [
    {
     "url": "https://www.alioplus.go.kr/news/recruitList.do",
@@ -316,6 +316,206 @@
      "searchStDt": "",
      "searchEndDt": "",
      "searchCont": "연구재단"
+    }
+   },
+   {
+    "url": "https://www.alioplus.go.kr/news/recruitList.do",
+    "data": {
+     "idx": "",
+     "pageNo": "1",
+     "searchStDt": "",
+     "searchEndDt": "",
+     "searchCont": "기술원"
+    }
+   },
+   {
+    "url": "https://www.alioplus.go.kr/news/recruitList.do",
+    "data": {
+     "idx": "",
+     "pageNo": "2",
+     "searchStDt": "",
+     "searchEndDt": "",
+     "searchCont": "기술원"
+    }
+   },
+   {
+    "url": "https://www.alioplus.go.kr/news/recruitList.do",
+    "data": {
+     "idx": "",
+     "pageNo": "1",
+     "searchStDt": "",
+     "searchEndDt": "",
+     "searchCont": "원자력"
+    }
+   },
+   {
+    "url": "https://www.alioplus.go.kr/news/recruitList.do",
+    "data": {
+     "idx": "",
+     "pageNo": "2",
+     "searchStDt": "",
+     "searchEndDt": "",
+     "searchCont": "원자력"
+    }
+   },
+   {
+    "url": "https://www.alioplus.go.kr/news/recruitList.do",
+    "data": {
+     "idx": "",
+     "pageNo": "1",
+     "searchStDt": "",
+     "searchEndDt": "",
+     "searchCont": "과학원"
+    }
+   },
+   {
+    "url": "https://www.alioplus.go.kr/news/recruitList.do",
+    "data": {
+     "idx": "",
+     "pageNo": "2",
+     "searchStDt": "",
+     "searchEndDt": "",
+     "searchCont": "과학원"
+    }
+   },
+   {
+    "url": "https://www.alioplus.go.kr/news/recruitList.do",
+    "data": {
+     "idx": "",
+     "pageNo": "1",
+     "searchStDt": "",
+     "searchEndDt": "",
+     "searchCont": "정보원"
+    }
+   },
+   {
+    "url": "https://www.alioplus.go.kr/news/recruitList.do",
+    "data": {
+     "idx": "",
+     "pageNo": "2",
+     "searchStDt": "",
+     "searchEndDt": "",
+     "searchCont": "정보원"
+    }
+   },
+   {
+    "url": "https://www.alioplus.go.kr/news/recruitList.do",
+    "data": {
+     "idx": "",
+     "pageNo": "1",
+     "searchStDt": "",
+     "searchEndDt": "",
+     "searchCont": "기술연구"
+    }
+   },
+   {
+    "url": "https://www.alioplus.go.kr/news/recruitList.do",
+    "data": {
+     "idx": "",
+     "pageNo": "2",
+     "searchStDt": "",
+     "searchEndDt": "",
+     "searchCont": "기술연구"
+    }
+   },
+   {
+    "url": "https://www.alioplus.go.kr/news/recruitList.do",
+    "data": {
+     "idx": "",
+     "pageNo": "1",
+     "searchStDt": "",
+     "searchEndDt": "",
+     "searchCont": "핵융합"
+    }
+   },
+   {
+    "url": "https://www.alioplus.go.kr/news/recruitList.do",
+    "data": {
+     "idx": "",
+     "pageNo": "2",
+     "searchStDt": "",
+     "searchEndDt": "",
+     "searchCont": "핵융합"
+    }
+   },
+   {
+    "url": "https://www.alioplus.go.kr/news/recruitList.do",
+    "data": {
+     "idx": "",
+     "pageNo": "1",
+     "searchStDt": "",
+     "searchEndDt": "",
+     "searchCont": "한국기초"
+    }
+   },
+   {
+    "url": "https://www.alioplus.go.kr/news/recruitList.do",
+    "data": {
+     "idx": "",
+     "pageNo": "2",
+     "searchStDt": "",
+     "searchEndDt": "",
+     "searchCont": "한국기초"
+    }
+   },
+   {
+    "url": "https://www.alioplus.go.kr/news/recruitList.do",
+    "data": {
+     "idx": "",
+     "pageNo": "1",
+     "searchStDt": "",
+     "searchEndDt": "",
+     "searchCont": "항공우주"
+    }
+   },
+   {
+    "url": "https://www.alioplus.go.kr/news/recruitList.do",
+    "data": {
+     "idx": "",
+     "pageNo": "2",
+     "searchStDt": "",
+     "searchEndDt": "",
+     "searchCont": "항공우주"
+    }
+   },
+   {
+    "url": "https://www.alioplus.go.kr/news/recruitList.do",
+    "data": {
+     "idx": "",
+     "pageNo": "1",
+     "searchStDt": "",
+     "searchEndDt": "",
+     "searchCont": "천문"
+    }
+   },
+   {
+    "url": "https://www.alioplus.go.kr/news/recruitList.do",
+    "data": {
+     "idx": "",
+     "pageNo": "2",
+     "searchStDt": "",
+     "searchEndDt": "",
+     "searchCont": "천문"
+    }
+   },
+   {
+    "url": "https://www.alioplus.go.kr/news/recruitList.do",
+    "data": {
+     "idx": "",
+     "pageNo": "1",
+     "searchStDt": "",
+     "searchEndDt": "",
+     "searchCont": "지질"
+    }
+   },
+   {
+    "url": "https://www.alioplus.go.kr/news/recruitList.do",
+    "data": {
+     "idx": "",
+     "pageNo": "2",
+     "searchStDt": "",
+     "searchEndDt": "",
+     "searchCont": "지질"
     }
    }
   ],
