@@ -752,6 +752,8 @@ def main():
             if j["deadline"] < today:
                 return False   # 마감일이 지난 공고는 숨김
             return (now.date() - datetime.date.fromisoformat(d)).days <= 90
+        if j["school"].startswith(("충남대 문헌정보학과", "숙명여대 문헌정보학과")):
+            return (now.date() - datetime.date.fromisoformat(d)).days <= 10   # 사서 공고 모음 게시판은 마감일이 없는 글이 많아 열흘만 보여줌
         return (now.date() - datetime.date.fromisoformat(d)).days <= 21   # 마감일을 모르면 3주 지난 공고는 숨김
     live = [j for j in mark_closed(jobs) if fresh(j) and not disabled_only(j["title"]) and not re.search(r"지킴이|전문경력", j["title"])]
     fill_deadlines(live)
