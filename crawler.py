@@ -480,7 +480,7 @@ def crawl_nationwide(src):
                                         h3 = h3.replace("&amp;", "&")
                                         if re.search(r"\.(ac|go|or)\.kr/.{4,}", h3) and "ftc.go.kr" not in h3 and "saramin" not in h3:
                                             also_u.append(h2)
-                                            full_url = h3
+                                            full_url = LINK_FIX.get(re.search(r"https?://([^/]+)", h3)[1], h3)
                                             break
                                 except Exception:
                                     pass
@@ -688,6 +688,8 @@ def fill_deadlines(jobs):
             pass   # 접속 실패는 다음에 다시 시도
 
 
+# 학교 채용시스템(지원 화면) 주소 → 공고를 볼 수 있는 학교 채용공고 게시판
+LINK_FIX = {"paims.ajou.ac.kr": "https://www.ajou.ac.kr/kr/guide/recruit.do"}
 ORG_STRIP = re.compile(r"\(주\)|㈜|\s|한국|학교")
 
 
