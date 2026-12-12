@@ -30,3 +30,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow enable crawl.yml --repo "$GITHUB_REPOSITORY"
+      - name: supabase-ping
+        continue-on-error: true
+        run: |
+          curl -sS -m 30 -o /dev/null -w "supabase %{http_code}\n" \
+            -H "apikey: sb_publishable_oIxTsPSCsoDmUM6jjiQTtw_avZkHxF7" \
+            "https://mfqdddgsthbpotjrruen.supabase.co/rest/v1/guestbook?select=id&limit=1"
