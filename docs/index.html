@@ -93,6 +93,7 @@ details.err div{margin-top:8px;line-height:1.6;word-break:break-all}
 footer{padding:20px 0 60px;font-size:12px;color:var(--mut)}
 @media (max-width:520px){h1{font-size:22px}.title{font-size:15px}}
 .gb2{right:80px;cursor:pointer;font-family:inherit}
+.gb3{right:196px;cursor:pointer;font-family:inherit}
 
 .bar{position:static;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:0;background:none;padding:0}
 .seg{margin-bottom:0}
@@ -111,6 +112,12 @@ footer{padding:20px 0 60px;font-size:12px;color:var(--mut)}
 .qrow .chip{padding:5px 11px;font-size:13px}
 .qrow .chip.zero:not(.on){display:none}
 @media (max-width:700px){.qrow{display:flex}.fpanel .row:has(#chips),.fpanel .row:has(#rchips){display:none}}
+@media (max-width:700px){
+  .bar{position:static}
+  .bar,.sbar{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .sbar{background:var(--bg)}
+  html{overscroll-behavior-y:none}
+}
 .qsep{flex:none;width:1px;height:20px;background:var(--bd);margin:0 3px}
 .srow .search{flex:1;min-width:0}
 #fbtn{display:none;flex:none;align-items:center;gap:6px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;padding:0 14px;height:44px;font-size:14px;font-weight:600;font-family:inherit;cursor:pointer}
@@ -198,6 +205,7 @@ footer{padding:20px 0 60px;font-size:12px;color:var(--mut)}
   <header>
     <a class="gb" href="guestbook.html">방명록</a>
     <button class="gb gb2" id="syncBtn" type="button">☁ 동기화</button>
+    <button class="gb gb3" id="appBtn" type="button">📱 앱 설치</button>
     <div class="eyebrow">LIBRARY &amp; RESEARCH JOBS</div>
     <h1>전국 사서·연구기관 채용공고</h1>
     <p class="lead">대학 도서관, 공공도서관, 공기업, 정출연 연구소의 공고를 하루 두 번 모아 보여줍니다.</p>
@@ -242,6 +250,11 @@ footer{padding:20px 0 60px;font-size:12px;color:var(--mut)}
 </div>
 <div id="dModal" class="modal" hidden><div class="mbox" id="dBox"></div></div>
 <div id="toast" class="toast" hidden></div>
+<div id="appModal" class="modal" hidden><div class="mbox">
+  <h2>📱 폰에 앱으로 설치</h2>
+  <div id="appBody" style="font-size:14px;line-height:1.7"></div>
+  <div style="margin-top:14px;text-align:right"><button type="button" id="appClose" class="qp">닫기</button></div>
+</div></div>
 <div id="syncModal" class="modal" hidden>
   <div class="mbox">
     <h2>기기 간 동기화</h2>
@@ -598,6 +611,27 @@ function statsView(){
    +(bySch.length?'<div class="stat-sec"><h3>공고가 여러 건인 기관</h3>'+bars(bySch)+'</div>':'')
    +'<p class="stat-note">마감된 공고 '+fin+'건은 제외한 수치입니다. 수집 기간이 짧아 월별·계절별 추이는 아직 의미가 없고, 데이터가 쌓이면 추가할 수 있습니다.</p>';
 }
+(function(){
+var btn=document.getElementById("appBtn"),md=document.getElementById("appModal"),bd=document.getElementById("appBody"),dp=null;
+if(!btn)return;
+if(window.matchMedia&&matchMedia("(display-mode: standalone)").matches||navigator.standalone){btn.hidden=true;return}
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e});
+window.addEventListener("appinstalled",function(){btn.hidden=true});
+function show(h){bd.innerHTML=h;md.hidden=false}
+btn.addEventListener("click",function(){
+  var ua=navigator.userAgent||"";
+  if(dp){dp.prompt();dp.userChoice.finally(function(){dp=null});return}
+  if(/iPhone|iPad|iPod/.test(ua)){
+    show("<b>아이폰(Safari)</b><br>1. 아래쪽 <b>공유 버튼(□↑)</b>을 누르세요.<br>2. <b>홈 화면에 추가</b>를 누르세요.<br>3. 오른쪽 위 <b>추가</b>를 누르면 앱 아이콘이 생겨요.<br><small>※ 크롬·네이버 앱이 아니라 Safari로 열어야 합니다.</small>");
+  }else if(/Android/.test(ua)){
+    show("<b>안드로이드(Chrome)</b><br>1. 오른쪽 위 <b>⋮ 메뉴</b>를 누르세요.<br>2. <b>홈 화면에 추가</b> 또는 <b>앱 설치</b>를 누르세요.<br><small>※ 삼성 인터넷은 메뉴(≡) → 현재 페이지 추가 → 홈 화면</small>");
+  }else{
+    show("컴퓨터에서는 주소창 오른쪽의 <b>설치 아이콘(⊕)</b>을 누르면 앱처럼 설치돼요.<br>폰에서는 이 주소를 열어 <b>홈 화면에 추가</b>하세요.");
+  }
+});
+document.getElementById("appClose").addEventListener("click",function(){md.hidden=true});
+md.addEventListener("click",function(e){if(e.target===md)md.hidden=true});
+})();
 </script>
 </body>
 </html>
