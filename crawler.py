@@ -466,11 +466,10 @@ def crawl_nationwide(src):
             if isinstance(u, dict) and u.get("json_list"):
                 # 모음 게시판 글 본문에 적힌 원문(사람인 등) 링크가 있으면 그쪽을 대표 링크로
                 try:
-                    hs = BeautifulSoup(fetch(full_url), "html.parser")
-                    for aa in hs.find_all("a", href=True):
-                        h2 = aa["href"].replace("&amp;", "&")
-                        if h2.startswith("http") and re.search(r"saramin\.co\.kr/.*rec_idx|jobkorea\.co\.kr/Recruit|incruit\.com/.*job|work\.go\.kr|recruiter\.co\.kr|alio\.go\.kr", h2) \
-                                and "konkuk.ac.kr" not in h2 and "kku.ac.kr" not in h2:
+                    raw = fetch(full_url)
+                    for h2 in re.findall(r'https?://[^"\'\s<>]+', raw):
+                        h2 = h2.replace("&amp;", "&")
+                        if re.search(r"saramin\.co\.kr/.*rec_idx|jobkorea\.co\.kr/Recruit|incruit\.com/.*job|work\.go\.kr|recruiter\.co\.kr|alio\.go\.kr", h2):
                             also_u, full_url = [full_url], h2
                             if "saramin.co.kr" in h2:
                                 # 사람인 공고 페이지에 적힌 학교 채용 페이지(경로가 있는 것만)가 있으면 그쪽으로
