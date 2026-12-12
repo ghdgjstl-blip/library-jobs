@@ -98,6 +98,13 @@ footer{padding:20px 0 60px;font-size:12px;color:var(--mut)}
 .seg{margin-bottom:0}
 .sbar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--bd);padding:10px 0}
 .srow{display:flex;gap:8px;align-items:center}
+.qbar{display:flex;gap:7px;align-items:center;overflow-x:auto;padding:9px 0 1px;scrollbar-width:none}
+.qbar::-webkit-scrollbar{display:none}
+.qp{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:7px 14px;border-radius:99px;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;font-family:inherit}
+.qp em{font-style:normal;margin-left:5px;font-size:12px;opacity:.65;font-variant-numeric:tabular-nums}
+.qp.on{background:var(--ac);border-color:var(--ac);color:var(--bg)}
+.qp.on em{opacity:.85}
+.qsep{flex:none;width:1px;height:20px;background:var(--bd);margin:0 3px}
 .srow .search{flex:1;min-width:0}
 #fbtn{display:none;flex:none;align-items:center;gap:6px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;padding:0 14px;height:44px;font-size:14px;font-weight:600;font-family:inherit;cursor:pointer}
 #fbtn i{font-style:normal;font-size:11px;font-weight:800;background:var(--ac);color:var(--bg);border-radius:99px;min-width:18px;height:18px;line-height:18px;text-align:center;display:none}
@@ -201,7 +208,9 @@ footer{padding:20px 0 60px;font-size:12px;color:var(--mut)}
     <button id="qx" aria-label="지우기">×</button>
   </div>
   <button id="fbtn" type="button" aria-expanded="false">필터<i id="fcnt"></i></button>
-</div></div></div>
+</div>
+  <div class="qbar" id="qbar"></div>
+</div></div>
 <div class="wrap fpanel" id="fpanel">
   <div class="row" id="prow"><span class="lab">저장한 필터</span><div class="chips" id="pchips"></div></div>
   <div class="row" id="strow" hidden><span class="lab">상태</span><div class="chips" id="stchips"></div></div>
@@ -210,7 +219,6 @@ footer{padding:20px 0 60px;font-size:12px;color:var(--mut)}
   <div class="opts">
     <label>정렬 <select id="sort"><option value="latest">최신순</option><option value="deadline">마감 임박순</option></select></label>
     <label><input type="checkbox" id="onlyNew"> 최근 3일 새 공고만</label>
-    <label><input type="checkbox" id="onlyReg"> 정규직만 보기</label>
     <label><input type="checkbox" id="showEnded"> 마감된 공고 포함</label>
     <label><input type="checkbox" id="showHidden"> 관심 없음 포함</label>
   </div>
@@ -237,7 +245,7 @@ footer{padding:20px 0 60px;font-size:12px;color:var(--mut)}
   </div>
 </div>
 <script>
-var sel = "전체", selR = "전체", q = "", onlyNew = false, onlyReg = false, showEnded = false, sortBy = "latest", view = "all", stSel = "";
+var sel = "전체", selR = "전체", q = "", onlyNew = false, typeSel = "", showEnded = false, sortBy = "latest", view = "all", stSel = "";
 var data = {jobs: [], errors: []}, marks = {};
 var ORDER = ["대학", "대학(행정직)", "과기원", "국공립·공공", "공기업", "공기업·연구소", "정출연·연구소", "사서잡"];
 var CCOLOR = {"대학":"var(--c-univ)","대학(행정직)":"#7c6bd6","과기원":"#0d9488","공기업":"var(--c-corp)","국공립·공공":"var(--c-pub)","공기업·연구소":"var(--c-corp)","정출연·연구소":"var(--c-inst)","사서잡":"var(--c-job)"};
@@ -341,7 +349,7 @@ function match(j, ignore){
   if(m.h && !showHidden) return false;
   if(!showEnded && ended(j) && !m.s && !m.st) return false;
   return (ignore==="cat"||sel==="전체"||cat(j)===sel) && (ignore==="reg"||selR==="전체"||j.region===selR)
-    && (!ql || (j.school+" "+j.title).toLowerCase().indexOf(ql)>=0) && (!onlyNew || isNew(j)) && (!onlyReg || isReg(j));
+    && (!ql || (j.school+" "+j.title).toLowerCase().indexOf(ql)>=0) && (!onlyNew || isNew(j)) && (ignore==="type"||!typeSel||tcat(j)===typeSel);
 }
 function chip(attr, label, n, on){
   return '<button class="chip'+(on?' on':'')+(n===0&&!on?' zero':'')+'" '+attr+'="'+esc(label)+'">'+esc(cl(label))+'<em>'+n+'</em></button>';
@@ -356,11 +364,32 @@ function sorted(rows){
   }
   return r;
 }
+function tcat(j){
+  var i = j.info || {}, t = (i.type||"") + " " + (j.title||"");
+  if(isReg(j)) return "reg";
+  if(/인턴/.test(t)) return "intern";
+  if(/계약|기간제|전담|임기제|시간제|위촉|별정|무기|공무직|파견/.test(t)) return "con";
+  return "etc";
+}
+var QT = [["","전체"],["reg","정규직"],["con","계약·기간제"],["intern","인턴"]];
+function renderQ(){
+  var el = $("qbar"); if(!el) return;
+  var h = QT.map(function(x){
+    var n = data.jobs.filter(function(j){ return match(j,"type") && (!x[0] || tcat(j)===x[0]); }).length;
+    return '<button type="button" class="qp'+(typeSel===x[0]?' on':'')+'" data-t="'+x[0]+'">'+x[1]+'<em>'+n+'</em></button>';
+  }).join("");
+  h += '<span class="qsep"></span>'
+    + '<button type="button" class="qp'+(onlyNew?' on':'')+'" data-q="new">🆕 새 공고</button>'
+    + '<button type="button" class="qp'+(sortBy==="deadline"?' on':'')+'" data-q="dl">⏰ 마감 임박순</button>';
+  el.innerHTML = h;
+}
 function isReg(j){
   var i = j.info || {}, t = j.title || "";
   if(i.type) return i.type === "정규직";
   return /정규직|일반직|사무직원|행정직원/.test(t) && !/계약|기간제|인턴|시간제|임기제|위촉|파견|무기/.test(t);
 }
+var _render0 = render;
+render = function(){ _render0(); renderQ(); };
 var lastRows = [];
 function exportXl(){
   var H=["구분","기관","제목","지역","게시일","마감일","링크"];
@@ -426,8 +455,13 @@ $("list").addEventListener("change", function(e){
 });
 $("q").addEventListener("input", function(e){q=e.target.value; render();});
 $("qx").addEventListener("click", function(){q=""; $("q").value=""; render(); $("q").focus();});
+document.addEventListener("click", function(e){
+  var b = e.target.closest && e.target.closest("#qbar .qp"); if(!b) return;
+  if(b.hasAttribute("data-t")){ typeSel = b.getAttribute("data-t"); render(); return; }
+  if(b.getAttribute("data-q")==="new"){ onlyNew = !onlyNew; $("onlyNew").checked = onlyNew; render(); return; }
+  if(b.getAttribute("data-q")==="dl"){ sortBy = sortBy==="deadline" ? "latest" : "deadline"; $("sort").value = sortBy; render(); }
+});
 $("onlyNew").addEventListener("change", function(e){onlyNew=e.target.checked; render();});
-$("onlyReg").addEventListener("change", function(e){onlyReg=e.target.checked; render();});
 $("showEnded").addEventListener("change", function(e){showEnded=e.target.checked; render();});
 $("sort").addEventListener("change", function(e){sortBy=e.target.value; render();});
 function syncOpen(){ $("syncIn").value = syncCode; $("syncOff").hidden = !syncCode; syncMsg(syncCode ? "연결되어 있어요." : ""); $("syncModal").hidden = false; }
@@ -476,12 +510,12 @@ fetch("jobs.json?"+Date.now()).then(function(r){return r.json()}).then(function(
 }).catch(function(){$("list").innerHTML='<div class="empty">공고 데이터를 불러오지 못했습니다.<br>잠시 후 새로고침해 주세요.</div>'});
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
 (function(){var fb=document.getElementById("fbtn"),fp=document.getElementById("fpanel");if(!fb||!fp)return;
-function cnt(){var n=0;fp.querySelectorAll(".chip.on").forEach(function(c){if(!/^전체/.test(c.textContent.trim()))n++});if(document.getElementById("onlyNew").checked)n++;if(document.getElementById("onlyReg").checked)n++;if(document.getElementById("showEnded").checked)n++;if(document.getElementById("showHidden").checked)n++;if(document.getElementById("sort").value!=="latest")n++;document.getElementById("fcnt").textContent=n;fb.classList.toggle("has",n>0)}
+function cnt(){var n=0;fp.querySelectorAll(".chip.on").forEach(function(c){if(!/^전체/.test(c.textContent.trim()))n++});if(document.getElementById("onlyNew").checked)n++;if(typeSel)n++;if(document.getElementById("showEnded").checked)n++;if(document.getElementById("showHidden").checked)n++;if(document.getElementById("sort").value!=="latest")n++;document.getElementById("fcnt").textContent=n;fb.classList.toggle("has",n>0)}
 fb.addEventListener("click",function(){var o=fp.classList.toggle("open");fb.setAttribute("aria-expanded",o)});
 fp.addEventListener("click",function(){setTimeout(cnt,60)});fp.addEventListener("change",function(){setTimeout(cnt,60)});setTimeout(cnt,800);setInterval(cnt,2000)})();
 (function(){var fp=document.getElementById("fpanel"),fb=document.getElementById("fbtn"),dn=document.getElementById("fdone"),rs=document.getElementById("freset");if(!fp||!dn||!rs)return;
 function n(){var m=(document.getElementById("count").textContent||"").match(/\d+/);dn.textContent=m?m[0]+"건 보기":"결과 보기"}
-rs.addEventListener("click",function(){["stchips","chips","rchips"].forEach(function(id){var c=document.getElementById(id);if(c&&c.firstElementChild&&!c.firstElementChild.classList.contains("on"))c.firstElementChild.click()});["onlyNew","onlyReg","showEnded","showHidden"].forEach(function(id){var e=document.getElementById(id);if(e.checked)e.click()});var s=document.getElementById("sort");if(s.value!=="latest"){s.value="latest";s.dispatchEvent(new Event("change",{bubbles:true}))}setTimeout(n,80)});
+rs.addEventListener("click",function(){["stchips","chips","rchips"].forEach(function(id){var c=document.getElementById(id);if(c&&c.firstElementChild&&!c.firstElementChild.classList.contains("on"))c.firstElementChild.click()});typeSel="";setTimeout(render,0);["onlyNew","showEnded","showHidden"].forEach(function(id){var e=document.getElementById(id);if(e.checked)e.click()});var s=document.getElementById("sort");if(s.value!=="latest"){s.value="latest";s.dispatchEvent(new Event("change",{bubbles:true}))}setTimeout(n,80)});
 dn.addEventListener("click",function(){fp.classList.remove("open");fb.setAttribute("aria-expanded","false");window.scrollTo({top:Math.max(0,document.getElementById("count").getBoundingClientRect().top+window.scrollY-70),behavior:"smooth"})});
 setInterval(n,1000);setTimeout(n,500)})();
 
