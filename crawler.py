@@ -250,6 +250,8 @@ def crawl(src, old):
                 if key in old:
                     items.append(old[key])
                     continue
+                if re.search(r"교수|교원|초빙|겸임|강사|비전임|연구원", title) and not PAT.search(title):
+                    continue   # 교원 채용 공고는 본문에 '사서'가 언급돼도 사서 공고가 아니다
                 if detail_n < src.get("max_detail", MAX_DETAIL):
                     detail_n += 1
                     try:
