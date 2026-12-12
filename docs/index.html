@@ -668,9 +668,16 @@ document.getElementById("admSave").addEventListener("click",function(){
   var body=JSON.stringify({text:tx.value.trim(),date:tx.value.trim()?d:""});
   var H={Authorization:"Bearer "+t,Accept:"application/vnd.github+json"},u="https://api.github.com/repos/"+REPO+"/contents/"+PATH;
   say("저장 중…");
-  fetch(u+"?ref=main",{headers:H}).then(function(r){return r.ok?r.json():{}}).then(function(cur){
-    return fetch(u,{method:"PUT",headers:Object.assign({"Content-Type":"application/json"},H),body:JSON.stringify({message:"공지 수정",content:b64(body+"\n"),sha:cur.sha,branch:"main"})});
-  }).then(function(r){
+  function attempt(k){
+    return fetch(u+"?ref=main&_="+Date.now(),{headers:H,cache:"no-store"}).then(function(r){return r.ok?r.json():{}}).then(function(cur){
+      var o={message:"공지 수정",content:b64(body+"\n"),branch:"main"};if(cur.sha)o.sha=cur.sha;
+      return fetch(u,{method:"PUT",headers:Object.assign({"Content-Type":"application/json"},H),body:JSON.stringify(o),cache:"no-store"});
+    }).then(function(r){
+      if((r.status===409||r.status===422)&&k<3)return new Promise(function(ok){setTimeout(ok,1200*k)}).then(function(){return attempt(k+1)});
+      return r;
+    });
+  }
+  attempt(1).then(function(r){
     if(r.status===401||r.status===403||r.status===404){throw new Error("토큰이 틀렸거나 권한이 없어요(Contents: Read and write 필요).")}
     if(!r.ok)throw new Error("저장 실패("+r.status+")");
     try{localStorage.setItem(K,t)}catch(e){}
