@@ -2027,5 +2027,89 @@
   "exclude": "비전임|강사|교원",
   "top": 12,
   "warn_empty": true
+ },
+ {
+  "name": "가천대학교",
+  "category": "대학",
+  "check_detail": true,
+  "href_must": "artclView",
+  "urls": [
+   "https://www.gachon.ac.kr/kor/4008/subview.do"
+  ],
+  "staff": true,
+  "staff_any": "직원|계약직|전담|행정",
+  "exclude": "교수|교원|초빙|강사|연구교수|겸임|합격자|결과|조교",
+  "top": 12,
+  "warn_empty": true
+ },
+ {
+  "name": "한림대학교",
+  "category": "대학",
+  "check_detail": true,
+  "href_must": "artclView",
+  "urls": [
+   "https://www.hallym.ac.kr/hallym/1137/subview.do"
+  ],
+  "staff": true,
+  "staff_any": "직원|계약직|전담|행정",
+  "exclude": "교수|교원|초빙|강사|연구교수|겸임|합격자|결과",
+  "top": 12,
+  "warn_empty": true
+ },
+ {
+  "name": "대진대학교",
+  "category": "대학",
+  "check_detail": true,
+  "href_must": "artclView|enc=",
+  "urls": [
+   "https://daejin.ac.kr/daejin/1007/subview.do"
+  ],
+  "staff": true,
+  "staff_any": "직원|계약직|전담|행정",
+  "exclude": "교수|교원|초빙|강사|연구교수|겸임|합격자|결과",
+  "top": 12,
+  "warn_empty": true
+ },
+ {
+  "name": "서경대학교",
+  "category": "대학",
+  "check_detail": true,
+  "href_must": "/notice/",
+  "urls": [
+   "https://www.skuniv.ac.kr/notice?term=%EC%B1%84%EC%9A%A9%EA%B3%B5%EC%A7%80"
+  ],
+  "staff": true,
+  "staff_any": "직원|계약직|전담|행정",
+  "exclude": "교수|교원|초빙|강사|연구교수|겸임|합격자|결과",
+  "top": 12,
+  "warn_empty": true
+ },
+ {
+  "name": "전주대학교",
+  "category": "대학",
+  "check_detail": true,
+  "href_must": "articleNo=",
+  "urls": [
+   "https://jj.ac.kr/jj/community/notice07.do?mode=list&article.offset=0"
+  ],
+  "staff": true,
+  "staff_any": "직원|계약직|전담|행정",
+  "exclude": "교수|교원|초빙|강사|연구교수|겸임|합격자|결과",
+  "top": 12,
+  "warn_empty": true
+ },
+ {
+  "name": "부산외국어대학교",
+  "category": "대학",
+  "check_detail": true,
+  "href_must": "wr_id=",
+  "urls": [
+   "https://www.bufs.ac.kr/bbs/board.php?bo_table=notice_rec"
+  ],
+  "staff": true,
+  "staff_any": "직원|계약직|전담|행정",
+  "exclude": "교수|교원|초빙|강사|연구교수|겸임|합격자|결과",
+  "top": 12,
+  "warn_empty": true
  }
 ]
