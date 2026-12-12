@@ -104,12 +104,12 @@ footer{padding:20px 0 60px;font-size:12px;color:var(--mut)}
 .qp em{font-style:normal;margin-left:5px;font-size:12px;opacity:.65;font-variant-numeric:tabular-nums}
 .qp.on{background:var(--ac);border-color:var(--ac);color:var(--bg)}
 .qp.on em{opacity:.85}
+.qwrap{padding-bottom:2px}
 .qrow{display:none;gap:6px;align-items:center;overflow-x:auto;padding:7px 0 0;scrollbar-width:none;flex-wrap:nowrap}
 .qrow::-webkit-scrollbar{display:none}
 .qrow .ql{flex:none;font-size:12px;font-weight:800;color:var(--ac);letter-spacing:.04em;margin-right:2px}
 .qrow .chip{padding:5px 11px;font-size:13px}
 .qrow .chip.zero:not(.on){display:none}
-.sbar.compact .qrow{display:none!important}
 @media (max-width:700px){.qrow{display:flex}.fpanel .row:has(#chips),.fpanel .row:has(#rchips){display:none}}
 .qsep{flex:none;width:1px;height:20px;background:var(--bd);margin:0 3px}
 .srow .search{flex:1;min-width:0}
@@ -217,9 +217,8 @@ footer{padding:20px 0 60px;font-size:12px;color:var(--mut)}
   <button id="fbtn" type="button" aria-expanded="false">필터<i id="fcnt"></i></button>
 </div>
   <div class="qbar" id="qbar"></div>
-  <div class="qrow" id="qcat"></div>
-  <div class="qrow" id="qreg"></div>
 </div></div>
+<div class="wrap qwrap"><div class="qrow" id="qcat"></div><div class="qrow" id="qreg"></div></div>
 <div class="wrap fpanel" id="fpanel">
   <div class="row" id="prow"><span class="lab">저장한 필터</span><div class="chips" id="pchips"></div></div>
   <div class="row" id="strow" hidden><span class="lab">상태</span><div class="chips" id="stchips"></div></div>
@@ -599,9 +598,6 @@ function statsView(){
    +(bySch.length?'<div class="stat-sec"><h3>공고가 여러 건인 기관</h3>'+bars(bySch)+'</div>':'')
    +'<p class="stat-note">마감된 공고 '+fin+'건은 제외한 수치입니다. 수집 기간이 짧아 월별·계절별 추이는 아직 의미가 없고, 데이터가 쌓이면 추가할 수 있습니다.</p>';
 }
-(function(){var sb=document.querySelector(".sbar"),ly=0;if(!sb)return;
-window.addEventListener("scroll",function(){var y=window.scrollY;
-  if(y>380&&y>ly+4)sb.classList.add("compact");else if(y<ly-4||y<=380)sb.classList.remove("compact");ly=y},{passive:true})})();
 </script>
 </body>
 </html>
