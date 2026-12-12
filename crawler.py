@@ -472,6 +472,19 @@ def crawl_nationwide(src):
                         if h2.startswith("http") and re.search(r"saramin|jobkorea|incruit|worknet|go\.kr|\.ac\.kr|recruiter|career|alio", h2) \
                                 and "konkuk.ac.kr" not in h2 and "kku.ac.kr" not in h2:
                             also_u, full_url = [full_url], h2
+                            if "saramin.co.kr" in h2:
+                                # 사람인 공고 페이지에 적힌 학교 채용 페이지(경로가 있는 것만)가 있으면 그쪽으로
+                                try:
+                                    rid = re.search(r"rec_idx=(\d+)", h2)
+                                    sp = fetch("https://www.saramin.co.kr/zf_user/jobs/view?rec_idx=" + rid[1]) if rid else ""
+                                    for h3 in re.findall(r'https?://[^"\'\s<>]+', sp):
+                                        h3 = h3.replace("&amp;", "&")
+                                        if re.search(r"\.(ac|go|or)\.kr/.{4,}", h3) and "ftc.go.kr" not in h3 and "saramin" not in h3:
+                                            also_u.append(h2)
+                                            full_url = h3
+                                            break
+                                except Exception:
+                                    pass
                             break
                 except Exception:
                     pass
