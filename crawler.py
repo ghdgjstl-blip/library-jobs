@@ -101,8 +101,17 @@ def _fetch_locked(url, data, key, host):
         raise
     r.raise_for_status()
     r.encoding = r.apparent_encoding or "utf-8"
+    for wait in (60, 120):
+        if "접속이 제한되었습니다" not in r.text[:3000]:
+            break
+        time.sleep(wait)          # 너무 빨리 요청해 사이트가 잠시 막은 경우: 쉬었다가 다시 시도
+        r = do(True, TIMEOUT * 2)
+        r.encoding = r.apparent_encoding or "utf-8"
+    if "접속이 제한되었습니다" in r.text[:3000]:
+        _dead_hosts.add(host)
+        raise RuntimeError(host + " 접속 제한(요청이 너무 잦아 잠시 막힘)")
     _cache[key] = r.text
-    time.sleep(0.7)
+    time.sleep(2.2 if "alioplus" in host else 0.7)
     return r.text
 
 
