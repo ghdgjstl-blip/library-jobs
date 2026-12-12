@@ -469,7 +469,7 @@ def crawl_nationwide(src):
                     hs = BeautifulSoup(fetch(full_url), "html.parser")
                     for aa in hs.find_all("a", href=True):
                         h2 = aa["href"].replace("&amp;", "&")
-                        if h2.startswith("http") and re.search(r"saramin|jobkorea|incruit|worknet|go\.kr|\.ac\.kr|recruiter|career|alio", h2) \
+                        if h2.startswith("http") and re.search(r"saramin\.co\.kr/.*rec_idx|jobkorea\.co\.kr/Recruit|incruit\.com/.*job|work\.go\.kr|recruiter\.co\.kr|alio\.go\.kr", h2) \
                                 and "konkuk.ac.kr" not in h2 and "kku.ac.kr" not in h2:
                             also_u, full_url = [full_url], h2
                             if "saramin.co.kr" in h2:
