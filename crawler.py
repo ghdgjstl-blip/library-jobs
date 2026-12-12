@@ -405,6 +405,28 @@ def crawl_ku(src):
     return items
 
 
+def crawl_sogang(src):
+    """서강대: 게시판이 자바스크립트로 그려져서, 화면이 부르는 JSON 주소(일반공지, 제목에 '채용')를 직접 읽는다."""
+    items = []
+    api = "https://www.sogang.ac.kr/api/api/v1/mainKo/BbsData/boardList?pageNum=%d&pageSize=30&bbsConfigFk=1&category&regDateFrom=01-01-2018&title=%%EC%%B1%%84%%EC%%9A%%A9&content&username"
+    for p in (1, 2):
+        rows = json.loads(fetch(api % p))["data"]["list"]
+        for r in rows:
+            t = " ".join(r["title"].split())
+            if re.search(r"합격자|발표|결과|면접|강사|교수|연구교수|초빙", t):
+                continue
+            if not re.search(r"직원|정규직|계약직|사무|행정|조교", t) or (re.search(r"연구원", t) and not re.search(r"행정|사무|직원", t)):
+                continue
+            if disabled_only(t):
+                continue
+            d = str(r.get("regDate", ""))
+            posted = f"{d[:4]}-{d[4:6]}-{d[6:8]}" if len(d) >= 8 else ""
+            items.append({"school": "서강대학교", "category": "대학(행정직)", "title": t, "region": "서울",
+                          "url": "https://www.sogang.ac.kr/ko/detail/%s?bbsConfigFk=1" % r["pkId"],
+                          "date": posted, "reason": "행정", "deadline": find_deadline(t, t, posted)})
+    return items
+
+
 def crawl_nationwide(src):
     items = []
     for u in src["urls"]:
@@ -802,7 +824,7 @@ def main():
         if not src.get("urls"):
             return [], f"{src['name']}: URL 미설정"
         try:
-            found = crawl_recruiter(src) if src.get("mode") == "recruiter" else crawl_cau(src) if src.get("mode") == "cau" else crawl_hongik(src) if src.get("mode") == "hongik" else crawl_ku(src) if src.get("mode") == "korea_univ" else crawl_nationwide(src) if src.get("mode") == "nationwide" else crawl(src, old)
+            found = crawl_recruiter(src) if src.get("mode") == "recruiter" else crawl_cau(src) if src.get("mode") == "cau" else crawl_hongik(src) if src.get("mode") == "hongik" else crawl_ku(src) if src.get("mode") == "korea_univ" else crawl_sogang(src) if src.get("mode") == "sogang" else crawl_nationwide(src) if src.get("mode") == "nationwide" else crawl(src, old)
             err = ""
             if src.get("warn_empty") and not found:
                 html = fetch(src["urls"][0])
