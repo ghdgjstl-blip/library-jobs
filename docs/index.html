@@ -207,7 +207,7 @@ footer{padding:20px 0 60px;font-size:12px;color:var(--mut)}
     <button class="gb gb2" id="syncBtn" type="button">☁ 동기화</button>
     <button class="gb gb3" id="appBtn" type="button">📱 앱 설치</button>
     <div class="eyebrow">LIBRARY &amp; RESEARCH JOBS</div>
-    <h1>전국 사서·연구기관 채용공고</h1>
+    <h1>전국 사서·연구기관 <span id="admTap">채용공고</span></h1>
     <p class="lead">대학 도서관, 공공도서관, 공기업, 정출연 연구소의 공고를 하루 두 번 모아 보여줍니다.</p>
     <div class="stats" id="stats"></div>
     <div id="notice" hidden></div>
@@ -250,6 +250,19 @@ footer{padding:20px 0 60px;font-size:12px;color:var(--mut)}
 </div>
 <div id="dModal" class="modal" hidden><div class="mbox" id="dBox"></div></div>
 <div id="toast" class="toast" hidden></div>
+<div id="admModal" class="modal" hidden><div class="mbox">
+  <h2>공지 수정</h2>
+  <textarea id="admText" rows="4" style="width:100%;box-sizing:border-box;font:inherit;font-size:14px;padding:8px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx)" placeholder="공지 내용 (비우고 저장하면 공지가 사라져요)"></textarea>
+  <div id="admTokRow" style="margin-top:10px;font-size:13px;line-height:1.6">
+    <div>처음 한 번만 <b>GitHub 토큰</b>을 붙여넣어 주세요. 이 기기 브라우저에만 저장돼요.</div>
+    <input id="admTok" type="password" autocomplete="off" placeholder="github_pat_..." style="width:100%;box-sizing:border-box;margin-top:6px;padding:8px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit;font-size:13px">
+  </div>
+  <div id="admMsg" style="margin-top:8px;font-size:13px;min-height:18px"></div>
+  <div style="margin-top:10px;display:flex;gap:8px;justify-content:space-between">
+    <button type="button" id="admForget" class="qp" style="font-size:12px">토큰 지우기</button>
+    <span><button type="button" id="admClose" class="qp">닫기</button> <button type="button" id="admSave" class="qp on">저장</button></span>
+  </div>
+</div></div>
 <div id="appModal" class="modal" hidden><div class="mbox">
   <h2>📱 폰에 앱으로 설치</h2>
   <div id="appBody" style="font-size:14px;line-height:1.7"></div>
@@ -631,6 +644,41 @@ btn.addEventListener("click",function(){
 });
 document.getElementById("appClose").addEventListener("click",function(){md.hidden=true});
 md.addEventListener("click",function(e){if(e.target===md)md.hidden=true});
+})();
+(function(){
+var REPO="ghdgjstl-blip/library-jobs",PATH="docs/notice.json",K="lj_admin_tok";
+var tap=document.getElementById("admTap"),md=document.getElementById("admModal");if(!tap||!md)return;
+var tx=document.getElementById("admText"),tk=document.getElementById("admTok"),row=document.getElementById("admTokRow"),msg=document.getElementById("admMsg");
+function tok(){try{return localStorage.getItem(K)||""}catch(e){return ""}}
+function say(t,bad){msg.textContent=t;msg.style.color=bad?"#c0392b":"inherit"}
+function openIt(){
+  var cur=document.getElementById("notice");
+  tx.value=(cur&&!cur.hidden)?cur.textContent.replace(/^📢 공지/,"").replace(/\s*\(\d{4}-\d{2}-\d{2}\)\s*$/,"").trim():"";
+  row.hidden=!!tok();say("");md.hidden=false;tx.focus();
+}
+var n=0,t0=0;tap.style.cursor="default";
+tap.addEventListener("click",function(){var now=Date.now();if(now-t0>1500)n=0;t0=now;n++;if(n>=1){n=0;openIt()}});
+document.getElementById("admClose").addEventListener("click",function(){md.hidden=true});
+md.addEventListener("click",function(e){if(e.target===md)md.hidden=true});
+document.getElementById("admForget").addEventListener("click",function(){try{localStorage.removeItem(K)}catch(e){}row.hidden=false;say("토큰을 지웠어요.")});
+function b64(s){return btoa(unescape(encodeURIComponent(s)))}
+document.getElementById("admSave").addEventListener("click",function(){
+  var t=tok()||tk.value.trim();if(!t){say("토큰을 붙여넣어 주세요.",1);return}
+  var d=new Date(Date.now()+9*3600*1000).toISOString().slice(0,10);
+  var body=JSON.stringify({text:tx.value.trim(),date:tx.value.trim()?d:""});
+  var H={Authorization:"Bearer "+t,Accept:"application/vnd.github+json"},u="https://api.github.com/repos/"+REPO+"/contents/"+PATH;
+  say("저장 중…");
+  fetch(u+"?ref=main",{headers:H}).then(function(r){return r.ok?r.json():{}}).then(function(cur){
+    return fetch(u,{method:"PUT",headers:Object.assign({"Content-Type":"application/json"},H),body:JSON.stringify({message:"공지 수정",content:b64(body+"\n"),sha:cur.sha,branch:"main"})});
+  }).then(function(r){
+    if(r.status===401||r.status===403||r.status===404){throw new Error("토큰이 틀렸거나 권한이 없어요(Contents: Read and write 필요).")}
+    if(!r.ok)throw new Error("저장 실패("+r.status+")");
+    try{localStorage.setItem(K,t)}catch(e){}
+    var el=document.getElementById("notice"),v=JSON.parse(body);
+    if(v.text){el.innerHTML="<b>📢 공지</b>"+esc(v.text)+" <small>("+v.date+")</small>";el.hidden=false}else{el.hidden=true}
+    row.hidden=true;say("저장했어요. 다른 사람 화면에는 1~2분 뒤 반영돼요.");
+  }).catch(function(e){say(e.message||"저장하지 못했어요.",1)});
+});
 })();
 </script>
 </body>
