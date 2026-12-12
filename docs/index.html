@@ -23,6 +23,9 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--tx);font-family:Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.5}
 .wrap{max-width:780px;margin:0 auto;padding:0 16px}
 header{padding:34px 0 18px;position:relative}
+#notice{margin-top:14px;padding:12px 14px;border-radius:12px;background:#fff7e0;border:1px solid #f0d98a;color:#5b4a0a;font-size:14px;line-height:1.6;white-space:pre-line}
+#notice b{display:block;margin-bottom:2px}
+#notice small{color:#8a7a3a;font-size:12px}
 .gb{position:absolute;top:14px;right:0;font-size:13px;font-weight:600;color:var(--ac);background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:6px 14px;text-decoration:none}
 .gb:hover{background:var(--acbg)}
 .eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--ac)}
@@ -185,6 +188,7 @@ footer{padding:20px 0 60px;font-size:12px;color:var(--mut)}
     <h1>전국 사서·연구기관 채용공고</h1>
     <p class="lead">대학 도서관, 공공도서관, 공기업, 정출연 연구소의 공고를 하루 두 번 모아 보여줍니다.</p>
     <div class="stats" id="stats"></div>
+    <div id="notice" hidden></div>
   </header>
 </div>
 <div class="bar"><div class="wrap">
@@ -349,7 +353,13 @@ function sorted(rows){
   } else {
     r.sort(function(a,b){ return (b.date||b.first_seen).localeCompare(a.date||a.first_seen); });
   }
-  return r;
+  var reg = r.filter(isReg), rest = r.filter(function(j){return !isReg(j)});
+  return reg.concat(rest);   // 정규직 공고를 항상 위로(각 묶음 안에서는 선택한 정렬 유지)
+}
+function isReg(j){
+  var i = j.info || {}, t = j.title || "";
+  if(i.type) return i.type === "정규직";
+  return /정규직|일반직|사무직원|행정직원/.test(t) && !/계약|기간제|인턴|시간제|임기제|위촉|파견|무기/.test(t);
 }
 var lastRows = [];
 function exportXl(){
@@ -434,6 +444,12 @@ $("syncOff").addEventListener("click", function(){
   syncLabel(); $("syncOff").hidden = true; $("syncIn").value = ""; syncMsg("연결을 해제했어요. 이 기기의 기록은 그대로 남아 있어요.");
 });
 syncLabel(); if(syncCode) syncNow();
+fetch("notice.json?"+Date.now()).then(function(r){return r.json()}).then(function(n){
+  var el=document.getElementById("notice"); var t=(n&&n.text||"").trim();
+  if(!t){return}
+  el.innerHTML="<b>📢 공지</b>"+esc(t)+(n.date?" <small>("+esc(n.date)+")</small>":"");
+  el.hidden=false;
+}).catch(function(){});
 fetch("jobs.json?"+Date.now()).then(function(r){return r.json()}).then(function(d){
   d.jobs = d.jobs.filter(function(j){ return j && j.title && j.school; });
   d.jobs.forEach(function(j){ j.title = j.title.replace(/\s*\d{4}[.\-]\d{2}[.\-]\d{2}\s*\/\s*[^\/]+$/,"").replace(/^\[[^\]]*(연구|과학|진흥|기술)[^\]]*\]\s*/,"").replace(/^\(수정\)\s*/,"").trim(); });
