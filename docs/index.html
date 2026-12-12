@@ -207,7 +207,7 @@ footer{padding:20px 0 60px;font-size:12px;color:var(--mut)}
     <button class="gb gb2" id="syncBtn" type="button">☁ 동기화</button>
     <button class="gb gb3" id="appBtn" type="button">📱 앱 설치</button>
     <div class="eyebrow">LIBRARY &amp; RESEARCH JOBS</div>
-    <h1>전국 사서·연구기관 <span id="admTap">채용공고</span></h1>
+    <h1>전국 사서·연구기관 <span id="admTap" role="button" tabindex="0" style="cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation">채용공고</span></h1>
     <p class="lead">대학 도서관, 공공도서관, 공기업, 정출연 연구소의 공고를 하루 두 번 모아 보여줍니다.</p>
     <div class="stats" id="stats"></div>
     <div id="notice" hidden></div>
@@ -656,7 +656,7 @@ function openIt(){
   tx.value=(cur&&!cur.hidden)?cur.textContent.replace(/^📢 공지/,"").replace(/\s*\(\d{4}-\d{2}-\d{2}\)\s*$/,"").trim():"";
   row.hidden=!!tok();say("");md.hidden=false;tx.focus();
 }
-var n=0,t0=0;tap.style.cursor="default";
+var n=0,t0=0;
 tap.addEventListener("click",function(){var now=Date.now();if(now-t0>1500)n=0;t0=now;n++;if(n>=1){n=0;openIt()}});
 document.getElementById("admClose").addEventListener("click",function(){md.hidden=true});
 md.addEventListener("click",function(e){if(e.target===md)md.hidden=true});
