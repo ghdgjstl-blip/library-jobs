@@ -686,15 +686,18 @@ def dedupe(rows):
             toks.append(t)
             continue
         k = out[hit]
-        if j.get("deadline") and not k.get("deadline"):
-            j["also"] = k.get("also", []) + [k["url"]]
-            if k.get("closed") and not j.get("closed"):
-                j["closed"] = k["closed"]
-            out[hit] = j
+        # 대표 링크는 학교 자체 게시판 글을 우선(전국 통합 게시판 글은 다른 학교 사이트로 연결되므로 뒤로 미룬다)
+        j_agg, k_agg = j.get("reason") == "전국", k.get("reason") == "전국"
+        if (k_agg and not j_agg) or (k_agg == j_agg and j.get("deadline") and not k.get("deadline")):
+            rep, other = j, k
         else:
-            k.setdefault("also", []).append(j["url"])
-            if j.get("closed") and not k.get("closed"):
-                k["closed"] = j["closed"]
+            rep, other = k, j
+        if other.get("deadline") and not rep.get("deadline"):
+            rep["deadline"] = other["deadline"]
+        rep["also"] = list(dict.fromkeys(rep.get("also", []) + other.get("also", []) + [other["url"]]))
+        if other.get("closed") and not rep.get("closed"):
+            rep["closed"] = other["closed"]
+        out[hit] = rep
     return out
 
 
