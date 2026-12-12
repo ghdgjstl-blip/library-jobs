@@ -2119,5 +2119,15 @@
   "urls": [
    "https://www.sogang.ac.kr/ko/story/notification-general"
   ]
+ },
+ {
+  "name": "백석대학교",
+  "category": "대학",
+  "urls": [
+   "https://www.bu.ac.kr/applicant/9108/subview.do"
+  ],
+  "staff": true,
+  "staff_any": "직원|계약직|전담|행정",
+  "check_detail": true
  }
 ]
