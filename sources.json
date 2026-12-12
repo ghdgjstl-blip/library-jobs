@@ -2259,5 +2259,33 @@
   "exclude": "초빙교원|어린이집|산학협력단|운전원|시설관리",
   "top": 8,
   "warn_empty": true
+ },
+ {
+  "name": "명지대학교",
+  "category": "대학",
+  "check_detail": true,
+  "href_must": "artclView",
+  "urls": [
+   "https://www.mju.ac.kr/bbs/mjukr/141/artclList.do"
+  ],
+  "staff": true,
+  "staff_any": "전담직|전담직원|계약직원|일반직원",
+  "exclude": "전임연구원|연구교수|초빙|산학협력",
+  "top": 12,
+  "warn_empty": true
+ },
+ {
+  "name": "조선대학교",
+  "category": "대학",
+  "check_detail": true,
+  "href_must": "enc=",
+  "urls": [
+   "https://www3.chosun.ac.kr/chosun/219/subview.do"
+  ],
+  "staff": true,
+  "staff_any": "계약직원|정규직원|사업계약직",
+  "exclude": "비전임|강사|교원",
+  "top": 12,
+  "warn_empty": true
  }
 ]
