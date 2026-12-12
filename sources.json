@@ -2245,5 +2245,19 @@
   "staff_ok": "행정.{0,8}인턴|인턴.{0,8}행정|청년인턴|체험형",
   "exclude": "연구직|박사후|포닥|[Pp]ost|연수연구원|연구원\\s*(채용|모집)|전문위원|입찰|결과|합격|발표|사내변호사|의사|전임의|연구과제|위탁연구",
   "top": 6
+ },
+ {
+  "name": "대덕대학교",
+  "category": "대학",
+  "check_detail": true,
+  "href_must": "detail.htm",
+  "urls": [
+   "https://www.ddu.ac.kr/bbs/MN000000000114/list.htm"
+  ],
+  "staff": true,
+  "staff_any": "계약직원|일반직원",
+  "exclude": "초빙교원|어린이집|산학협력단|운전원|시설관리",
+  "top": 8,
+  "warn_empty": true
  }
 ]
