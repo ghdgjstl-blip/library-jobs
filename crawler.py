@@ -707,6 +707,13 @@ def dedupe(rows):
             if (jac >= 0.7 and same_org) or jac >= 0.85:
                 hit = i
                 break
+            # 모음 게시판의 "사서직 채용" 글 = 같은 학교 자체 게시판의 "도서관 포함" 통합 공고
+            if same_org and (j.get("reason") == "전국") != (k.get("reason") == "전국"):
+                ag, di = (j, k) if j.get("reason") == "전국" else (k, j)
+                if "사서" in ag["title"] and "도서관" in di["title"] and di["category"] != "대학":
+                    di["category"] = "대학"
+                    hit = i
+                    break
         if hit is None:
             out.append(j)
             toks.append(t)
