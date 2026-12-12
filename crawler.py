@@ -387,7 +387,7 @@ def crawl_ku(src):
             seju = r.get("nper406_campus_nm") == "세종"
             items.append({"school": "고려대학교(세종)" if seju else "고려대학교", "category": "대학" if lib else "대학(행정직)",
                           "title": t, "region": "세종" if seju else "서울",
-                          "url": "https://gmsportal.korea.ac.kr/modules/ngen/njob/NPER3202Q.xrf?menu_pgm_id=NJOB02.NPER3202Q.00&recruit_noti_no=%s&req_gbn=ext" % r["nper406_recruit_noti_no"],
+                          "url": "https://gmsportal.korea.ac.kr/modules/ngen/njob/NPER3201Q.xrf?menu_pgm_id=NJOB02.NPER3201Q.00&req_gbn=ext#" + r["nper406_recruit_noti_no"],  # 상세 직링크는 세션 없으면 오류 → 목록 페이지로 연결(#는 중복 구분용)
                           "date": fd(st), "reason": "직접", "deadline": fd(en)})
         if len(rows) < 50:
             break
@@ -461,9 +461,23 @@ def crawl_nationwide(src):
                             dl = f"{mm[1]}-{mm[2]}-{mm[3]}"
                     except Exception:
                         pass
-            items.append({"school": org or src["name"],
+            full_url = urljoin(url, href)
+            also_u = []
+            if isinstance(u, dict) and u.get("json_list"):
+                # 모음 게시판 글 본문에 적힌 원문(사람인 등) 링크가 있으면 그쪽을 대표 링크로
+                try:
+                    hs = BeautifulSoup(fetch(full_url), "html.parser")
+                    for aa in hs.find_all("a", href=True):
+                        h2 = aa["href"].replace("&amp;", "&")
+                        if h2.startswith("http") and re.search(r"saramin|jobkorea|incruit|worknet|go\.kr|\.ac\.kr|recruiter|career|alio", h2) \
+                                and "konkuk.ac.kr" not in h2 and "kku.ac.kr" not in h2:
+                            also_u, full_url = [full_url], h2
+                            break
+                except Exception:
+                    pass
+            items.append({"school": org or src["name"], **({"also": also_u} if also_u else {}),
                           "category": ("국공립·공공" if src.get("category") == "대학" and not re.search(r"대학|학교|교육|학원|과학기술원", org or "") else src.get("category", "기타")),
-                          "title": title, "url": urljoin(url, href),
+                          "title": title, "url": full_url,
                           "date": find_date(row_text), "reason": "전국", "deadline": dl})
     return items
 
