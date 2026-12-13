@@ -1,8 +1,10 @@
-import requests,re
-c="etri kisti kict krri kims kari kfe nims wikim nsr kit gtc kei krihs koti kipa klri kicj kinu krivet kicce kiat nrf aks kaist kriss kbsi kigam krict kiom kimm kier kaeri kasi kitech kist ibs kbri ktl kitox kiost kriss kofst kiee kosef keit kdi kiep kosi nanoint kihasa nrich krcf kofac kirs kirsh kicet kiisc kisa krei nihc krmi kmi kcmi kric kita kistep kibi kmcric kodi hira".split()
+import requests,re,time
+H={"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120 Safari/537.36"}
+c=["kisti.recruiter.co.kr","etri.recruiter.co.kr","kict.recruiter.co.kr","krri.recruiter.co.kr","kims.recruiter.co.kr","kbsi.recruiter.co.kr","kier.recruiter.co.kr","kaeri.recruiter.co.kr","kasi.recruiter.co.kr","kist.recruiter.co.kr","krict.recruiter.co.kr","kiost.recruiter.co.kr","kriss.recruiter.co.kr","kfe.recruiter.co.kr","wikim.recruiter.co.kr","kit.recruiter.co.kr","kitox.recruiter.co.kr","gtc.recruiter.co.kr","krihs.recruiter.co.kr","kipa.recruiter.co.kr","kiat.recruiter.co.kr","etri.fairy.im","kict.fairy.im","kari.applyin.co.kr","kisti.recruitment.kr","kitox.re.kr","www.kitox.re.kr","www.etri.re.kr","www.kict.re.kr","www.krri.re.kr","www.kisti.re.kr","www.kims.re.kr","www.kari.re.kr","www.kfe.re.kr","www.wikim.re.kr","www.nsr.re.kr","www.nims.re.kr"]
 for x in c:
     try:
-        r=requests.get(f"https://{x}.recruiter.co.kr",timeout=12,headers={"User-Agent":"Mozilla/5.0"})
+        r=requests.get("https://"+x,timeout=15,headers=H)
         t=re.search(r"<title>(.*?)</title>",r.text,re.S)
-        print(x,r.status_code,(t.group(1).strip()[:50] if t else ''),len(r.text))
-    except Exception as e: print(x,'ERR',str(e)[:40])
+        print(x,r.status_code,(re.sub(r'\s+',' ',t.group(1))[:50] if t else ''),len(r.text))
+    except Exception as e: print(x,'ERR',str(e)[:50])
+    time.sleep(1.5)
