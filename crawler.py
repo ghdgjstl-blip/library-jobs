@@ -134,8 +134,15 @@ def _bar(n, total, el, eta):
 
 def find_date(text):
     text = re.sub(r"\[?\s*20\d\d\s*[.\-/]\s*\d{1,2}\s*[.\-/]\s*\d{1,2}\s*\.?\s*(?:부|자)\s*\]?", " ", text)   # "[2027.1.1.부]" 임용일은 게시일이 아님
-    m = re.search(r"(20\d{2})\s*[.\-/]\s*(\d{1,2})\s*[.\-/]\s*(\d{1,2})", text)   # "2026. 12. 09"처럼 공백 낀 날짜도
-    return f"{m[1]}-{int(m[2]):02d}-{int(m[3]):02d}" if m else ""
+    lim = (datetime.datetime.now(KST) + datetime.timedelta(days=2)).date()
+    for m in re.finditer(r"(20\d{2})\s*[.\-/]\s*(\d{1,2})\s*[.\-/]\s*(\d{1,2})", text):   # "2026. 12. 09"처럼 공백 낀 날짜도
+        try:
+            d = datetime.date(int(m[1]), int(m[2]), int(m[3]))
+        except ValueError:
+            continue
+        if d <= lim:   # 제목 속 "2027.01.01채용" 같은 미래 임용일은 게시일이 아님
+            return d.isoformat()
+    return ""
 
 
 ORG_T = re.compile(r"([가-힣A-Za-z0-9·]+(?:대학교|대학|의료원|도서관|문화재단|재단|공단|박물관|연구소|연구원|시청|구청|군청|교육청|공사|협회))")
