@@ -178,6 +178,7 @@ def find_deadline(title, row_text, posted):
             if d >= base - datetime.timedelta(days=30):
                 return d.isoformat()
     ds = []
+    row_text = re.sub(r"20\d\d\s*[.\-/]\s*\d{1,2}\s*[.\-/]\s*\d{1,2}\s*\.?\s*(?:부|자)?\s*(?:채용|임용|근무|입사|시작|개시)", " ", row_text)   # "(2027.01.01채용)"은 임용일
     for y, mo, dd in re.findall(r"(20\d{2})\s*[.\-/]\s*(\d{1,2})\s*[.\-/]\s*(\d{1,2})", row_text):
         try:
             ds.append(datetime.date(int(y), int(mo), int(dd)))
