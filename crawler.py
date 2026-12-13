@@ -876,7 +876,10 @@ def main():
                     it["deadline"] = old[key]["deadline"]
             jobs[key] = it
     auto_names = {x["name"] for x in sources if x.get("auto")}
+    have_st = {(j["school"], j["title"]) for j in jobs.values()}   # 게시일이 새로 읽혀 키가 바뀐 공고가 옛 항목과 겹쳐 남지 않게
     for k, v in old.items():
+        if (v.get("school"), v.get("title")) in have_st:
+            continue
         if k not in jobs and v.get("school") not in auto_names and not (v.get("school", "").startswith("고려대학교") and (KU_NO.search(v["title"]) or "펠로우" in v["title"])) and not (v.get("category") == "공기업" and re.search(r"지킴이|순찰|노무원|환경관리|현장관리|휴게소|경륜|경정|투표권|전문경력|본부장", v["title"])) and not re.search(r"NCS|HISTORY|^채용정보$|^(?:GISTian|공지|채용공고|취업정보|공지사항|취업상담신청|인쇄|기타|알림마당|발전기금|모바일.*메뉴.*|전체 메뉴 닫기)$", v["title"]) and (now.date() - datetime.date.fromisoformat(v["first_seen"])).days <= 30:
             jobs[k] = v
 
