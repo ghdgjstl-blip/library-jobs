@@ -134,7 +134,7 @@ def _bar(n, total, el, eta):
 
 def find_date(text):
     text = re.sub(r"\[?\s*20\d\d\s*[.\-/]\s*\d{1,2}\s*[.\-/]\s*\d{1,2}\s*\.?\s*(?:부|자)\s*\]?", " ", text)   # "[2027.1.1.부]" 임용일은 게시일이 아님
-    m = re.search(r"(20\d{2})[.\-/](\d{1,2})[.\-/](\d{1,2})", text)
+    m = re.search(r"(20\d{2})\s*[.\-/]\s*(\d{1,2})\s*[.\-/]\s*(\d{1,2})", text)   # "2026. 12. 09"처럼 공백 낀 날짜도
     return f"{m[1]}-{int(m[2]):02d}-{int(m[3]):02d}" if m else ""
 
 
