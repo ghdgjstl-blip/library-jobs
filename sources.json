@@ -136,7 +136,7 @@
   "mode": "nationwide",
   "category": "정출연·연구소",
   "selector": "a[href*='informationRecruitDtl']",
-  "org_pat": "연구원|연구소|연구회|연구재단|과학기술|연구개발|연구기관|핵융합|천문|지질|항공우주|표준과학|한의학|생명공학|에너지기술|철도기술|건설기술|해양과학|극지|김치|보안기술|안전성평가|통제기술|안전기술원|정책|교육개발원|교육과정|평가원|평가기획|한국학중앙|국방과학",
+  "org_pat": "연구원|연구소|연구회|연구재단|과학기술|연구개발|연구기관|핵융합|천문|지질|항공우주|표준과학|한의학|생명공학|에너지기술|철도기술|건설기술|해양과학|극지|김치|보안기술|안전성평가|통제기술|안전기술원|정책|교육개발원|교육과정|평가원|평가기획|한국학중앙|국방과학|독성과학|독성|녹색기술|수리과학|김치|마이크로의료로봇|세라믹기술|직업능력|육아정책",
   "urls": [
    {
     "url": "https://www.alioplus.go.kr/news/recruitList.do",
@@ -2129,5 +2129,185 @@
   "staff": true,
   "staff_any": "직원|계약직|전담|행정",
   "check_detail": true
+ },
+ {
+  "name": "한국전자통신연구원",
+  "category": "정출연·연구소",
+  "urls": [
+   "https://www.etri.re.kr/kor/bbs/list.etri?b_board_id=ETRI39"
+  ],
+  "staff": true,
+  "staff_cat": "정출연·연구소",
+  "check_detail": false,
+  "href_must": "bbs/view.etri",
+  "staff_any": "위촉직|비정규직|무기계약|별정직|기간제|직원|행정",
+  "staff_ok": "행정.{0,8}인턴|인턴.{0,8}행정|청년인턴|체험형",
+  "exclude": "연구직|박사후|포닥|[Pp]ost|연수연구원|연구원\\s*(채용|모집)|전문위원|입찰|결과|합격|발표|사내변호사|의사|전임의|연구과제|위탁연구",
+  "top": 6
+ },
+ {
+  "name": "한국재료연구원",
+  "category": "정출연·연구소",
+  "urls": [
+   "https://www.kims.re.kr/v17/bbx/board.php?bx_table=03_05"
+  ],
+  "staff": true,
+  "staff_cat": "정출연·연구소",
+  "check_detail": false,
+  "href_must": "wr_id=",
+  "staff_any": "위촉직|비정규직|무기계약|별정직|기간제|직원|행정",
+  "staff_ok": "행정.{0,8}인턴|인턴.{0,8}행정|청년인턴|체험형",
+  "exclude": "연구직|박사후|포닥|[Pp]ost|연수연구원|연구원\\s*(채용|모집)|전문위원|입찰|결과|합격|발표|사내변호사|의사|전임의|연구과제|위탁연구",
+  "top": 6
+ },
+ {
+  "name": "한국핵융합에너지연구원",
+  "category": "정출연·연구소",
+  "urls": [
+   "https://www.kfe.re.kr/board.es?mid=a10304010000&bid=0013"
+  ],
+  "staff": true,
+  "staff_cat": "정출연·연구소",
+  "check_detail": false,
+  "href_must": "act=view",
+  "staff_any": "위촉직|비정규직|무기계약|별정직|기간제|직원|행정",
+  "staff_ok": "행정.{0,8}인턴|인턴.{0,8}행정|청년인턴|체험형",
+  "exclude": "연구직|박사후|포닥|[Pp]ost|연수연구원|연구원\\s*(채용|모집)|전문위원|입찰|결과|합격|발표|사내변호사|의사|전임의|연구과제|위탁연구",
+  "top": 6
+ },
+ {
+  "name": "국가수리과학연구소",
+  "category": "정출연·연구소",
+  "urls": [
+   "https://www.nims.re.kr/noticeYard/post/recruit"
+  ],
+  "staff": true,
+  "staff_cat": "정출연·연구소",
+  "check_detail": false,
+  "href_must": "noticeYard/post/recruit/",
+  "staff_any": "위촉직|비정규직|무기계약|별정직|기간제|직원|행정",
+  "staff_ok": "행정.{0,8}인턴|인턴.{0,8}행정|청년인턴|체험형",
+  "exclude": "연구직|박사후|포닥|[Pp]ost|연수연구원|연구원\\s*(채용|모집)|전문위원|입찰|결과|합격|발표|사내변호사|의사|전임의|연구과제|위탁연구",
+  "top": 6
+ },
+ {
+  "name": "한국건설기술연구원",
+  "category": "정출연·연구소",
+  "urls": [
+   "https://www.kict.re.kr/announcementRecruitWeb/getAnnouncementRecruitList.es?mid=a10513030000"
+  ],
+  "staff": true,
+  "staff_cat": "정출연·연구소",
+  "check_detail": false,
+  "href_must": "getAnnouncementRecruitView",
+  "staff_any": "위촉직|비정규직|무기계약|별정직|기간제|직원|행정",
+  "staff_ok": "행정.{0,8}인턴|인턴.{0,8}행정|청년인턴|체험형",
+  "exclude": "연구직|박사후|포닥|[Pp]ost|연수연구원|연구원\\s*(채용|모집)|전문위원|입찰|결과|합격|발표|사내변호사|의사|전임의|연구과제|위탁연구",
+  "top": 6
+ },
+ {
+  "name": "한국철도기술연구원",
+  "category": "정출연·연구소",
+  "urls": [
+   "https://www.krri.re.kr/web/contents/krri030502.do"
+  ],
+  "staff": true,
+  "staff_cat": "정출연·연구소",
+  "check_detail": false,
+  "href_must": "schM=view",
+  "staff_any": "위촉직|비정규직|무기계약|별정직|기간제|직원|행정",
+  "staff_ok": "행정.{0,8}인턴|인턴.{0,8}행정|청년인턴|체험형",
+  "exclude": "연구직|박사후|포닥|[Pp]ost|연수연구원|연구원\\s*(채용|모집)|전문위원|입찰|결과|합격|발표|사내변호사|의사|전임의|연구과제|위탁연구",
+  "top": 6
+ },
+ {
+  "name": "한국환경연구원",
+  "mode": "recruiter",
+  "category": "정출연·연구소",
+  "region": "대전",
+  "urls": [
+   "https://kei.recruiter.co.kr"
+  ]
+ },
+ {
+  "name": "한국교통연구원",
+  "mode": "recruiter",
+  "category": "정출연·연구소",
+  "region": "대전",
+  "urls": [
+   "https://koti.recruiter.co.kr"
+  ]
+ },
+ {
+  "name": "한국법제연구원",
+  "mode": "recruiter",
+  "category": "정출연·연구소",
+  "region": "대전",
+  "urls": [
+   "https://klri.recruiter.co.kr"
+  ]
+ },
+ {
+  "name": "한국형사·법무정책연구원",
+  "mode": "recruiter",
+  "category": "정출연·연구소",
+  "region": "대전",
+  "urls": [
+   "https://kicj.recruiter.co.kr"
+  ]
+ },
+ {
+  "name": "통일연구원",
+  "mode": "recruiter",
+  "category": "정출연·연구소",
+  "region": "대전",
+  "urls": [
+   "https://kinu.recruiter.co.kr"
+  ]
+ },
+ {
+  "name": "한국직업능력연구원",
+  "mode": "recruiter",
+  "category": "정출연·연구소",
+  "region": "대전",
+  "urls": [
+   "https://krivet.recruiter.co.kr"
+  ]
+ },
+ {
+  "name": "육아정책연구소",
+  "mode": "recruiter",
+  "category": "정출연·연구소",
+  "region": "대전",
+  "urls": [
+   "https://kicce.recruiter.co.kr"
+  ]
+ },
+ {
+  "name": "한국학중앙연구원",
+  "mode": "recruiter",
+  "category": "정출연·연구소",
+  "region": "대전",
+  "urls": [
+   "https://aks.recruiter.co.kr"
+  ]
+ },
+ {
+  "name": "한국세라믹기술원",
+  "mode": "recruiter",
+  "category": "정출연·연구소",
+  "region": "대전",
+  "urls": [
+   "https://kicet.recruiter.co.kr"
+  ]
+ },
+ {
+  "name": "국가보안기술연구소",
+  "mode": "recruiter",
+  "category": "정출연·연구소",
+  "region": "대전",
+  "urls": [
+   "https://nsr.recruiter.co.kr"
+  ]
  }
 ]
