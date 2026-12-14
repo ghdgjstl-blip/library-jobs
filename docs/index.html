@@ -606,7 +606,7 @@ function shareJob(j){
 function openDetail(i){
   var j=data.jobs[i]; if(!j) return; var inf=j.info||{}, n=dleft(j);
   var dl=j.deadline?(j.deadline+(n===null?"":n<0?" (마감)":n===0?" (오늘 마감)":" (D-"+n+")")):"공고 원문에서 확인";
-  var rows=[["기관",j.school],["분류",cl(cat(j))+" · "+j.region],["고용 형태",inf.type],["자격",inf.cert],["급여",inf.pay],["마감일",dl],["수집일",j.first_seen]].filter(function(r){return r[1]});
+  var rows=[["기관",j.school],["분류",cl(cat(j))+" · "+j.region],["고용 형태",inf.type],["자격",inf.cert],["급여",inf.pay],["모집 인원",inf.n],["근무 기간",inf.term],["접수 방법",inf.way],["제출 서류",inf.docs],["마감일",dl],["수집일",j.first_seen]].filter(function(r){return r[1]});
   $("dBox").innerHTML='<span class="org" style="color:var(--ac);font-weight:700;font-size:13px">'+esc(j.school)+'</span><h2>'+esc(j.title)+'</h2>'
    +'<dl class="dl">'+rows.map(function(r){return '<dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd>'}).join("")+'</dl>'
    +'<p class="dnote">목록에서 자동 수집한 정보만 보여줍니다. 자격 요건·제출 서류·접수 방법은 원문 공고에서 꼭 확인하세요.</p>'
