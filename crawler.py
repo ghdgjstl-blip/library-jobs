@@ -178,7 +178,7 @@ def find_deadline(title, row_text, posted):
             if d >= base - datetime.timedelta(days=30):
                 return d.isoformat()
     ds = []
-    row_text = re.sub(r"20\d\d\s*[.\-/]\s*\d{1,2}\s*[.\-/]\s*\d{1,2}\s*\.?\s*(?:부|자)?\s*(?:채용|임용|근무|입사|시작|개시)", " ", row_text)   # "(2027.01.01채용)"은 임용일
+    row_text = re.sub(r"20\d\d\s*[.\-/]\s*\d{1,2}\s*[.\-/]\s*\d{1,2}\s*\.?\s*(?:부|자)\s*(?:채용|임용|근무|입사|시작|개시)?|20\d\d\s*[.\-/]\s*\d{1,2}\s*[.\-/]\s*\d{1,2}\s*\.?\s*(?:채용|임용|근무|입사|시작|개시)", " ", row_text)   # "(2027.01.01채용)"은 임용일
     for y, mo, dd in re.findall(r"(20\d{2})\s*[.\-/]\s*(\d{1,2})\s*[.\-/]\s*(\d{1,2})", row_text):
         try:
             ds.append(datetime.date(int(y), int(mo), int(dd)))
@@ -546,6 +546,7 @@ def disabled_only(t):
 DL_KEY = re.compile(r"(접수|모집|공고|지원|마감|원서|서류)[^~]{0,30}?~\s*(?:(20\d{2})\s*[.\-/년]\s*)?(\d{1,2})\s*[.\-/월]\s*(\d{1,2})")
 DL_END = re.compile(r"마감(?:일|일시)?\s*[:：]?\s*(20\d{2})\s*[.\-/년]\s*(\d{1,2})\s*[.\-/월]\s*(\d{1,2})")
 DL_UNTIL = re.compile(r"(?:접수|마감|지원|모집)\s*기?간?\s*[:：]?\s*(20\d{2})\s*[.\-/년]\s*(\d{1,2})\s*[.\-/월]\s*(\d{1,2})\s*일?\s*(?:\(\s*[월화수목금토일]\s*\))?\s*(?:\d{1,2}\s*:\s*\d{2}\s*)?까지")
+DL_BARE = re.compile(r"(?:(20\d{2})\s*[.\-/년]\s*)?(\d{1,2})\s*[.\-/월]\s*(\d{1,2})\s*일?\s*\.?\s*(?:\(\s*[월화수목금토일]\s*\))?\s*(?:\d{1,2}\s*(?::|시)\s*\d{0,2}\s*분?\s*)?까지")
 _tried = set()
 _dl_budget2 = [200]
 
@@ -579,6 +580,18 @@ def deadline_from_text(txt, posted):
     for m in DL_UNTIL.finditer(txt):
         try:
             cands.append((m.start(), datetime.date(int(m[1]), int(m[2]), int(m[3]))))
+        except ValueError:
+            pass
+    for m in DL_BARE.finditer(txt):           # "12월 17일까지", "2026. 12. 17.(수) 17:00까지"
+        ctx = txt[max(0, m.start() - 60): m.start()]
+        if not re.search(r"접수|제출|지원|마감|모집|원서|서류", ctx):
+            continue
+        try:
+            y = int(m[1]) if m[1] else (base.year if base else datetime.date.today().year)
+            d = datetime.date(y, int(m[2]), int(m[3]))
+            if not m[1] and base and d < base - datetime.timedelta(days=30):
+                d = datetime.date(y + 1, int(m[2]), int(m[3]))
+            cands.append((m.start(), d))
         except ValueError:
             pass
     for m in DL_RANGE.finditer(txt):          # "2026. 12. 10.(목) 10:00 ～ 12. 16.(수) 24:00" 처럼 뒤쪽 날짜에 연도가 없는 접수기간
