@@ -2324,5 +2324,68 @@
   "staff_ok": "행정.{0,8}인턴|인턴.{0,8}행정|청년인턴|체험형",
   "exclude": "연구직|박사후|포닥|[Pp]ost|연수연구원|연구원\\s*(채용|모집)|전문위원|입찰|결과|합격|발표|사내변호사|의사|전임의|연구과제|위탁연구",
   "top": 6
+ },
+ {
+  "name": "나노종합기술원",
+  "mode": "recruiter",
+  "category": "정출연·연구소",
+  "region": "대전",
+  "urls": [
+   "https://nnfc.recruiter.co.kr"
+  ]
+ },
+ {
+  "name": "한국자동차연구원",
+  "mode": "recruiter",
+  "category": "정출연·연구소",
+  "region": "충남",
+  "urls": [
+   "https://katech.recruiter.co.kr"
+  ]
+ },
+ {
+  "name": "한국과학기술정보연구원",
+  "category": "정출연·연구소",
+  "urls": [
+   "https://recruit.incruit.com/kisti/job/"
+  ],
+  "staff": true,
+  "staff_cat": "정출연·연구소",
+  "check_detail": false,
+  "href_must": "kisti/job/",
+  "staff_any": "위촉직|비정규직|무기계약|별정직|기간제|직원|행정",
+  "staff_ok": "행정.{0,8}인턴|인턴.{0,8}행정|청년인턴|체험형",
+  "exclude": "연구직|박사후|포닥|[Pp]ost|연수연구원|연구원\\s*(채용|모집)|전문위원|입찰|결과|합격|발표|사내변호사|의사|전임의|연구과제|위탁연구",
+  "top": 6
+ },
+ {
+  "name": "선박해양플랜트연구소",
+  "category": "정출연·연구소",
+  "urls": [
+   "https://www.kriso.re.kr/board.es?mid=a10402030000&bid=0012"
+  ],
+  "staff": true,
+  "staff_cat": "정출연·연구소",
+  "check_detail": false,
+  "href_must": "act=view",
+  "staff_any": "위촉직|비정규직|무기계약|별정직|기간제|직원|행정",
+  "staff_ok": "행정.{0,8}인턴|인턴.{0,8}행정|청년인턴|체험형",
+  "exclude": "연구직|박사후|포닥|[Pp]ost|연수연구원|연구원\\s*(채용|모집)|전문위원|입찰|결과|합격|발표|사내변호사|의사|전임의|연구과제|위탁연구",
+  "top": 6
+ },
+ {
+  "name": "한국광기술원",
+  "category": "정출연·연구소",
+  "urls": [
+   "https://www.kopti.re.kr/ko/notice/employ.do"
+  ],
+  "staff": true,
+  "staff_cat": "정출연·연구소",
+  "check_detail": false,
+  "href_must": "mode=view",
+  "staff_any": "위촉직|비정규직|무기계약|별정직|기간제|직원|행정",
+  "staff_ok": "행정.{0,8}인턴|인턴.{0,8}행정|청년인턴|체험형",
+  "exclude": "연구직|박사후|포닥|[Pp]ost|연수연구원|연구원\\s*(채용|모집)|전문위원|입찰|결과|합격|발표|사내변호사|의사|전임의|연구과제|위탁연구",
+  "top": 6
  }
 ]
