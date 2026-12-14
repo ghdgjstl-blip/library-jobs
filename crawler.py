@@ -658,13 +658,13 @@ def info_from_text(title, txt):
     if m:
         info["n"] = m[1] + "명"
     m = re.search(r"(?:근무|계약|고용)\s*기간\s*[:：]?\s*([^\n]{4,45}?)(?=\s{2,}|\s*(?:근무|급여|보수|접수|모집|지원|응시|제출|담당|문의|$)|[※○●ㅇ])", txt)
-    if m and re.search(r"\d", m[1]):
+    if m and re.search(r"\d", m[1]) and not re.search(r"\d{1,2}\s*:\s*\d{2}|[\]\[]|경력", m[1]):
         info["term"] = re.sub(r"\s+", " ", m[1]).strip(" .,:-")[:40]
     ways = [w for w, p in (("이메일", r"e-?mail|이메일|메일\s*접수"), ("우편", r"우편|등기"), ("방문", r"방문\s*(?:접수|제출)|직접\s*(?:방문|제출)"), ("온라인", r"온라인\s*접수|채용\s*(?:시스템|사이트)|홈페이지\s*접수|인터넷\s*접수")) if re.search(p, txt, re.I)]
     if ways:
         info["way"] = "·".join(ways[:3])
     m = re.search(r"(?:제출\s*서류|구비\s*서류)\s*[:：]?\s*(.{6,70}?)(?=\s*(?:접수|제출\s*방법|전형|문의|※|○|●|$))", txt)
-    if m:
+    if m and not re.search(r"\.(hwp|pdf|docx?|xlsx?)|양식|첨부", m[1], re.I):
         info["docs"] = re.sub(r"\s+", " ", m[1]).strip(" .,:-")[:60]
     return info
 
@@ -674,7 +674,7 @@ BAD_HOST = re.compile(r"alio\.go\.kr|alioplus|mofe\.go\.kr|youtube|facebook|inst
 
 def fill_deadlines(jobs):
     """상세 페이지(필요하면 첨부 PDF)를 열어 마감일이 비어 있으면 채우고, 공고 요약도 만든다."""
-    todo = [j for j in jobs if (j.get("dl_tried") != 5 or j.get("info_ver") != 2 or (not j.get("deadline") and j.get("dl_ver") != 3) or ("nst.re.kr" in j.get("url", "") and j.get("lk_ver") != 2)) and j.get("url")]
+    todo = [j for j in jobs if (j.get("dl_tried") != 5 or j.get("info_ver") != 3 or (not j.get("deadline") and j.get("dl_ver") != 3) or ("nst.re.kr" in j.get("url", "") and j.get("lk_ver") != 2)) and j.get("url")]
     todo.sort(key=lambda j: j["date"] or j["first_seen"], reverse=True)
     for j in todo:
         if _dl_budget2[0] <= 0:
@@ -750,7 +750,7 @@ def fill_deadlines(jobs):
             if info:
                 j["info"] = info
             j["dl_tried"] = 5
-            j["info_ver"] = 2   # 근무기간·모집인원·접수방법·제출서류까지 뽑았다는 표시
+            j["info_ver"] = 3   # 근무기간·모집인원·접수방법·제출서류까지 뽑았다는 표시
             j["dl_ver"] = 3   # 마감일 패턴 개선 후 한 번 다시 시도했다는 표시
             j["lk_ver"] = 2   # 연구소 링크를 확인·보정했다는 표시
         except Exception:
