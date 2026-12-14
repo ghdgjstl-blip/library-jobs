@@ -1,28 +1,24 @@
 {
   "v": 3,
-  "updated": "2026-12-14 18:00 KST",
+  "updated": "2026-12-14 18:23 KST",
   "errors": [
     "목원대학교: 403 Client Error: Forbidden for url: https://www.mokwon.ac.kr/kr/html/sub06/0601.html?mode=L&GotoPage=1",
+    "충남대 문헌정보학과(사서 공고 모음): 504 Server Error: Gateway Time-out for url: https://lis.cnu.ac.kr/lis/notice/notice-job.do",
     "정책브리핑 채용정보(나라일터): ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
-    "알리오플러스(정출연·연구소 행정직): ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
     "DGIST(대구경북과학기술원): ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
-    "알리오플러스(공기업·공공기관 행정·사무직): www.alioplus.go.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
-    "동국대학교: www.dongguk.edu 접속 불가(앞선 요청 시간 초과, 건너뜀)",
+    "동국대학교: HTTPSConnectionPool(host='www.dongguk.edu', port=443): Max retries exceeded with url: /article/EMPLHIRE/list?pageIndex=2& (Caused by SSLError(SSLEOFError(8, '[S",
     "정책브리핑 채용정보(국립대 직원): www.korea.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
     "숙명여자대학교: HTTPSConnectionPool(host='snowe.sookmyung.ac.kr', port=443): Max retries exceeded with url: /bbs5/boards/jobopening (Caused by ConnectTimeoutError(<HTTPSConnect",
     "충북대학교: 403 Client Error: Forbidden for url: https://www.cbnu.ac.kr/www/selectBbsNttList.do?bbsNo=8&key=817&searchCtgry=%EC%B1%84%EC%9A%A9/%EC%9D%B8%EC%82%AC",
     "세명대학교: HTTPSConnectionPool(host='www.semyung.ac.kr', port=443): Max retries exceeded with url: /prog/vwBoard/bbs05/kor/sub08_02_07/list.do (Caused by SSLError(SSLError",
-    "한국생명공학연구원: HTTPSConnectionPool(host='www.kribb.re.kr', port=443): Max retries exceeded with url: /kor/sub03/sub03_01_01.jsp (Caused by ConnectTimeoutError(<HTTPSConnection",
     "조선대학교: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
     "가천대학교: HTTPSConnectionPool(host='www.gachon.ac.kr', port=443): Max retries exceeded with url: /kor/4008/subview.do (Caused by SSLError(SSLError(1, '[SSL: SSLV3_ALERT_H",
     "대진대학교: HTTPSConnectionPool(host='daejin.ac.kr', port=443): Max retries exceeded with url: /daejin/1007/subview.do (Caused by ConnectTimeoutError(<HTTPSConnection(host=",
-    "경북대학교: HTTPSConnectionPool(host='www.knu.ac.kr', port=443): Max retries exceeded with url: /wbbs/wbbs/bbs/btin/list.action?bbs_cde=8&menu_idx=220 (Caused by ConnectTim",
     "국립금오공과대학교: HTTPSConnectionPool(host='www.kumoh.ac.kr', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.kumoh.ac.kr', ",
     "국립한국교통대학교: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
     "건양대학교: HTTPSConnectionPool(host='www.konyang.ac.kr', port=443): Max retries exceeded with url: /cop/bbs/BBSMSTR_000000000588/selectBoardList.do (Caused by ConnectTimeo",
     "경성대학교: HTTPConnectionPool(host='kscms.ks.ac.kr', port=80): Max retries exceeded with url: /kor/CMS/Board/Board.do?mCode=MN107 (Caused by ConnectTimeoutError(<HTTPConne",
     "대구가톨릭대학교: HTTPSConnectionPool(host='www.cu.ac.kr', port=443): Max retries exceeded with url: /plaza/notice/recruitment (Caused by ConnectTimeoutError(<HTTPSConnection(hos",
-    "동아대학교: HTTPSConnectionPool(host='www.donga.ac.kr', port=443): Read timed out. (read timeout=40)",
     "동양대학교: HTTPSConnectionPool(host='dyujob.dyu.ac.kr', port=443): Max retries exceeded with url: /board/notice (Caused by ConnectTimeoutError(<HTTPSConnection(host='dyujo",
     "아신대학교: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
     "아주대학교: HTTPSConnectionPool(host='www.ajou.ac.kr', port=443): Max retries exceeded with url: /kr/guide/recruit.do (Caused by ConnectTimeoutError(<HTTPSConnection(host='",
@@ -32,20 +28,24 @@
     "대전신학대학교: HTTPSConnectionPool(host='www.daejeon.ac.kr', port=443): Max retries exceeded with url: /bbs/board.php?bo_table=A01_03 (Caused by ConnectTimeoutError(<HTTPSConn",
     "송원대학교: HTTPSConnectionPool(host='www.songwon.ac.kr', port=443): Max retries exceeded with url: /sb/SE_Board.asp?action=read&SEQ=102&pgKey=238&boardID=recruit (Caused b",
     "제주국제대학교: HTTPSConnectionPool(host='www.jeju.ac.kr', port=443): Max retries exceeded with url: /square/careers.htm (Caused by SSLError(SSLError(1, '[SSL: SSLV3_ALERT_HAND",
-    "진주교육대학교: HTTPSConnectionPool(host='www.cue.ac.kr', port=443): Max retries exceeded with url: /kor/CMS/Board/Board.do?mCode=MN297 (Caused by SSLError(SSLError(1, '[SSL: S",
+    "진주교육대학교: HTTPConnectionPool(host='www.cue.ac.kr', port=80): Max retries exceeded with url: /kor/CMS/Board/Board.do?mCode=MN297 (Caused by NameResolutionError(\"HTTPConnec",
     "거제대학교: HTTPSConnectionPool(host='www.koje.ac.kr', port=443): Max retries exceeded with url: /www/board/25 (Caused by SSLError(SSLError(1, '[SSL: SSLV3_ALERT_HANDSHAKE_",
-    "광주보건대학교: HTTPSConnectionPool(host='www.ghu.ac.kr', port=443): Max retries exceeded with url: /Department/HealthAdmin/Notice (Caused by NameResolutionError(\"HTTPSConnecti",
+    "광주보건대학교: HTTPSConnectionPool(host='www.ghu.ac.kr', port=443): Max retries exceeded with url: /Department/HealthAdmin/Notice (Caused by SSLError(SSLError(1, '[SSL: WRONG_",
     "전주기전대학: HTTPSConnectionPool(host='www.kijeon.ac.kr', port=443): Max retries exceeded with url: /kor/CMS/Board/Board.do?mCode=MN163 (Caused by ConnectTimeoutError(<HTTPS",
     "대구보건대학교: HTTPSConnectionPool(host='www.dhc.ac.kr', port=443): Max retries exceeded with url: /dhc/community/board_view.jsp?pg=1&intDepth=0&viewPgNum=01&strBoardID=mNotic",
     "대전과학기술대학교: HTTPSConnectionPool(host='www.dst.ac.kr', port=443): Max retries exceeded with url: /kor/CMS/Board/Board.do?mCode=MN308 (Caused by ConnectTimeoutError(<HTTPSCon",
     "동아보건대학교: HTTPSConnectionPool(host='www.duh.ac.kr', port=443): Max retries exceeded with url: /main/bbs.htm?code=_1&id=33681&b_no=10 (Caused by SSLError(SSLError(1, '[SSL",
     "부산여자대학교: HTTPSConnectionPool(host='www.bwc.ac.kr', port=443): Max retries exceeded with url: /sch/sub04/sub0404_list.asp (Caused by SSLError(SSLError(1, '[SSL: SSLV3_ALE",
     "삼육보건대학교: HTTPSConnectionPool(host='www.shu.ac.kr', port=443): Max retries exceeded with url: /cms/FrCon/index.do?MENU_ID=790 (Caused by ConnectTimeoutError(<HTTPSConnect",
-    "동원과학기술대학교: HTTPConnectionPool(host='www.dist.ac.kr', port=80): Max retries exceeded with url: /kor/CMS/Board/Board.do?mCode=MN109 (Caused by ConnectTimeoutError(<HTTPConne",
+    "전남과학대학교: 400 Client Error: Bad Request for url: https://www.cntu.ac.kr/menu.es?mid=a20601040000",
+    "한국폴리텍 IV 대학 충남캠퍼스: www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
+    "한국폴리텍 V 대학 광주캠퍼스: www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
+    "한국폴리텍 V 대학 전북캠퍼스: www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
+    "한국폴리텍 V 대학 전남캠퍼스: www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
+    "한국폴리텍 V 대학 익산캠퍼스: www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
     "한국폴리텍 VII 대학 부산캠퍼스: www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
     "한국폴리텍 특성화대학 반도체융합캠퍼스: www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
     "한국폴리텍 특성화대학 항공캠퍼스: www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
-    "서영대학교: HTTPSConnectionPool(host='www.seoyeong.ac.kr', port=443): Max retries exceeded with url: /job/main.do (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.",
     "청암대학교: 400 Client Error: Bad Request for url: https://ca.ac.kr/boardList.do?boardId=CA_32&pageId=www45",
     "한국폴리텍 VI 대학 영주캠퍼스: www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
     "한국폴리텍 특성화대학 로봇캠퍼스: www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
@@ -106,6 +106,128 @@
       "lk_ver": 2
     },
     {
+      "school": "동원과학기술대학교",
+      "title": "전문대학 혁신사업(기획처) 직원 채용 공고[2026. 12. 16.(수) 12:00 한]",
+      "url": "http://www.dist.ac.kr/kor/CMS/Board/Board.do?mCode=MN109&mode=view&mgr_seq=66&board_seq=73929",
+      "date": "2026-12-16",
+      "reason": "행정",
+      "deadline": "2026-12-16",
+      "category": "대학(행정직)",
+      "region": "경남",
+      "first_seen": "2026-12-14",
+      "info": {
+        "type": "계약직"
+      },
+      "dl_tried": 5,
+      "dl_ver": 3,
+      "lk_ver": 2
+    },
+    {
+      "school": "선박해양플랜트연구소",
+      "category": "정출연·연구소",
+      "title": "2026년 하반기 체험형 청년인턴(인턴행정원) 공개채용",
+      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=308062",
+      "date": "2026-12-14",
+      "reason": "전국",
+      "deadline": "2026-12-28",
+      "first_seen": "2026-12-14",
+      "link": "https://kriso.recruiter.co.kr/",
+      "info": {
+        "type": "인턴"
+      },
+      "dl_tried": 5,
+      "dl_ver": 3,
+      "lk_ver": 2
+    },
+    {
+      "school": "선박해양플랜트연구소",
+      "category": "정출연·연구소",
+      "title": "육아휴직 대체인력(계약직연구·행정원) 공개채용",
+      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=308061",
+      "date": "2026-12-14",
+      "reason": "전국",
+      "deadline": "2026-12-28",
+      "first_seen": "2026-12-14",
+      "link": "https://kriso.recruiter.co.kr/",
+      "info": {
+        "type": "계약직"
+      },
+      "dl_tried": 5,
+      "dl_ver": 3,
+      "lk_ver": 2
+    },
+    {
+      "school": "국립대구과학관",
+      "category": "정출연·연구소",
+      "title": "2027년 제1차 국립대구과학관 직원 채용 공고",
+      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=308058",
+      "date": "2026-12-14",
+      "reason": "전국",
+      "deadline": "2026-12-29",
+      "first_seen": "2026-12-14",
+      "link": "https://www.dnsm.or.kr/dnsm/bbs/308/view/1917",
+      "info": {
+        "type": "무기계약직"
+      },
+      "dl_tried": 5,
+      "dl_ver": 3,
+      "lk_ver": 2
+    },
+    {
+      "school": "선박해양플랜트연구소",
+      "category": "정출연·연구소",
+      "title": "2026년 하반기 정규직(연구직, 기술직, 행정직) 및 무기계약직(관리원) 공개채용",
+      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=308057",
+      "date": "2026-12-14",
+      "reason": "전국",
+      "deadline": "2026-12-28",
+      "first_seen": "2026-12-14",
+      "link": "https://kriso.recruiter.co.kr/",
+      "info": {
+        "type": "정규직"
+      },
+      "dl_tried": 5,
+      "dl_ver": 3,
+      "lk_ver": 2
+    },
+    {
+      "school": "한국조폐공사",
+      "category": "정출연·연구소",
+      "title": "2027년도 제1차 한국조폐공사 화폐본부 대체 기간제근로자 채용공고",
+      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=308048",
+      "date": "2026-12-14",
+      "reason": "전국",
+      "deadline": "2026-12-28",
+      "first_seen": "2026-12-14",
+      "link": "https://www.komsco.com/kor/88/recruitment/211?pageIndex=1&searchCondition=&searchKeyword=",
+      "info": {
+        "type": "기간제"
+      },
+      "dl_tried": 5,
+      "dl_ver": 3,
+      "lk_ver": 2
+    },
+    {
+      "school": "한국형사·법무정책연구원",
+      "category": "정출연·연구소",
+      "title": "2026년도 제14차 채용 [청년인턴, 취업지원대상자 제한경쟁]",
+      "region": "대전",
+      "url": "https://kicj.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=274833",
+      "date": "2026-12-14",
+      "reason": "직접",
+      "deadline": "2026-12-28",
+      "first_seen": "2026-12-14",
+      "dl_tried": 5,
+      "info": {
+        "type": "인턴"
+      },
+      "dl_ver": 3,
+      "lk_ver": 2,
+      "also": [
+        "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=308038"
+      ]
+    },
+    {
       "school": "성균관대학교",
       "title": "디지털교육혁신원 교육혁신팀 자체계약직원(PD 및 디자이너) 채용 공고 (3차)",
       "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142612&srCategoryId1=20&article.offset=20&articleLimit=10",
@@ -146,15 +268,15 @@
       "category": "대학(행정직)",
       "region": "서울",
       "first_seen": "2026-12-14",
+      "dl_tried": 5,
+      "info": {
+        "type": "계약직"
+      },
       "dl_hint": {
         "len": 398,
         "snip": [],
         "att": []
       },
-      "info": {
-        "type": "계약직"
-      },
-      "dl_tried": 5,
       "dl_ver": 3,
       "lk_ver": 2
     },
@@ -256,17 +378,22 @@
       "lk_ver": 2
     },
     {
-      "school": "한국형사·법무정책연구원",
-      "category": "정출연·연구소",
-      "title": "2026년도 제14차 채용 [청년인턴, 취업지원대상자 제한경쟁]",
-      "region": "대전",
-      "url": "https://kicj.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=274833",
+      "school": "경북대학교",
+      "title": "2026년도 제5회 경북대학교 대구앵커사업단 전담직원(기간제) 채용 공고",
+      "url": "https://www.knu.ac.kr/wbbs/wbbs/bbs/btin/viewBtin.action?bbs_cde=&btin.bbs_cde=&btin.doc_no=1339000&btin.appl_no=000000&btin.page=/>&btin.search_type=&btin.search_text=&popupDeco=&btin.note_div=row&menu_idx=220",
       "date": "2026-12-14",
-      "reason": "직접",
-      "deadline": "2026-12-28",
+      "reason": "행정",
+      "deadline": "",
+      "category": "대학(행정직)",
+      "region": "대구",
       "first_seen": "2026-12-14",
+      "dl_hint": {
+        "len": 29,
+        "snip": [],
+        "att": []
+      },
       "info": {
-        "type": "인턴"
+        "type": "기간제"
       },
       "dl_tried": 5,
       "dl_ver": 3,
@@ -348,10 +475,10 @@
       "category": "대학(행정직)",
       "region": "경북",
       "first_seen": "2026-12-14",
+      "dl_tried": 5,
       "info": {
         "type": "기간제"
       },
-      "dl_tried": 5,
       "dl_ver": 3,
       "lk_ver": 2,
       "also": [
@@ -368,9 +495,37 @@
       "category": "대학(행정직)",
       "region": "경기",
       "first_seen": "2026-12-14",
+      "dl_tried": 5,
       "info": {
         "type": "계약직"
       },
+      "dl_ver": 3,
+      "lk_ver": 2
+    },
+    {
+      "school": "동아대학교",
+      "title": "[건축학과] 학사조교 채용 공고 NEW",
+      "url": "https://www.donga.ac.kr/article/bbs-65/8584093?from=%2Fcommunity%2Frecruitment",
+      "date": "2026-12-14",
+      "reason": "행정",
+      "deadline": "2026-12-24",
+      "category": "대학(행정직)",
+      "region": "부산",
+      "first_seen": "2026-12-14",
+      "dl_tried": 5,
+      "dl_ver": 3,
+      "lk_ver": 2
+    },
+    {
+      "school": "동아대학교",
+      "title": "[지식서비스경영학과] 지식서비스경영학과 학사조교 채용 공고 NEW",
+      "url": "https://www.donga.ac.kr/article/bbs-65/8584088?from=%2Fcommunity%2Frecruitment",
+      "date": "2026-12-14",
+      "reason": "행정",
+      "deadline": "2027-01-04",
+      "category": "대학(행정직)",
+      "region": "부산",
+      "first_seen": "2026-12-14",
       "dl_tried": 5,
       "dl_ver": 3,
       "lk_ver": 2
@@ -432,6 +587,7 @@
       "category": "대학(행정직)",
       "region": "경기",
       "first_seen": "2026-12-14",
+      "dl_tried": 5,
       "dl_hint": {
         "len": 8365,
         "snip": [
@@ -443,7 +599,6 @@
           "교내전화번호안내 (pdf)"
         ]
       },
-      "dl_tried": 5,
       "dl_ver": 3,
       "lk_ver": 2
     },
@@ -541,6 +696,56 @@
       "dl_tried": 5,
       "info": {
         "type": "계약직"
+      },
+      "dl_ver": 3,
+      "lk_ver": 2
+    },
+    {
+      "school": "한국보건사회연구원",
+      "category": "정출연·연구소",
+      "title": "한국보건사회연구원 계약직 채용 공고(건강보장정책연구실 및 보건의료정책연구실)",
+      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=308028",
+      "date": "2026-12-11",
+      "reason": "전국",
+      "deadline": "2026-12-28",
+      "first_seen": "2026-12-11",
+      "dl_tried": 5,
+      "info": {
+        "type": "계약직"
+      },
+      "link": "https://kihasa.recruiter.co.kr",
+      "dl_ver": 3,
+      "lk_ver": 2
+    },
+    {
+      "school": "한국수목원정원관리원",
+      "category": "공기업",
+      "title": "한국수목원정원관리원 2026년 제4차 신규직원 채용 공고",
+      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=308024",
+      "date": "2026-12-11",
+      "reason": "전국",
+      "deadline": "2026-12-28",
+      "first_seen": "2026-12-12",
+      "dl_tried": 5,
+      "info": {
+        "type": "무기계약직"
+      },
+      "link": "https://www.koagi.or.kr/www/user/bbs/BD_selectBbsList.do?q_bbsSn=1009",
+      "dl_ver": 3,
+      "lk_ver": 2
+    },
+    {
+      "school": "주택관리공단(주)",
+      "category": "공기업",
+      "title": "채용형 인턴 채용공고(주택관리공단 대전충남지사)",
+      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=308016",
+      "date": "2026-12-11",
+      "reason": "전국",
+      "deadline": "2026-12-18",
+      "first_seen": "2026-12-12",
+      "dl_tried": 5,
+      "info": {
+        "type": "인턴"
       },
       "dl_ver": 3,
       "lk_ver": 2
@@ -746,52 +951,19 @@
       "lk_ver": 2
     },
     {
-      "school": "한국보건사회연구원",
-      "category": "정출연·연구소",
-      "title": "한국보건사회연구원 계약직 채용 공고(건강보장정책연구실 및 보건의료정책연구실)",
-      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=308028",
+      "school": "동원과학기술대학교",
+      "title": "산학협력단 직업계고-전문대학 연계 지원사업 전담 직원 채용 공고[2026. 12. 17.(목) 12:00 한]",
+      "url": "http://www.dist.ac.kr/kor/CMS/Board/Board.do?mCode=MN109&mode=view&mgr_seq=66&board_seq=73947",
       "date": "2026-12-11",
-      "reason": "전국",
-      "deadline": "2026-12-28",
-      "first_seen": "2026-12-11",
-      "dl_tried": 5,
+      "reason": "행정",
+      "deadline": "2026-12-17",
+      "category": "대학(행정직)",
+      "region": "경남",
+      "first_seen": "2026-12-14",
       "info": {
         "type": "계약직"
       },
-      "link": "https://kihasa.recruiter.co.kr",
-      "dl_ver": 3,
-      "lk_ver": 2
-    },
-    {
-      "school": "한국수목원정원관리원",
-      "category": "공기업",
-      "title": "한국수목원정원관리원 2026년 제4차 신규직원 채용 공고",
-      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=308024",
-      "date": "2026-12-11",
-      "reason": "전국",
-      "deadline": "2026-12-28",
-      "first_seen": "2026-12-12",
       "dl_tried": 5,
-      "info": {
-        "type": "무기계약직"
-      },
-      "link": "https://www.koagi.or.kr/www/user/bbs/BD_selectBbsList.do?q_bbsSn=1009",
-      "dl_ver": 3,
-      "lk_ver": 2
-    },
-    {
-      "school": "주택관리공단(주)",
-      "category": "공기업",
-      "title": "채용형 인턴 채용공고(주택관리공단 대전충남지사)",
-      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=308016",
-      "date": "2026-12-11",
-      "reason": "전국",
-      "deadline": "2026-12-18",
-      "first_seen": "2026-12-12",
-      "dl_tried": 5,
-      "info": {
-        "type": "인턴"
-      },
       "dl_ver": 3,
       "lk_ver": 2
     },
@@ -811,6 +983,332 @@
       },
       "dl_ver": 3,
       "lk_ver": 2
+    },
+    {
+      "school": "한국조폐공사",
+      "category": "정출연·연구소",
+      "title": "(수정) 2027년도 제1차 한국조폐공사 제지본부 기간제근로자 채용공고",
+      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=308036",
+      "date": "2026-12-10",
+      "reason": "전국",
+      "deadline": "2026-12-24",
+      "first_seen": "2026-12-14",
+      "link": "https://www.komsco.com/kor/88/recruitment/210?pageIndex=1&searchCondition=&searchKeyword=",
+      "info": {
+        "type": "기간제"
+      },
+      "dl_tried": 5,
+      "dl_ver": 3,
+      "lk_ver": 2
+    },
+    {
+      "school": "한국에너지기술연구원",
+      "title": "2026년도 제3차 신규직원 채용(기술직/행정직) (2026. 12. 10.(목) ~ 12. 28.(월))",
+      "url": "https://www.kier.re.kr/board/view?pageNum=1&rowCnt=10&no1=551&linkId=262788&menuId=MENU00459&schType=0&schText=&boardStyle=&categoryId=&continent=&country=",
+      "date": "2026-12-10",
+      "reason": "행정",
+      "deadline": "2026-12-28",
+      "category": "정출연·연구소",
+      "first_seen": "2026-12-13",
+      "dl_tried": 5,
+      "dl_ver": 3,
+      "lk_ver": 2
+    },
+    {
+      "school": "(재)우체국물류지원단",
+      "category": "공기업",
+      "title": "우체국물류지원단 부산지사 기간제(사무직, 육아휴직대체) 채용 공고",
+      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307999",
+      "date": "2026-12-10",
+      "reason": "전국",
+      "deadline": "2026-12-17",
+      "first_seen": "2026-12-10",
+      "dl_tried": 5,
+      "info": {
+        "type": "기간제"
+      },
+      "link": "https://www.pola.or.kr",
+      "dl_ver": 3,
+      "lk_ver": 2
+    },
+    {
+      "school": "성균관대학교",
+      "title": "성균관대학교 체력증진센터(관리/운영) 임시직원 채용 공고",
+      "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142755&srCategoryId1=20&article.offset=0&articleLimit=10",
+      "date": "2026-12-10",
+      "reason": "행정",
+      "deadline": "2026-12-17",
+      "category": "대학(행정직)",
+      "region": "서울",
+      "first_seen": "2026-12-10",
+      "info": {
+        "type": "인턴"
+      },
+      "dl_tried": 5,
+      "dl_ver": 3,
+      "lk_ver": 2
+    },
+    {
+      "school": "이화여자대학교",
+      "title": "[경력] [채용] 대학건강센터 행정계약직 모집공고(~ 12/16 15:00)",
+      "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368462&article.offset=0&articleLimit=10&srCategoryId1=27&no=26",
+      "date": "2026-12-10",
+      "reason": "행정",
+      "deadline": "2026-12-16",
+      "category": "대학(행정직)",
+      "region": "서울",
+      "first_seen": "2026-12-10",
+      "info": {
+        "type": "계약직"
+      },
+      "dl_tried": 5,
+      "dl_ver": 3,
+      "lk_ver": 2
+    },
+    {
+      "school": "한국생산기술연구원",
+      "title": "2026년 제39차 직원(육아휴직대체, 별정직) 공개채용",
+      "url": "https://recruit.kitech.re.kr/announcement/detail/134",
+      "date": "",
+      "reason": "행정",
+      "deadline": "",
+      "category": "정출연·연구소",
+      "first_seen": "2026-12-10",
+      "dl_tried": 5,
+      "info": {
+        "type": "별정직"
+      },
+      "dl_hint": {
+        "len": 0,
+        "snip": [],
+        "att": []
+      },
+      "dl_ver": 3,
+      "lk_ver": 2
+    },
+    {
+      "school": "명지대학교",
+      "title": "[자연캠퍼스 IR센터] 기간제 전담직원 채용 공고 새글",
+      "url": "https://www.mju.ac.kr/bbs/mjukr/141/237951/artclView.do",
+      "date": "2026-12-10",
+      "reason": "행정",
+      "deadline": "2026-12-16",
+      "category": "대학(행정직)",
+      "region": "경기",
+      "first_seen": "2026-12-12",
+      "info": {
+        "type": "기간제",
+        "pay": "연봉 : 2,760 만원"
+      },
+      "dl_tried": 5,
+      "dl_ver": 3,
+      "lk_ver": 2
+    },
+    {
+      "school": "경북대학교",
+      "title": "2026학년도 경북대학교 학생처 학생과 제1회 기간제 계약직원 채용 공고",
+      "url": "https://www.knu.ac.kr/wbbs/wbbs/bbs/btin/viewBtin.action?bbs_cde=&btin.bbs_cde=&btin.doc_no=1338967&btin.appl_no=000000&btin.page=/>&btin.search_type=&btin.search_text=&popupDeco=&btin.note_div=row&menu_idx=220",
+      "date": "2026-12-10",
+      "reason": "행정",
+      "deadline": "",
+      "category": "대학(행정직)",
+      "region": "대구",
+      "first_seen": "2026-12-14",
+      "dl_hint": {
+        "len": 29,
+        "snip": [],
+        "att": []
+      },
+      "info": {
+        "type": "기간제"
+      },
+      "dl_tried": 5,
+      "dl_ver": 3,
+      "lk_ver": 2
+    },
+    {
+      "school": "경북대학교",
+      "title": "2026년 컴퓨터학부 글로컬대학사업 (ICT융합학부) 운영 계약직원 채용 공고",
+      "url": "https://www.knu.ac.kr/wbbs/wbbs/bbs/btin/viewBtin.action?bbs_cde=&btin.bbs_cde=&btin.doc_no=1338962&btin.appl_no=000000&btin.page=/>&btin.search_type=&btin.search_text=&popupDeco=&btin.note_div=row&menu_idx=220",
+      "date": "2026-12-10",
+      "reason": "행정",
+      "deadline": "",
+      "category": "대학(행정직)",
+      "region": "대구",
+      "first_seen": "2026-12-14",
+      "dl_hint": {
+        "len": 29,
+        "snip": [],
+        "att": []
+      },
+      "info": {
+        "type": "계약직"
+      },
+      "dl_tried": 5,
+      "dl_ver": 3,
+      "lk_ver": 2
+    },
+    {
+      "school": "국립목포해양대학교",
+      "title": "2026년 제8회 국립목포해양대학교 일반직공무원 경력경쟁채용 공고(해양수산 9급)",
+      "url": "https://www.mmu.ac.kr/main/board/393/1/read/90460",
+      "date": "2026-12-10",
+      "reason": "행정",
+      "deadline": "2026-12-18",
+      "category": "대학(행정직)",
+      "region": "전남",
+      "first_seen": "2026-12-10",
+      "dl_tried": 5,
+      "dl_ver": 3,
+      "lk_ver": 2
+    },
+    {
+      "school": "서울과학기술대학교",
+      "title": "서울과학기술대학교 국가공무원 전입(지방공무원 경력경쟁채용) 희망자(사서8급) 공개모집 공고",
+      "url": "https://www.seoultech.ac.kr/service/info/recruit/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=3601&bidx=898620&qidx=3601&cate=10&allboard=false&nowpage=1",
+      "date": "2026-12-10",
+      "reason": "목록",
+      "deadline": "",
+      "region": "서울",
+      "category": "대학",
+      "first_seen": "2026-12-10",
+      "dl_tried": 5,
+      "dl_hint": {
+        "len": 2502,
+        "snip": [
+          "서울과학기술대학교 - 정보·민원서비스 - 대학정보알림 - 채용정보 본문내용 바로가기 메인메뉴 바로가기 서브메뉴 바로가기 대학소개 서울과기대 소개 열린총장실 대학현황 대학조직 대학상징 홍보관 ",
+          "·창업 취업진로본부 현장실습지원센터 창업지원단 정보·민원서비스 대학정보알림 정보공개 정보서비스안내 온라인민원센터 청렴행정 갑질신고센터 유실물 센터 SEOULTECH광장 학생 학생포탈 eClass EPiC folio ",
+          "·창업 취업진로본부 현장실습지원센터 창업지원단 정보·민원서비스 대학정보알림 정보공개 정보서비스안내 온라인민원센터 청렴행정 갑질신고센터 유실물 센터 SEOULTECH광장 대학정보알림 대학정보알림 정보공개 정보서비스안내",
+          "코로나바이러스19 대응안내 재정위원회 카드뉴스 정보·민원서비스 대학정보알림 대학공지사항 학사공지 장학공지 대학원공지 취업공지 대학입찰 채용정보 공모/외부행사 등록금심의위원회 코로나바이러스19 대응안내 코로나-19 대"
+        ],
+        "att": [
+          "자료",
+          "서울과학기술대학교 국가공무원 전입(지방공무원 경력경쟁채용) 희망자(사서8"
+        ]
+      },
+      "dl_ver": 3,
+      "lk_ver": 2
+    },
+    {
+      "school": "경기대학교",
+      "title": "[소프트웨어경영대학] 교학팀 행정조교 모집 [2027.1.1부]",
+      "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do;jsessionid=6954AB2C18CF7490FD4161614265F44E?key=5142&bbsNo=683&nttNo=627646&pageUnit=10&searchCnd=all",
+      "date": "",
+      "reason": "행정",
+      "deadline": "",
+      "category": "대학(행정직)",
+      "region": "경기",
+      "first_seen": "2026-12-10",
+      "dl_hint": {
+        "len": 3161,
+        "snip": [
+          "학팀 행정조교 채용 안내> 1. 모집인원: 1명 2. 접수기간: 2026.12.10 ~ 3. 제출서류 및 제출처(방문접수 또는 이메일접수) 가. 입사지원서 1부 나. 자기소개서 1부 다. 개인정보의 수집 및 이용 동",
+          " 2026.12.10 ~ 3. 제출서류 및 제출처(방문접수 또는 이메일접수) 가. 입사지원서 1부 나. 자기소개서 1부 다. 개인정보의 수집 및 이용 동의서 1부 -사무실 위치: 수원캠퍼스 4강의동(예지관) 4002",
+          "10 ~ 3. 제출서류 및 제출처(방문접수 또는 이메일접수) 가. 입사지원서 1부 나. 자기소개서 1부 다. 개인정보의 수집 및 이용 동의서 1부 -사무실 위치: 수원캠퍼스 4강의동(예지관) 4002호 소프트웨어경영",
+          "서류 및 제출처(방문접수 또는 이메일접수) 가. 입사지원서 1부 나. 자기소개서 1부 다. 개인정보의 수집 및 이용 동의서 1부 -사무실 위치: 수원캠퍼스 4강의동(예지관) 4002호 소프트웨어경영대학 교학팀 -이메"
+        ],
+        "att": [
+          "다운로드",
+          "미리보기"
+        ]
+      },
+      "dl_tried": 5,
+      "dl_ver": 3,
+      "lk_ver": 2
+    },
+    {
+      "school": "동아대학교",
+      "title": "[소프트웨어대학] 학사조교 채용 공고 UPDATED",
+      "url": "https://www.donga.ac.kr/article/bbs-65/8584073?from=%2Fcommunity%2Frecruitment",
+      "date": "2026-12-10",
+      "reason": "행정",
+      "deadline": "2026-12-17",
+      "category": "대학(행정직)",
+      "region": "부산",
+      "first_seen": "2026-12-14",
+      "dl_tried": 5,
+      "dl_ver": 3,
+      "lk_ver": 2
+    },
+    {
+      "school": "차의과학대학교",
+      "title": "차의과학대학교 창업지원단 창업교육센터 직원 모집 공고 (~12.17.(목)까지)",
+      "url": "https://www.cha.ac.kr/%EB%8C%80%ED%95%99%EC%83%9D%ED%99%9C/%EC%BB%A4%EB%AE%A4%EB%8B%88%ED%8B%B0/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/%ED%86%B5%ED%95%A9%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/?mod=document&uid=23152",
+      "date": "2026-12-10",
+      "reason": "행정",
+      "deadline": "2026-12-17",
+      "category": "대학(행정직)",
+      "region": "경기",
+      "first_seen": "2026-12-11",
+      "dl_tried": 5,
+      "dl_ver": 3,
+      "lk_ver": 2
+    },
+    {
+      "school": "한성대학교",
+      "title": "한성공지 [한성프레스센터] 한성대학교 프레스센터 직원(계약직) 채용 공고",
+      "url": "https://www.hansung.ac.kr/bbs/hansung/2127/226676/artclView.do",
+      "date": "2026-12-10",
+      "reason": "행정",
+      "deadline": "2026-12-24",
+      "category": "대학(행정직)",
+      "region": "서울",
+      "first_seen": "2026-12-11",
+      "info": {
+        "type": "계약직"
+      },
+      "dl_tried": 5,
+      "dl_ver": 3,
+      "lk_ver": 2
+    },
+    {
+      "school": "성운대학교",
+      "title": "성운대학교 직원 채용 공고",
+      "url": "https://www.sw.ac.kr/sw/promotion/employment.do?mode=view&articleNo=5302&article.offset=0&articleLimit=10",
+      "date": "",
+      "reason": "행정",
+      "deadline": "",
+      "category": "대학(행정직)",
+      "region": "경북",
+      "first_seen": "2026-12-10",
+      "dl_hint": {
+        "len": 4901,
+        "snip": [
+          "장애인고용촉진및직업재활법에 따라 장애인 우대 □ 서류 접수 O 접수기간 : 2026. 10. 01.(목) ~ 10. 08.(목) O 제출서류 : ① 기본정보 : 증명사진 첨부 ② 자기소개서 ③ 학력 : 졸업 및 성적",
+          "촉진및직업재활법에 따라 장애인 우대 □ 서류 접수 O 접수기간 : 2026. 10. 01.(목) ~ 10. 08.(목) O 제출서류 : ① 기본정보 : 증명사진 첨부 ② 자기소개서 ③ 학력 : 졸업 및 성적증명서 (",
+          "자의 경우 재직증명서 또는 사업자등록증 제출 ▪ 임용지원서에 기재한 모든 경력에 대한 증명서 제출 ( 증명서를 첨부하지 않은 경력은 인정하지 않음 ) ⑤ 외국어 : 외국어 성적 증명서류 각 1 부 첨부 ⑥ 자격 / ",
+          "일자를 기준으로 3 개월 내에 발급된 것이어야 함 O 접수방법 : 성운대학교 교직원 채용사이트에서 온라인 접수 O 접수처 : https://recruit.sw.ac.kr □ 기타사항 O 이 공고에 명시되지 않은 사항"
+        ],
+        "att": []
+      },
+      "info": {
+        "type": "시간제"
+      },
+      "dl_tried": 5,
+      "dl_ver": 3,
+      "lk_ver": 2
+    },
+    {
+      "school": "인하공업전문대학",
+      "title": "건축학과 학과사무실 직원 채용 공고",
+      "url": "https://www.inhatc.ac.kr/bbs/kr/19/111825/artclView.do",
+      "date": "2026-12-10",
+      "reason": "행정",
+      "deadline": "",
+      "category": "대학(행정직)",
+      "region": "인천",
+      "first_seen": "2026-12-10",
+      "dl_hint": {
+        "len": 104,
+        "snip": [],
+        "att": []
+      },
+      "dl_tried": 5,
+      "dl_ver": 3,
+      "lk_ver": 2,
+      "also": [
+        "https://www.inhatc.ac.kr/bbs/kr/19/111825/artclView.do"
+      ]
     },
     {
       "school": "충남대 문헌정보학과(사서 공고 모음)",
@@ -921,255 +1419,57 @@
       "lk_ver": 2
     },
     {
-      "school": "한국에너지기술연구원",
-      "title": "2026년도 제3차 신규직원 채용(기술직/행정직) (2026. 12. 10.(목) ~ 12. 28.(월))",
-      "url": "https://www.kier.re.kr/board/view?pageNum=1&rowCnt=10&no1=551&linkId=262788&menuId=MENU00459&schType=0&schText=&boardStyle=&categoryId=&continent=&country=",
-      "date": "2026-12-10",
-      "reason": "행정",
-      "deadline": "2026-12-28",
+      "school": "한국학중앙연구원",
       "category": "정출연·연구소",
-      "first_seen": "2026-12-13",
-      "dl_tried": 5,
-      "dl_ver": 3,
-      "lk_ver": 2
-    },
-    {
-      "school": "성균관대학교",
-      "title": "성균관대학교 체력증진센터(관리/운영) 임시직원 채용 공고",
-      "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142755&srCategoryId1=20&article.offset=0&articleLimit=10",
-      "date": "2026-12-10",
-      "reason": "행정",
-      "deadline": "2026-12-17",
-      "category": "대학(행정직)",
-      "region": "서울",
-      "first_seen": "2026-12-10",
-      "info": {
-        "type": "인턴"
-      },
-      "dl_tried": 5,
-      "dl_ver": 3,
-      "lk_ver": 2
-    },
-    {
-      "school": "이화여자대학교",
-      "title": "[경력] [채용] 대학건강센터 행정계약직 모집공고(~ 12/16 15:00)",
-      "url": "https://www.ewha.ac.kr/ewha/news/notice.do?mode=view&articleNo=368462&article.offset=0&articleLimit=10&srCategoryId1=27&no=26",
-      "date": "2026-12-10",
-      "reason": "행정",
-      "deadline": "2026-12-16",
-      "category": "대학(행정직)",
-      "region": "서울",
-      "first_seen": "2026-12-10",
-      "info": {
-        "type": "계약직"
-      },
-      "dl_tried": 5,
-      "dl_ver": 3,
-      "lk_ver": 2
-    },
-    {
-      "school": "한국생산기술연구원",
-      "title": "2026년 제39차 직원(육아휴직대체, 별정직) 공개채용",
-      "url": "https://recruit.kitech.re.kr/announcement/detail/134",
-      "date": "",
-      "reason": "행정",
-      "deadline": "",
-      "category": "정출연·연구소",
-      "first_seen": "2026-12-10",
-      "dl_tried": 5,
-      "info": {
-        "type": "별정직"
-      },
-      "dl_hint": {
-        "len": 0,
-        "snip": [],
-        "att": []
-      },
-      "dl_ver": 3,
-      "lk_ver": 2
-    },
-    {
-      "school": "명지대학교",
-      "title": "[자연캠퍼스 IR센터] 기간제 전담직원 채용 공고 새글",
-      "url": "https://www.mju.ac.kr/bbs/mjukr/141/237951/artclView.do",
-      "date": "2026-12-10",
-      "reason": "행정",
-      "deadline": "2026-12-16",
-      "category": "대학(행정직)",
-      "region": "경기",
-      "first_seen": "2026-12-12",
-      "info": {
-        "type": "기간제",
-        "pay": "연봉 : 2,760 만원"
-      },
-      "dl_tried": 5,
-      "dl_ver": 3,
-      "lk_ver": 2
-    },
-    {
-      "school": "국립목포해양대학교",
-      "title": "2026년 제8회 국립목포해양대학교 일반직공무원 경력경쟁채용 공고(해양수산 9급)",
-      "url": "https://www.mmu.ac.kr/main/board/393/1/read/90460",
-      "date": "2026-12-10",
-      "reason": "행정",
-      "deadline": "2026-12-18",
-      "category": "대학(행정직)",
-      "region": "전남",
-      "first_seen": "2026-12-10",
-      "dl_tried": 5,
-      "dl_ver": 3,
-      "lk_ver": 2
-    },
-    {
-      "school": "서울과학기술대학교",
-      "title": "서울과학기술대학교 국가공무원 전입(지방공무원 경력경쟁채용) 희망자(사서8급) 공개모집 공고",
-      "url": "https://www.seoultech.ac.kr/service/info/recruit/?do=commonview&searchtext=&searchtype=-1&nowpage=1&bnum=3601&bidx=898620&qidx=3601&cate=10&allboard=false&nowpage=1",
-      "date": "2026-12-10",
-      "reason": "목록",
-      "deadline": "",
-      "region": "서울",
-      "category": "대학",
-      "first_seen": "2026-12-10",
-      "dl_tried": 5,
-      "dl_hint": {
-        "len": 2502,
-        "snip": [
-          "서울과학기술대학교 - 정보·민원서비스 - 대학정보알림 - 채용정보 본문내용 바로가기 메인메뉴 바로가기 서브메뉴 바로가기 대학소개 서울과기대 소개 열린총장실 대학현황 대학조직 대학상징 홍보관 ",
-          "·창업 취업진로본부 현장실습지원센터 창업지원단 정보·민원서비스 대학정보알림 정보공개 정보서비스안내 온라인민원센터 청렴행정 갑질신고센터 유실물 센터 SEOULTECH광장 학생 학생포탈 eClass EPiC folio ",
-          "·창업 취업진로본부 현장실습지원센터 창업지원단 정보·민원서비스 대학정보알림 정보공개 정보서비스안내 온라인민원센터 청렴행정 갑질신고센터 유실물 센터 SEOULTECH광장 대학정보알림 대학정보알림 정보공개 정보서비스안내",
-          "코로나바이러스19 대응안내 재정위원회 카드뉴스 정보·민원서비스 대학정보알림 대학공지사항 학사공지 장학공지 대학원공지 취업공지 대학입찰 채용정보 공모/외부행사 등록금심의위원회 코로나바이러스19 대응안내 코로나-19 대"
-        ],
-        "att": [
-          "자료",
-          "서울과학기술대학교 국가공무원 전입(지방공무원 경력경쟁채용) 희망자(사서8"
-        ]
-      },
-      "dl_ver": 3,
-      "lk_ver": 2
-    },
-    {
-      "school": "경기대학교",
-      "title": "[소프트웨어경영대학] 교학팀 행정조교 모집 [2027.1.1부]",
-      "url": "https://www.kyonggi.ac.kr/www/selectBbsNttView.do;jsessionid=6954AB2C18CF7490FD4161614265F44E?key=5142&bbsNo=683&nttNo=627646&pageUnit=10&searchCnd=all",
-      "date": "",
-      "reason": "행정",
-      "deadline": "",
-      "category": "대학(행정직)",
-      "region": "경기",
-      "first_seen": "2026-12-10",
-      "dl_hint": {
-        "len": 3161,
-        "snip": [
-          "학팀 행정조교 채용 안내> 1. 모집인원: 1명 2. 접수기간: 2026.12.10 ~ 3. 제출서류 및 제출처(방문접수 또는 이메일접수) 가. 입사지원서 1부 나. 자기소개서 1부 다. 개인정보의 수집 및 이용 동",
-          " 2026.12.10 ~ 3. 제출서류 및 제출처(방문접수 또는 이메일접수) 가. 입사지원서 1부 나. 자기소개서 1부 다. 개인정보의 수집 및 이용 동의서 1부 -사무실 위치: 수원캠퍼스 4강의동(예지관) 4002",
-          "10 ~ 3. 제출서류 및 제출처(방문접수 또는 이메일접수) 가. 입사지원서 1부 나. 자기소개서 1부 다. 개인정보의 수집 및 이용 동의서 1부 -사무실 위치: 수원캠퍼스 4강의동(예지관) 4002호 소프트웨어경영",
-          "서류 및 제출처(방문접수 또는 이메일접수) 가. 입사지원서 1부 나. 자기소개서 1부 다. 개인정보의 수집 및 이용 동의서 1부 -사무실 위치: 수원캠퍼스 4강의동(예지관) 4002호 소프트웨어경영대학 교학팀 -이메"
-        ],
-        "att": [
-          "다운로드",
-          "미리보기"
-        ]
-      },
-      "dl_tried": 5,
-      "dl_ver": 3,
-      "lk_ver": 2
-    },
-    {
-      "school": "차의과학대학교",
-      "title": "차의과학대학교 창업지원단 창업교육센터 직원 모집 공고 (~12.17.(목)까지)",
-      "url": "https://www.cha.ac.kr/%EB%8C%80%ED%95%99%EC%83%9D%ED%99%9C/%EC%BB%A4%EB%AE%A4%EB%8B%88%ED%8B%B0/%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/%ED%86%B5%ED%95%A9%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD/?mod=document&uid=23152",
-      "date": "2026-12-10",
-      "reason": "행정",
-      "deadline": "2026-12-17",
-      "category": "대학(행정직)",
-      "region": "경기",
-      "first_seen": "2026-12-11",
-      "dl_tried": 5,
-      "dl_ver": 3,
-      "lk_ver": 2
-    },
-    {
-      "school": "한성대학교",
-      "title": "한성공지 [한성프레스센터] 한성대학교 프레스센터 직원(계약직) 채용 공고",
-      "url": "https://www.hansung.ac.kr/bbs/hansung/2127/226676/artclView.do",
-      "date": "2026-12-10",
-      "reason": "행정",
-      "deadline": "2026-12-24",
-      "category": "대학(행정직)",
-      "region": "서울",
-      "first_seen": "2026-12-11",
-      "info": {
-        "type": "계약직"
-      },
-      "dl_tried": 5,
-      "dl_ver": 3,
-      "lk_ver": 2
-    },
-    {
-      "school": "성운대학교",
-      "title": "성운대학교 직원 채용 공고",
-      "url": "https://www.sw.ac.kr/sw/promotion/employment.do?mode=view&articleNo=5302&article.offset=0&articleLimit=10",
-      "date": "",
-      "reason": "행정",
-      "deadline": "",
-      "category": "대학(행정직)",
-      "region": "경북",
-      "first_seen": "2026-12-10",
-      "dl_hint": {
-        "len": 4901,
-        "snip": [
-          "장애인고용촉진및직업재활법에 따라 장애인 우대 □ 서류 접수 O 접수기간 : 2026. 10. 01.(목) ~ 10. 08.(목) O 제출서류 : ① 기본정보 : 증명사진 첨부 ② 자기소개서 ③ 학력 : 졸업 및 성적",
-          "촉진및직업재활법에 따라 장애인 우대 □ 서류 접수 O 접수기간 : 2026. 10. 01.(목) ~ 10. 08.(목) O 제출서류 : ① 기본정보 : 증명사진 첨부 ② 자기소개서 ③ 학력 : 졸업 및 성적증명서 (",
-          "자의 경우 재직증명서 또는 사업자등록증 제출 ▪ 임용지원서에 기재한 모든 경력에 대한 증명서 제출 ( 증명서를 첨부하지 않은 경력은 인정하지 않음 ) ⑤ 외국어 : 외국어 성적 증명서류 각 1 부 첨부 ⑥ 자격 / ",
-          "일자를 기준으로 3 개월 내에 발급된 것이어야 함 O 접수방법 : 성운대학교 교직원 채용사이트에서 온라인 접수 O 접수처 : https://recruit.sw.ac.kr □ 기타사항 O 이 공고에 명시되지 않은 사항"
-        ],
-        "att": []
-      },
-      "info": {
-        "type": "시간제"
-      },
-      "dl_tried": 5,
-      "dl_ver": 3,
-      "lk_ver": 2
-    },
-    {
-      "school": "인하공업전문대학",
-      "title": "건축학과 학과사무실 직원 채용 공고",
-      "url": "https://www.inhatc.ac.kr/bbs/kr/19/111825/artclView.do",
-      "date": "2026-12-10",
-      "reason": "행정",
-      "deadline": "",
-      "category": "대학(행정직)",
-      "region": "인천",
-      "first_seen": "2026-12-10",
-      "dl_hint": {
-        "len": 104,
-        "snip": [],
-        "att": []
-      },
-      "dl_tried": 5,
-      "dl_ver": 3,
-      "lk_ver": 2,
-      "also": [
-        "https://www.inhatc.ac.kr/bbs/kr/19/111825/artclView.do"
-      ]
-    },
-    {
-      "school": "(재)우체국물류지원단",
-      "category": "공기업",
-      "title": "우체국물류지원단 부산지사 기간제(사무직, 육아휴직대체) 채용 공고",
-      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307999",
-      "date": "2026-12-10",
+      "title": "2027년도 한국학중앙연구원 한국학대학원 교학실 청년인턴 채용 공고",
+      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307975",
+      "date": "2026-12-09",
       "reason": "전국",
-      "deadline": "2026-12-17",
-      "first_seen": "2026-12-10",
+      "deadline": "2026-12-23",
+      "first_seen": "2026-12-09",
       "dl_tried": 5,
       "info": {
         "type": "기간제"
       },
-      "link": "https://www.pola.or.kr",
       "dl_ver": 3,
       "lk_ver": 2
+    },
+    {
+      "school": "과학기술정책연구원",
+      "category": "정출연·연구소",
+      "title": "과학기술정책연구원 5차 전문연구직/행정직(계약직)(재공고) 채용",
+      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307963",
+      "date": "2026-12-09",
+      "reason": "전국",
+      "deadline": "2026-12-24",
+      "first_seen": "2026-12-09",
+      "dl_tried": 5,
+      "info": {
+        "type": "계약직"
+      },
+      "link": "https://stepi.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=274900",
+      "dl_ver": 3,
+      "lk_ver": 2
+    },
+    {
+      "school": "한국농촌경제연구원",
+      "category": "정출연·연구소",
+      "title": "한국농촌경제연구원 2026-15차 계약직 채용 공고",
+      "region": "",
+      "url": "https://krei.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=274924",
+      "date": "2026-12-09",
+      "reason": "직접",
+      "deadline": "2026-12-23",
+      "first_seen": "2026-12-12",
+      "dl_tried": 5,
+      "info": {
+        "type": "계약직"
+      },
+      "dl_ver": 3,
+      "lk_ver": 2,
+      "also": [
+        "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=308031"
+      ]
     },
     {
       "school": "GIST(광주과학기술원)",
@@ -1207,6 +1507,56 @@
       "category": "과기원",
       "first_seen": "2026-12-09",
       "dl_tried": 5,
+      "dl_ver": 3,
+      "lk_ver": 2
+    },
+    {
+      "school": "영상물등급위원회",
+      "category": "공기업",
+      "title": "영상물등급위원회 2027년도 정규직(일반행정) 신입 채용 공고",
+      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307984",
+      "date": "2026-12-09",
+      "reason": "전국",
+      "deadline": "2026-12-23",
+      "first_seen": "2026-12-10",
+      "dl_tried": 5,
+      "info": {
+        "type": "정규직"
+      },
+      "link": "https://kmrb.or.kr/main/na/ntt/selectNttInfo.do?bbsId=1009&nttSn=99985&mi=1111&currPage=1&category=&listCo=10&searchType=all&searchValue=",
+      "dl_ver": 3,
+      "lk_ver": 2
+    },
+    {
+      "school": "주택관리공단(주)",
+      "category": "공기업",
+      "title": "채용형 인턴 채용공고(주택관리공단 충북지사)",
+      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307964",
+      "date": "2026-12-09",
+      "reason": "전국",
+      "deadline": "2026-12-16",
+      "first_seen": "2026-12-12",
+      "dl_tried": 5,
+      "info": {
+        "type": "인턴"
+      },
+      "dl_ver": 3,
+      "lk_ver": 2
+    },
+    {
+      "school": "대한법률구조공단",
+      "category": "공기업",
+      "title": "대한법률구조공단 평택출장소 청년인턴 공개경쟁 채용시험 공고",
+      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307923",
+      "date": "2026-12-09",
+      "reason": "전국",
+      "deadline": "2026-12-24",
+      "first_seen": "2026-12-12",
+      "dl_tried": 5,
+      "info": {
+        "type": "인턴"
+      },
+      "link": "https://klac.or.kr/notification/hireNotice/selectHireNoticeView.do?boardCode=241&contentId=AD_0000171589",
       "dl_ver": 3,
       "lk_ver": 2
     },
@@ -1265,23 +1615,6 @@
         "type": "계약직"
       },
       "dl_tried": 5,
-      "dl_ver": 3,
-      "lk_ver": 2
-    },
-    {
-      "school": "한국농촌경제연구원",
-      "category": "정출연·연구소",
-      "title": "한국농촌경제연구원 2026-15차 계약직 채용 공고",
-      "region": "",
-      "url": "https://krei.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=274924",
-      "date": "2026-12-09",
-      "reason": "직접",
-      "deadline": "2026-12-23",
-      "first_seen": "2026-12-12",
-      "dl_tried": 5,
-      "info": {
-        "type": "계약직"
-      },
       "dl_ver": 3,
       "lk_ver": 2
     },
@@ -1358,6 +1691,23 @@
       "lk_ver": 2
     },
     {
+      "school": "동아대학교",
+      "title": "[대학원(스마트생산융합시스템공학과)] 계약학과 계약직원 채용 공고 UPDATED",
+      "url": "https://www.donga.ac.kr/article/bbs-65/8584064?from=%2Fcommunity%2Frecruitment",
+      "date": "2026-12-09",
+      "reason": "행정",
+      "deadline": "2026-12-14",
+      "category": "대학(행정직)",
+      "region": "부산",
+      "first_seen": "2026-12-14",
+      "info": {
+        "type": "계약직"
+      },
+      "dl_tried": 5,
+      "dl_ver": 3,
+      "lk_ver": 2
+    },
+    {
       "school": "세종대학교",
       "title": "세종대학교 미래교육원 행정조교 모집(~12/18)",
       "url": "https://www.sejong.ac.kr/kor/intro/notice8.do?mode=view&articleNo=897821&article.offset=0&articleLimit=10",
@@ -1385,89 +1735,6 @@
         "type": "계약직"
       },
       "dl_tried": 5,
-      "dl_ver": 3,
-      "lk_ver": 2
-    },
-    {
-      "school": "한국학중앙연구원",
-      "category": "정출연·연구소",
-      "title": "2027년도 한국학중앙연구원 한국학대학원 교학실 청년인턴 채용 공고",
-      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307975",
-      "date": "2026-12-09",
-      "reason": "전국",
-      "deadline": "2026-12-23",
-      "first_seen": "2026-12-09",
-      "dl_tried": 5,
-      "info": {
-        "type": "기간제"
-      },
-      "dl_ver": 3,
-      "lk_ver": 2
-    },
-    {
-      "school": "과학기술정책연구원",
-      "category": "정출연·연구소",
-      "title": "과학기술정책연구원 5차 전문연구직/행정직(계약직)(재공고) 채용",
-      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307963",
-      "date": "2026-12-09",
-      "reason": "전국",
-      "deadline": "2026-12-24",
-      "first_seen": "2026-12-09",
-      "dl_tried": 5,
-      "info": {
-        "type": "계약직"
-      },
-      "link": "https://stepi.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=274900",
-      "dl_ver": 3,
-      "lk_ver": 2
-    },
-    {
-      "school": "영상물등급위원회",
-      "category": "공기업",
-      "title": "영상물등급위원회 2027년도 정규직(일반행정) 신입 채용 공고",
-      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307984",
-      "date": "2026-12-09",
-      "reason": "전국",
-      "deadline": "2026-12-23",
-      "first_seen": "2026-12-10",
-      "dl_tried": 5,
-      "info": {
-        "type": "정규직"
-      },
-      "link": "https://kmrb.or.kr/main/na/ntt/selectNttInfo.do?bbsId=1009&nttSn=99985&mi=1111&currPage=1&category=&listCo=10&searchType=all&searchValue=",
-      "dl_ver": 3,
-      "lk_ver": 2
-    },
-    {
-      "school": "주택관리공단(주)",
-      "category": "공기업",
-      "title": "채용형 인턴 채용공고(주택관리공단 충북지사)",
-      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307964",
-      "date": "2026-12-09",
-      "reason": "전국",
-      "deadline": "2026-12-16",
-      "first_seen": "2026-12-12",
-      "dl_tried": 5,
-      "info": {
-        "type": "인턴"
-      },
-      "dl_ver": 3,
-      "lk_ver": 2
-    },
-    {
-      "school": "대한법률구조공단",
-      "category": "공기업",
-      "title": "대한법률구조공단 평택출장소 청년인턴 공개경쟁 채용시험 공고",
-      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307923",
-      "date": "2026-12-09",
-      "reason": "전국",
-      "deadline": "2026-12-24",
-      "first_seen": "2026-12-12",
-      "dl_tried": 5,
-      "info": {
-        "type": "인턴"
-      },
-      "link": "https://klac.or.kr/notification/hireNotice/selectHireNoticeView.do?boardCode=241&contentId=AD_0000171589",
       "dl_ver": 3,
       "lk_ver": 2
     },
@@ -1556,122 +1823,18 @@
       ]
     },
     {
-      "school": "고려대학교",
-      "category": "대학",
-      "title": "고려대학교 도서관 학술정보큐레이션팀 야간 담당 직원 모집",
-      "region": "서울",
-      "url": "https://gmsportal.korea.ac.kr/modules/ngen/njob/NPER3201Q.xrf?menu_pgm_id=NJOB02.NPER3201Q.00&req_gbn=ext#719520262R0233010001",
-      "date": "2026-12-08",
-      "reason": "직접",
-      "deadline": "2026-12-16",
-      "first_seen": "2026-12-08",
-      "dl_tried": 5,
-      "dl_ver": 3,
-      "lk_ver": 2
-    },
-    {
-      "school": "상명대학교",
-      "title": "[직원채용] 상명대학교(천안) 앵커사업팀 계약직원 채용 공고",
-      "url": "https://www.smu.ac.kr/kor/intro/recruitment.do?mode=view&articleNo=771054&article.offset=0&articleLimit=10",
-      "date": "2026-12-08",
-      "reason": "행정",
-      "deadline": "",
-      "category": "대학(행정직)",
-      "region": "서울",
-      "first_seen": "2026-12-09",
-      "dl_hint": {
-        "len": 2802,
-        "snip": [],
-        "att": [
-          "교수프로필",
-          "교수프로필"
-        ]
-      },
-      "info": {
-        "type": "계약직"
-      },
-      "dl_tried": 5,
-      "dl_ver": 3,
-      "lk_ver": 2
-    },
-    {
-      "school": "상명대학교",
-      "title": "[기타채용] 상명대학교 천안산학협력단 창업보육센터 한시계약직원 채용 재공고",
-      "url": "https://www.smu.ac.kr/kor/intro/recruitment.do?mode=view&articleNo=771045&article.offset=0&articleLimit=10",
-      "date": "2026-12-08",
-      "reason": "행정",
-      "deadline": "",
-      "category": "대학(행정직)",
-      "region": "서울",
-      "first_seen": "2026-12-08",
-      "dl_hint": {
-        "len": 2834,
-        "snip": [
-          "26-12-08 조회수 904 채용 공고문.hwpx 지원서 및 자기소개서 서식.hwpx 페이스북공유하기 트위터공유하기 url복사하기 다음글 다음글이 없습니다. 이전글 상명대학교 서울앵커사업단 책임급 연구원 채용 공고"
-        ],
-        "att": [
-          "교수프로필",
-          "교수프로필",
-          "채용 공고문.hwpx",
-          "지원서 및 자기소개서 서식.hwpx"
-        ]
-      },
-      "info": {
-        "type": "계약직"
-      },
-      "dl_tried": 5,
-      "dl_ver": 3,
-      "lk_ver": 2,
-      "also": [
-        "https://www.smu.ac.kr/kor/intro/recruitment.do?mode=view&articleNo=770547&article.offset=0&articleLimit=10",
-        "https://www.smu.ac.kr/kor/intro/recruitment.do?mode=view&articleNo=770547&article.offset=0&articleLimit=10",
-        "https://www.smu.ac.kr/kor/intro/recruitment.do?mode=view&articleNo=770547&article.offset=0&articleLimit=10",
-        "https://www.smu.ac.kr/kor/intro/recruitment.do?mode=view&articleNo=770547&article.offset=0&articleLimit=10",
-        "https://www.smu.ac.kr/kor/intro/recruitment.do?mode=view&articleNo=770547&article.offset=0&articleLimit=10",
-        "https://www.smu.ac.kr/kor/intro/recruitment.do?mode=view&articleNo=770547&article.offset=0&articleLimit=10",
-        "https://www.smu.ac.kr/kor/intro/recruitment.do?mode=view&articleNo=770547&article.offset=0&articleLimit=10",
-        "https://www.smu.ac.kr/kor/intro/recruitment.do?mode=view&articleNo=770547&article.offset=0&articleLimit=10",
-        "https://www.smu.ac.kr/kor/intro/recruitment.do?mode=view&articleNo=770547&article.offset=0&articleLimit=10",
-        "https://www.smu.ac.kr/kor/intro/recruitment.do?mode=view&articleNo=770547&article.offset=0&articleLimit=10",
-        "https://www.smu.ac.kr/kor/intro/recruitment.do?mode=view&articleNo=770547&article.offset=0&articleLimit=10",
-        "https://www.smu.ac.kr/kor/intro/recruitment.do?mode=view&articleNo=770547&article.offset=0&articleLimit=10",
-        "https://www.smu.ac.kr/kor/intro/recruitment.do?mode=view&articleNo=770547&article.offset=0&articleLimit=10",
-        "https://www.smu.ac.kr/kor/intro/recruitment.do?mode=view&articleNo=770547&article.offset=0&articleLimit=10",
-        "https://www.smu.ac.kr/kor/intro/recruitment.do?mode=view&articleNo=770547&article.offset=0&articleLimit=10",
-        "https://www.smu.ac.kr/kor/intro/recruitment.do?mode=view&articleNo=770547&article.offset=0&articleLimit=10",
-        "https://www.smu.ac.kr/kor/intro/recruitment.do?mode=view&articleNo=770547&article.offset=0&articleLimit=10",
-        "https://www.smu.ac.kr/kor/intro/recruitment.do?mode=view&articleNo=770547&article.offset=0&articleLimit=10",
-        "https://www.smu.ac.kr/kor/intro/recruitment.do?mode=view&articleNo=770547&article.offset=0&articleLimit=10"
-      ]
-    },
-    {
-      "school": "대외경제정책연구원",
+      "school": "한국문화관광연구원",
       "category": "정출연·연구소",
-      "title": "KIEP 임시직 연구행정원급(세계지역연구1센터) 채용 공고",
-      "region": "",
-      "url": "https://kiep.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=274851",
+      "title": "한국문화관광연구원 위촉직원 채용 공고 [2026-43]",
+      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307944",
       "date": "2026-12-08",
-      "reason": "직접",
-      "deadline": "2026-12-22",
-      "first_seen": "2026-12-14",
+      "reason": "전국",
+      "deadline": "2026-12-28",
+      "first_seen": "2026-12-09",
       "dl_tried": 5,
-      "dl_ver": 3,
-      "lk_ver": 2
-    },
-    {
-      "school": "한림대학교",
-      "title": "커뮤니케이션팀 학사조교 채용 공고(~12.20.까지) 새글",
-      "url": "https://www.hallym.ac.kr/bbs/hallym/151/393662/artclView.do",
-      "date": "2026-12-08",
-      "reason": "행정",
-      "deadline": "2026-12-20",
-      "category": "대학(행정직)",
-      "region": "강원",
-      "first_seen": "2026-12-12",
       "info": {
-        "type": "계약직"
+        "type": "기간제"
       },
-      "dl_tried": 5,
       "dl_ver": 3,
       "lk_ver": 2
     },
@@ -1690,38 +1853,25 @@
         "type": "정규직"
       },
       "dl_ver": 3,
-      "lk_ver": 2
+      "lk_ver": 2,
+      "also": [
+        "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307939"
+      ]
     },
     {
-      "school": "울산대학교",
-      "title": "울산대학교 총무인사팀 계약직원 채용 2026.12.08 09:00 ~ 2026.12.17 23:59",
-      "url": "https://recruit.ulsan.ac.kr/Home.aspx?ReturnUrl=%2f",
-      "date": "2026-12-08",
-      "reason": "행정",
-      "deadline": "2026-12-17",
-      "category": "대학(행정직)",
-      "region": "울산",
-      "first_seen": "2026-12-07",
-      "dl_tried": 5,
-      "info": {
-        "type": "계약직"
-      },
-      "dl_ver": 2,
-      "lk_ver": 2
-    },
-    {
-      "school": "한국문화관광연구원",
+      "school": "대외경제정책연구원",
       "category": "정출연·연구소",
-      "title": "한국문화관광연구원 위촉직원 채용 공고 [2026-43]",
-      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307944",
+      "title": "KIEP 임시직 연구원급(APEC연구컨소시엄사무국) 및 연구행정원급(세계지역연구1센터) 채용 공고",
+      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307927",
       "date": "2026-12-08",
       "reason": "전국",
-      "deadline": "2026-12-28",
-      "first_seen": "2026-12-09",
-      "dl_tried": 5,
+      "deadline": "2026-12-22",
+      "first_seen": "2026-12-14",
+      "link": "https://www.kiep.go.kr/board.es?mid=a10507010000&bid=0031&act=view&list_no=26992&cg_code=",
       "info": {
-        "type": "기간제"
+        "type": "정규직"
       },
+      "dl_tried": 5,
       "dl_ver": 3,
       "lk_ver": 2
     },
@@ -1845,6 +1995,129 @@
       "lk_ver": 2
     },
     {
+      "school": "고려대학교",
+      "category": "대학",
+      "title": "고려대학교 도서관 학술정보큐레이션팀 야간 담당 직원 모집",
+      "region": "서울",
+      "url": "https://gmsportal.korea.ac.kr/modules/ngen/njob/NPER3201Q.xrf?menu_pgm_id=NJOB02.NPER3201Q.00&req_gbn=ext#719520262R0233010001",
+      "date": "2026-12-08",
+      "reason": "직접",
+      "deadline": "2026-12-16",
+      "first_seen": "2026-12-08",
+      "dl_tried": 5,
+      "dl_ver": 3,
+      "lk_ver": 2
+    },
+    {
+      "school": "상명대학교",
+      "title": "[직원채용] 상명대학교(천안) 앵커사업팀 계약직원 채용 공고",
+      "url": "https://www.smu.ac.kr/kor/intro/recruitment.do?mode=view&articleNo=771054&article.offset=0&articleLimit=10",
+      "date": "2026-12-08",
+      "reason": "행정",
+      "deadline": "",
+      "category": "대학(행정직)",
+      "region": "서울",
+      "first_seen": "2026-12-09",
+      "dl_hint": {
+        "len": 2802,
+        "snip": [],
+        "att": [
+          "교수프로필",
+          "교수프로필"
+        ]
+      },
+      "info": {
+        "type": "계약직"
+      },
+      "dl_tried": 5,
+      "dl_ver": 3,
+      "lk_ver": 2
+    },
+    {
+      "school": "상명대학교",
+      "title": "[기타채용] 상명대학교 천안산학협력단 창업보육센터 한시계약직원 채용 재공고",
+      "url": "https://www.smu.ac.kr/kor/intro/recruitment.do?mode=view&articleNo=771045&article.offset=0&articleLimit=10",
+      "date": "2026-12-08",
+      "reason": "행정",
+      "deadline": "",
+      "category": "대학(행정직)",
+      "region": "서울",
+      "first_seen": "2026-12-08",
+      "dl_hint": {
+        "len": 2834,
+        "snip": [
+          "26-12-08 조회수 904 채용 공고문.hwpx 지원서 및 자기소개서 서식.hwpx 페이스북공유하기 트위터공유하기 url복사하기 다음글 다음글이 없습니다. 이전글 상명대학교 서울앵커사업단 책임급 연구원 채용 공고"
+        ],
+        "att": [
+          "교수프로필",
+          "교수프로필",
+          "채용 공고문.hwpx",
+          "지원서 및 자기소개서 서식.hwpx"
+        ]
+      },
+      "info": {
+        "type": "계약직"
+      },
+      "dl_tried": 5,
+      "dl_ver": 3,
+      "lk_ver": 2,
+      "also": [
+        "https://www.smu.ac.kr/kor/intro/recruitment.do?mode=view&articleNo=770547&article.offset=0&articleLimit=10",
+        "https://www.smu.ac.kr/kor/intro/recruitment.do?mode=view&articleNo=770547&article.offset=0&articleLimit=10",
+        "https://www.smu.ac.kr/kor/intro/recruitment.do?mode=view&articleNo=770547&article.offset=0&articleLimit=10",
+        "https://www.smu.ac.kr/kor/intro/recruitment.do?mode=view&articleNo=770547&article.offset=0&articleLimit=10",
+        "https://www.smu.ac.kr/kor/intro/recruitment.do?mode=view&articleNo=770547&article.offset=0&articleLimit=10",
+        "https://www.smu.ac.kr/kor/intro/recruitment.do?mode=view&articleNo=770547&article.offset=0&articleLimit=10",
+        "https://www.smu.ac.kr/kor/intro/recruitment.do?mode=view&articleNo=770547&article.offset=0&articleLimit=10",
+        "https://www.smu.ac.kr/kor/intro/recruitment.do?mode=view&articleNo=770547&article.offset=0&articleLimit=10",
+        "https://www.smu.ac.kr/kor/intro/recruitment.do?mode=view&articleNo=770547&article.offset=0&articleLimit=10",
+        "https://www.smu.ac.kr/kor/intro/recruitment.do?mode=view&articleNo=770547&article.offset=0&articleLimit=10",
+        "https://www.smu.ac.kr/kor/intro/recruitment.do?mode=view&articleNo=770547&article.offset=0&articleLimit=10",
+        "https://www.smu.ac.kr/kor/intro/recruitment.do?mode=view&articleNo=770547&article.offset=0&articleLimit=10",
+        "https://www.smu.ac.kr/kor/intro/recruitment.do?mode=view&articleNo=770547&article.offset=0&articleLimit=10",
+        "https://www.smu.ac.kr/kor/intro/recruitment.do?mode=view&articleNo=770547&article.offset=0&articleLimit=10",
+        "https://www.smu.ac.kr/kor/intro/recruitment.do?mode=view&articleNo=770547&article.offset=0&articleLimit=10",
+        "https://www.smu.ac.kr/kor/intro/recruitment.do?mode=view&articleNo=770547&article.offset=0&articleLimit=10",
+        "https://www.smu.ac.kr/kor/intro/recruitment.do?mode=view&articleNo=770547&article.offset=0&articleLimit=10",
+        "https://www.smu.ac.kr/kor/intro/recruitment.do?mode=view&articleNo=770547&article.offset=0&articleLimit=10",
+        "https://www.smu.ac.kr/kor/intro/recruitment.do?mode=view&articleNo=770547&article.offset=0&articleLimit=10"
+      ]
+    },
+    {
+      "school": "한림대학교",
+      "title": "커뮤니케이션팀 학사조교 채용 공고(~12.20.까지) 새글",
+      "url": "https://www.hallym.ac.kr/bbs/hallym/151/393662/artclView.do",
+      "date": "2026-12-08",
+      "reason": "행정",
+      "deadline": "2026-12-20",
+      "category": "대학(행정직)",
+      "region": "강원",
+      "first_seen": "2026-12-12",
+      "info": {
+        "type": "계약직"
+      },
+      "dl_tried": 5,
+      "dl_ver": 3,
+      "lk_ver": 2
+    },
+    {
+      "school": "울산대학교",
+      "title": "울산대학교 총무인사팀 계약직원 채용 2026.12.08 09:00 ~ 2026.12.17 23:59",
+      "url": "https://recruit.ulsan.ac.kr/Home.aspx?ReturnUrl=%2f",
+      "date": "2026-12-08",
+      "reason": "행정",
+      "deadline": "2026-12-17",
+      "category": "대학(행정직)",
+      "region": "울산",
+      "first_seen": "2026-12-07",
+      "dl_tried": 5,
+      "info": {
+        "type": "계약직"
+      },
+      "dl_ver": 2,
+      "lk_ver": 2
+    },
+    {
       "school": "국립경국대학교",
       "category": "대학(행정직)",
       "title": "2026년 11차 국립경국대학교 글로컬대학 기간제 계약직원 공개채용 채용 공고",
@@ -1870,6 +2143,42 @@
       "category": "과기원",
       "first_seen": "2026-12-08",
       "dl_tried": 5,
+      "dl_ver": 2,
+      "lk_ver": 2
+    },
+    {
+      "school": "한국환경연구원",
+      "category": "정출연·연구소",
+      "title": "[한국환경연구원] 임시직(일반행정) 채용 공고(환경평가본부 대체인력)(1207)",
+      "region": "대전",
+      "url": "https://kei.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=274679",
+      "date": "2026-12-07",
+      "reason": "직접",
+      "deadline": "2026-12-22",
+      "first_seen": "2026-12-07",
+      "dl_tried": 5,
+      "info": {
+        "type": "정규직"
+      },
+      "link": "https://kei.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=274679",
+      "dl_ver": 2,
+      "lk_ver": 2
+    },
+    {
+      "school": "한국환경연구원",
+      "category": "정출연·연구소",
+      "title": "[한국환경연구원] 2026년 제19차 인턴직 채용공고",
+      "region": "대전",
+      "url": "https://kei.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=274656",
+      "date": "2026-12-07",
+      "reason": "직접",
+      "deadline": "2026-12-22",
+      "first_seen": "2026-12-07",
+      "dl_tried": 5,
+      "info": {
+        "type": "인턴"
+      },
+      "link": "https://kei.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=274656",
       "dl_ver": 2,
       "lk_ver": 2
     },
@@ -1909,42 +2218,6 @@
         "pay": "연봉 3,360만 원"
       },
       "dl_tried": 5,
-      "dl_ver": 2,
-      "lk_ver": 2
-    },
-    {
-      "school": "한국환경연구원",
-      "category": "정출연·연구소",
-      "title": "[한국환경연구원] 임시직(일반행정) 채용 공고(환경평가본부 대체인력)(1207)",
-      "region": "대전",
-      "url": "https://kei.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=274679",
-      "date": "2026-12-07",
-      "reason": "직접",
-      "deadline": "2026-12-22",
-      "first_seen": "2026-12-07",
-      "dl_tried": 5,
-      "info": {
-        "type": "정규직"
-      },
-      "link": "https://kei.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=274679",
-      "dl_ver": 2,
-      "lk_ver": 2
-    },
-    {
-      "school": "한국환경연구원",
-      "category": "정출연·연구소",
-      "title": "[한국환경연구원] 2026년 제19차 인턴직 채용공고",
-      "region": "대전",
-      "url": "https://kei.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=274656",
-      "date": "2026-12-07",
-      "reason": "직접",
-      "deadline": "2026-12-22",
-      "first_seen": "2026-12-07",
-      "dl_tried": 5,
-      "info": {
-        "type": "인턴"
-      },
-      "link": "https://kei.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=274656",
       "dl_ver": 2,
       "lk_ver": 2
     },
@@ -2239,6 +2512,43 @@
       "lk_ver": 2
     },
     {
+      "school": "축산물품질평가원",
+      "category": "정출연·연구소",
+      "title": "2026년 하반기 2차 기간제 근로자 채용공고",
+      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307851",
+      "date": "2026-12-04",
+      "reason": "전국",
+      "deadline": "2026-12-18",
+      "first_seen": "2026-12-12",
+      "dl_tried": 5,
+      "info": {
+        "type": "기간제"
+      },
+      "link": "https://www.ekape.or.kr/board/view.do?menuId=menu138147&boardNo=873&dmlType=SELECT&pageIndex=1&pageUnit=10&categoryNo=&tabIndex=&searchCondition=SUBJECT&searchKeyword=",
+      "dl_ver": 3,
+      "lk_ver": 2
+    },
+    {
+      "school": "대외경제정책연구원",
+      "category": "정출연·연구소",
+      "title": "KIEP 청년인턴(학술정보팀) 채용 공고",
+      "region": "",
+      "url": "https://kiep.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=274461",
+      "date": "2026-12-04",
+      "reason": "직접",
+      "deadline": "2026-12-18",
+      "first_seen": "2026-12-12",
+      "dl_tried": 5,
+      "info": {
+        "type": "인턴"
+      },
+      "dl_ver": 3,
+      "lk_ver": 2,
+      "also": [
+        "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307838"
+      ]
+    },
+    {
       "school": "한국재료연구원",
       "category": "정출연·연구소",
       "title": "2026년 5차 청년인턴 모집 공고",
@@ -2285,19 +2595,24 @@
       "lk_ver": 2
     },
     {
-      "school": "대외경제정책연구원",
-      "category": "정출연·연구소",
-      "title": "KIEP 청년인턴(학술정보팀) 채용 공고",
-      "region": "",
-      "url": "https://kiep.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=274461",
+      "school": "서울대학교",
+      "title": "서울대학교 의과대학 자체직원(기간제 및 대체인력) 채용 공고 첨부파일 있음",
+      "url": "https://www.snu.ac.kr/snunow/notice/job-openings?md=v&bbsidx=180587",
       "date": "2026-12-04",
-      "reason": "직접",
-      "deadline": "2026-12-18",
-      "first_seen": "2026-12-12",
-      "dl_tried": 5,
-      "info": {
-        "type": "인턴"
+      "reason": "행정",
+      "deadline": "",
+      "category": "대학(행정직)",
+      "region": "서울",
+      "first_seen": "2026-12-13",
+      "dl_hint": {
+        "len": 103,
+        "snip": [],
+        "att": []
       },
+      "info": {
+        "type": "기간제"
+      },
+      "dl_tried": 5,
       "dl_ver": 3,
       "lk_ver": 2
     },
@@ -2347,6 +2662,23 @@
       "info": {
         "type": "계약직",
         "pay": "연봉 약 2,900 만원"
+      },
+      "dl_tried": 5,
+      "dl_ver": 3,
+      "lk_ver": 2
+    },
+    {
+      "school": "동아대학교",
+      "title": "[대학혁신사업단(기획과)] 계약직원 채용 공고 UPDATED",
+      "url": "https://www.donga.ac.kr/article/bbs-65/8584018?from=%2Fcommunity%2Frecruitment",
+      "date": "2026-12-04",
+      "reason": "행정",
+      "deadline": "2026-12-15",
+      "category": "대학(행정직)",
+      "region": "부산",
+      "first_seen": "2026-12-14",
+      "info": {
+        "type": "계약직"
       },
       "dl_tried": 5,
       "dl_ver": 3,
@@ -2413,45 +2745,6 @@
       "lk_ver": 2
     },
     {
-      "school": "축산물품질평가원",
-      "category": "정출연·연구소",
-      "title": "2026년 하반기 2차 기간제 근로자 채용공고",
-      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307851",
-      "date": "2026-12-04",
-      "reason": "전국",
-      "deadline": "2026-12-18",
-      "first_seen": "2026-12-12",
-      "dl_tried": 5,
-      "info": {
-        "type": "기간제"
-      },
-      "link": "https://www.ekape.or.kr/board/view.do?menuId=menu138147&boardNo=873&dmlType=SELECT&pageIndex=1&pageUnit=10&categoryNo=&tabIndex=&searchCondition=SUBJECT&searchKeyword=",
-      "dl_ver": 3,
-      "lk_ver": 2
-    },
-    {
-      "school": "서울대학교",
-      "title": "서울대학교 의과대학 자체직원(기간제 및 대체인력) 채용 공고 첨부파일 있음",
-      "url": "https://www.snu.ac.kr/snunow/notice/job-openings?md=v&bbsidx=180587",
-      "date": "2026-12-04",
-      "reason": "행정",
-      "deadline": "",
-      "category": "대학(행정직)",
-      "region": "서울",
-      "first_seen": "2026-12-13",
-      "dl_hint": {
-        "len": 103,
-        "snip": [],
-        "att": []
-      },
-      "info": {
-        "type": "기간제"
-      },
-      "dl_tried": 5,
-      "dl_ver": 3,
-      "lk_ver": 2
-    },
-    {
       "school": "한국교육과정평가원",
       "category": "정출연·연구소",
       "title": "2027년 1월 한국교육과정평가원 비정규직 채용 공고 - 위촉행정직",
@@ -2467,6 +2760,23 @@
       "dl_tried": 5,
       "dl_ver": 3,
       "lk_ver": 2
+    },
+    {
+      "school": "한국조세재정연구원",
+      "category": "정출연·연구소",
+      "title": "행정직(전문원) 신규인력채용",
+      "region": "",
+      "url": "https://kipf.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=274331",
+      "date": "2026-12-03",
+      "reason": "직접",
+      "deadline": "2026-12-17",
+      "first_seen": "2026-12-12",
+      "dl_tried": 5,
+      "dl_ver": 3,
+      "lk_ver": 2,
+      "also": [
+        "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307746"
+      ]
     },
     {
       "school": "한국과학기술정보연구원",
@@ -2536,80 +2846,6 @@
       "lk_ver": 2
     },
     {
-      "school": "서울여자대학교",
-      "title": "[평생교육팀] 계약직원 채용 공고",
-      "url": "https://www.swu.ac.kr/bbs/swu/260/139307/artclView.do",
-      "date": "2026-12-03",
-      "reason": "행정",
-      "deadline": "",
-      "category": "대학(행정직)",
-      "region": "서울",
-      "first_seen": "2026-12-10",
-      "dl_hint": {
-        "len": 1736,
-        "snip": [
-          "일하게 적용됨 4. 지원방법 및 제출서류 가 . 서류 접수기간 : 2026. 12. 14.( 월 ) 12:00 까지 나 . 제출방법 : 이메일접수 (hji@swu.ac.kr) (* 메일 제목 및 파일명 : 서울여대 ",
-          ".( 월 ) 12:00 까지 나 . 제출방법 : 이메일접수 (hji@swu.ac.kr) (* 메일 제목 및 파일명 : 서울여대 평생교육팀 지원자 _OOO 기재 ) 다 . 제출서류 (PDF) ① 채용지원서 및 자기소개",
-          "_OOO 기재 ) 다 . 제출서류 (PDF) ① 채용지원서 및 자기소개서 ( 붙임양식 ) 각 1 부 ② 최종학교 졸업 및 성적증명서 각 1 부 ③ 자격증명서류 및 경력증명서 각 1 부 ④ ( 국가보훈대상자 및 장애인",
-          "2. 15( 화 ) 10:00 5. 유의사항 가 . 지원서에 기재된 내용 및 제출서류가 허위로 판명될 경우 합격을 취소할 수 있습 니다 . 나 . 적격자가 없을 경우 채용하지 않을 수 있습니다 . 다 . 채용 서류의"
-        ],
-        "att": [
-          "(양식) 채용지원서 및 자기소개서 표준양식(개인정보동의서 포함).hwp"
-        ]
-      },
-      "info": {
-        "type": "계약직"
-      },
-      "dl_tried": 5,
-      "dl_ver": 3,
-      "lk_ver": 2
-    },
-    {
-      "school": "한국조세재정연구원",
-      "category": "정출연·연구소",
-      "title": "행정직(전문원) 신규인력채용",
-      "region": "",
-      "url": "https://kipf.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=274331",
-      "date": "2026-12-03",
-      "reason": "직접",
-      "deadline": "2026-12-17",
-      "first_seen": "2026-12-12",
-      "dl_tried": 5,
-      "dl_ver": 3,
-      "lk_ver": 2
-    },
-    {
-      "school": "성신여자대학교",
-      "title": "성신여자대학교 제2교학팀(경영학과 재직자 전형 담당자) 계약직원 채용 인사총무팀",
-      "url": "https://www.sungshin.ac.kr/bbs/main_kor/3207/162323/artclView.do",
-      "date": "2026-12-03",
-      "reason": "행정",
-      "deadline": "",
-      "category": "대학(행정직)",
-      "region": "서울",
-      "first_seen": "2026-12-14",
-      "also": [
-        "https://www.sungshin.ac.kr/bbs/main_kor/3207/162323/artclView.do"
-      ]
-    },
-    {
-      "school": "한국폴리텍 VII 대학 창원캠퍼스",
-      "title": "한국폴리텍Ⅶ대학 산학협력단 직원(사업지원직:계약직)채용 공고 2026.12.03.",
-      "url": "https://changwon.kopo.ac.kr/changwon/board.do?menu=3403&mode=view&post=792179&pageIndex=1",
-      "date": "2026-12-03",
-      "reason": "행정",
-      "deadline": "2026-12-31",
-      "category": "대학(행정직)",
-      "region": "경남",
-      "first_seen": "2026-12-14",
-      "info": {
-        "type": "계약직"
-      },
-      "dl_tried": 5,
-      "dl_ver": 3,
-      "lk_ver": 2
-    },
-    {
       "school": "국립암센터",
       "category": "공기업",
       "title": "국립암센터 정규직 사무직 채용공고",
@@ -2662,6 +2898,66 @@
       "lk_ver": 2
     },
     {
+      "school": "서울여자대학교",
+      "title": "[평생교육팀] 계약직원 채용 공고",
+      "url": "https://www.swu.ac.kr/bbs/swu/260/139307/artclView.do",
+      "date": "2026-12-03",
+      "reason": "행정",
+      "deadline": "",
+      "category": "대학(행정직)",
+      "region": "서울",
+      "first_seen": "2026-12-10",
+      "dl_hint": {
+        "len": 1736,
+        "snip": [
+          "일하게 적용됨 4. 지원방법 및 제출서류 가 . 서류 접수기간 : 2026. 12. 14.( 월 ) 12:00 까지 나 . 제출방법 : 이메일접수 (hji@swu.ac.kr) (* 메일 제목 및 파일명 : 서울여대 ",
+          ".( 월 ) 12:00 까지 나 . 제출방법 : 이메일접수 (hji@swu.ac.kr) (* 메일 제목 및 파일명 : 서울여대 평생교육팀 지원자 _OOO 기재 ) 다 . 제출서류 (PDF) ① 채용지원서 및 자기소개",
+          "_OOO 기재 ) 다 . 제출서류 (PDF) ① 채용지원서 및 자기소개서 ( 붙임양식 ) 각 1 부 ② 최종학교 졸업 및 성적증명서 각 1 부 ③ 자격증명서류 및 경력증명서 각 1 부 ④ ( 국가보훈대상자 및 장애인",
+          "2. 15( 화 ) 10:00 5. 유의사항 가 . 지원서에 기재된 내용 및 제출서류가 허위로 판명될 경우 합격을 취소할 수 있습 니다 . 나 . 적격자가 없을 경우 채용하지 않을 수 있습니다 . 다 . 채용 서류의"
+        ],
+        "att": [
+          "(양식) 채용지원서 및 자기소개서 표준양식(개인정보동의서 포함).hwp"
+        ]
+      },
+      "info": {
+        "type": "계약직"
+      },
+      "dl_tried": 5,
+      "dl_ver": 3,
+      "lk_ver": 2
+    },
+    {
+      "school": "성신여자대학교",
+      "title": "성신여자대학교 제2교학팀(경영학과 재직자 전형 담당자) 계약직원 채용 인사총무팀",
+      "url": "https://www.sungshin.ac.kr/bbs/main_kor/3207/162323/artclView.do",
+      "date": "2026-12-03",
+      "reason": "행정",
+      "deadline": "",
+      "category": "대학(행정직)",
+      "region": "서울",
+      "first_seen": "2026-12-14",
+      "also": [
+        "https://www.sungshin.ac.kr/bbs/main_kor/3207/162323/artclView.do"
+      ]
+    },
+    {
+      "school": "한국폴리텍 VII 대학 창원캠퍼스",
+      "title": "한국폴리텍Ⅶ대학 산학협력단 직원(사업지원직:계약직)채용 공고 2026.12.03.",
+      "url": "https://changwon.kopo.ac.kr/changwon/board.do?menu=3403&mode=view&post=792179&pageIndex=1",
+      "date": "2026-12-03",
+      "reason": "행정",
+      "deadline": "2026-12-31",
+      "category": "대학(행정직)",
+      "region": "경남",
+      "first_seen": "2026-12-14",
+      "info": {
+        "type": "계약직"
+      },
+      "dl_tried": 5,
+      "dl_ver": 3,
+      "lk_ver": 2
+    },
+    {
       "school": "상명대학교",
       "title": "[직원채용] 상명대학교(서울) 일반행정분야 계약직원 채용 공고",
       "url": "https://www.smu.ac.kr/kor/intro/recruitment.do?mode=view&articleNo=770907&article.offset=0&articleLimit=10",
@@ -2683,6 +2979,43 @@
         "type": "계약직"
       },
       "dl_tried": 5,
+      "dl_ver": 3,
+      "lk_ver": 2
+    },
+    {
+      "school": "한국환경연구원",
+      "category": "정출연·연구소",
+      "title": "[한국환경연구원] 2026년 제18차 인턴직 채용공고",
+      "region": "대전",
+      "url": "https://kei.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=274315",
+      "date": "2026-12-02",
+      "reason": "직접",
+      "deadline": "2026-12-17",
+      "first_seen": "2026-12-13",
+      "dl_tried": 5,
+      "info": {
+        "type": "인턴"
+      },
+      "dl_ver": 3,
+      "lk_ver": 2,
+      "also": [
+        "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307881"
+      ]
+    },
+    {
+      "school": "한국과학기술기획평가원",
+      "category": "정출연·연구소",
+      "title": "제2027-1회 한국과학기술기획평가원 정규직 공개채용",
+      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307695",
+      "date": "2026-12-02",
+      "reason": "전국",
+      "deadline": "2026-12-17",
+      "first_seen": "2026-12-09",
+      "dl_tried": 5,
+      "info": {
+        "type": "정규직"
+      },
+      "link": "https://www.kistep.re.kr/board.es?mid=a10405020000&bid=0026&list_no=94938&act=view",
       "dl_ver": 3,
       "lk_ver": 2
     },
@@ -2726,40 +3059,6 @@
       "first_seen": "2026-12-08",
       "dl_tried": 5,
       "dl_ver": 2,
-      "lk_ver": 2
-    },
-    {
-      "school": "한국환경연구원",
-      "category": "정출연·연구소",
-      "title": "[한국환경연구원] 2026년 제18차 인턴직 채용공고",
-      "region": "대전",
-      "url": "https://kei.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=274315",
-      "date": "2026-12-02",
-      "reason": "직접",
-      "deadline": "2026-12-17",
-      "first_seen": "2026-12-13",
-      "dl_tried": 5,
-      "info": {
-        "type": "인턴"
-      },
-      "dl_ver": 3,
-      "lk_ver": 2
-    },
-    {
-      "school": "한국과학기술기획평가원",
-      "category": "정출연·연구소",
-      "title": "제2027-1회 한국과학기술기획평가원 정규직 공개채용",
-      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307695",
-      "date": "2026-12-02",
-      "reason": "전국",
-      "deadline": "2026-12-17",
-      "first_seen": "2026-12-09",
-      "dl_tried": 5,
-      "info": {
-        "type": "정규직"
-      },
-      "link": "https://www.kistep.re.kr/board.es?mid=a10405020000&bid=0026&list_no=94938&act=view",
-      "dl_ver": 3,
       "lk_ver": 2
     },
     {
@@ -2809,6 +3108,23 @@
       "deadline": "2026-12-17",
       "first_seen": "2026-12-10",
       "link": "https://kofons.recruiter.co.kr/appsite/company/index",
+      "info": {
+        "type": "정규직"
+      },
+      "dl_tried": 5,
+      "dl_ver": 3,
+      "lk_ver": 2
+    },
+    {
+      "school": "국립광주과학관",
+      "category": "정출연·연구소",
+      "title": "국립광주과학관 2026년도 제6회 직원 공개경쟁 채용",
+      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307641",
+      "date": "2026-12-01",
+      "reason": "전국",
+      "deadline": "2026-12-17",
+      "first_seen": "2026-12-14",
+      "link": "https://sciencecenter.recruiter.co.kr/career/job",
       "info": {
         "type": "정규직"
       },
@@ -2891,6 +3207,40 @@
       "category": "과기원",
       "first_seen": "2026-12-08",
       "dl_tried": 5,
+      "dl_ver": 2,
+      "lk_ver": 2
+    },
+    {
+      "school": "국립해양생물자원관",
+      "category": "공기업",
+      "title": "2027년 제1차 신규직원(일반직, 공무직, 기간제) 제한경쟁 채용",
+      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307684",
+      "date": "2026-12-01",
+      "reason": "전국",
+      "deadline": "2026-12-15",
+      "first_seen": "2026-12-08",
+      "dl_tried": 5,
+      "info": {
+        "type": "공무직"
+      },
+      "link": "https://mabik.recruiter.co.kr",
+      "dl_ver": 2,
+      "lk_ver": 2
+    },
+    {
+      "school": "대한적십자사",
+      "category": "공기업",
+      "title": "[강원혈액원] 2027년 한시적근로자(사무보조) 채용 공고",
+      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307674",
+      "date": "2026-12-01",
+      "reason": "전국",
+      "deadline": "2026-12-16",
+      "first_seen": "2026-12-08",
+      "dl_tried": 5,
+      "info": {
+        "type": "정규직"
+      },
+      "link": "https://www.redcross.or.kr/redrecruit",
       "dl_ver": 2,
       "lk_ver": 2
     },
@@ -2981,38 +3331,36 @@
       "lk_ver": 2
     },
     {
-      "school": "국립해양생물자원관",
-      "category": "공기업",
-      "title": "2027년 제1차 신규직원(일반직, 공무직, 기간제) 제한경쟁 채용",
-      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307684",
-      "date": "2026-12-01",
+      "school": "한국원자력안전기술원",
+      "category": "정출연·연구소",
+      "title": "한국원자력안전기술원 2027년 1차 청년인턴 공개채용 공고",
+      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307616",
+      "date": "2026-11-30",
       "reason": "전국",
       "deadline": "2026-12-15",
-      "first_seen": "2026-12-08",
-      "dl_tried": 5,
+      "first_seen": "2026-12-14",
+      "link": "https://kins.recruiter.co.kr",
       "info": {
-        "type": "공무직"
+        "type": "인턴"
       },
-      "link": "https://mabik.recruiter.co.kr",
-      "dl_ver": 2,
+      "dl_tried": 5,
+      "dl_ver": 3,
       "lk_ver": 2
     },
     {
-      "school": "대한적십자사",
-      "category": "공기업",
-      "title": "[강원혈액원] 2027년 한시적근로자(사무보조) 채용 공고",
-      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307674",
-      "date": "2026-12-01",
+      "school": "정보통신정책연구원",
+      "category": "정출연·연구소",
+      "title": "2026년도 계약직 행정원 채용공고(휴직대체)",
+      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307570",
+      "date": "2026-11-30",
       "reason": "전국",
-      "deadline": "2026-12-16",
-      "first_seen": "2026-12-08",
+      "deadline": "2026-12-15",
+      "first_seen": "2026-12-02",
       "dl_tried": 5,
       "info": {
-        "type": "정규직"
+        "type": "계약직"
       },
-      "link": "https://www.redcross.or.kr/redrecruit",
-      "dl_ver": 2,
-      "lk_ver": 2
+      "link": "https://www.kisdi.re.kr/bbs/view.do?key=m2101113056115&bbsSn=115215"
     },
     {
       "school": "GIST(광주과학기술원)",
@@ -3028,19 +3376,34 @@
       "lk_ver": 2
     },
     {
-      "school": "한국원자력안전기술원",
-      "category": "정출연·연구소",
-      "title": "한국원자력안전기술원 2027-1차 청년인턴 공개채용(규제지원, 경영지원)",
-      "region": "대전",
-      "url": "https://kins.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=273967",
+      "school": "대한적십자사",
+      "category": "공기업",
+      "title": "[전북혈액원] 비정규직 한시적 근로자(사무보조원) 채용공고",
+      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307615",
       "date": "2026-11-30",
-      "reason": "직접",
+      "reason": "전국",
       "deadline": "2026-12-15",
-      "first_seen": "2026-12-14",
-      "info": {
-        "type": "인턴"
-      },
+      "first_seen": "2026-12-03",
       "dl_tried": 5,
+      "info": {
+        "type": "정규직"
+      },
+      "link": "https://www.redcross.or.kr/redrecruit/"
+    },
+    {
+      "school": "한국상하수도협회",
+      "category": "공기업",
+      "title": "2026년 한국상하수도협회 제3차 신규직원(정규직) 채용공고",
+      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307595",
+      "date": "2026-11-30",
+      "reason": "전국",
+      "deadline": "2026-12-15",
+      "first_seen": "2026-12-12",
+      "dl_tried": 5,
+      "info": {
+        "type": "정규직"
+      },
+      "link": "https://kwwa.recruiter.co.kr/",
       "dl_ver": 3,
       "lk_ver": 2
     },
@@ -3091,53 +3454,6 @@
       "region": "경기",
       "first_seen": "2026-12-10",
       "dl_tried": 5,
-      "dl_ver": 3,
-      "lk_ver": 2
-    },
-    {
-      "school": "정보통신정책연구원",
-      "category": "정출연·연구소",
-      "title": "2026년도 계약직 행정원 채용공고(휴직대체)",
-      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307570",
-      "date": "2026-11-30",
-      "reason": "전국",
-      "deadline": "2026-12-15",
-      "first_seen": "2026-12-02",
-      "dl_tried": 5,
-      "info": {
-        "type": "계약직"
-      },
-      "link": "https://www.kisdi.re.kr/bbs/view.do?key=m2101113056115&bbsSn=115215"
-    },
-    {
-      "school": "대한적십자사",
-      "category": "공기업",
-      "title": "[전북혈액원] 비정규직 한시적 근로자(사무보조원) 채용공고",
-      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307615",
-      "date": "2026-11-30",
-      "reason": "전국",
-      "deadline": "2026-12-15",
-      "first_seen": "2026-12-03",
-      "dl_tried": 5,
-      "info": {
-        "type": "정규직"
-      },
-      "link": "https://www.redcross.or.kr/redrecruit/"
-    },
-    {
-      "school": "한국상하수도협회",
-      "category": "공기업",
-      "title": "2026년 한국상하수도협회 제3차 신규직원(정규직) 채용공고",
-      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307595",
-      "date": "2026-11-30",
-      "reason": "전국",
-      "deadline": "2026-12-15",
-      "first_seen": "2026-12-12",
-      "dl_tried": 5,
-      "info": {
-        "type": "정규직"
-      },
-      "link": "https://kwwa.recruiter.co.kr/",
       "dl_ver": 3,
       "lk_ver": 2
     },
