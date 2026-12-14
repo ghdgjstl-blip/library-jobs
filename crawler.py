@@ -672,9 +672,29 @@ def info_from_text(title, txt):
 BAD_HOST = re.compile(r"alio\.go\.kr|alioplus|mofe\.go\.kr|youtube|facebook|instagram|play\.google|apple\.com|cnu\.ac\.kr|\.pdf|\.hwp", re.I)
 
 
+CLOSED_LABEL = re.compile(r"^\s*[\[(<【]?\s*(채용\s*완료|모집\s*완료|채용\s*종료|모집\s*종료|공고\s*종료|접수\s*종료|접수\s*마감|채용\s*마감|모집\s*마감|마감\s*됨|마감\s*되었습니다)\s*[\])>】]?\s*$")
+
+
+def page_closed(soup):
+    """상세 페이지에 '채용완료' 같은 상태 표시가 따로 붙어 있는지(본문 문장 속 단어는 제외)."""
+    for el in soup.find_all(["span", "em", "strong", "b", "i", "label", "p", "div", "td", "dd"], limit=4000):
+        if el.find(True) and len(el.find_all(True)) > 2:
+            continue
+        t = el.get_text(" ", strip=True)
+        if t and len(t) <= 12 and CLOSED_LABEL.match(t):
+            if el.name == "a" and el.get("href"):
+                continue   # 메뉴 링크는 제외
+            return True
+    return False
+
+
 def fill_deadlines(jobs):
     """상세 페이지(필요하면 첨부 PDF)를 열어 마감일이 비어 있으면 채우고, 공고 요약도 만든다."""
+    today_s = datetime.datetime.now(KST).date().isoformat()
     todo = [j for j in jobs if (j.get("dl_tried") != 5 or j.get("info_ver") != 3 or (not j.get("deadline") and j.get("dl_ver") != 3) or ("nst.re.kr" in j.get("url", "") and j.get("lk_ver") != 2)) and j.get("url")]
+    seen_ids = {id(j) for j in todo}
+    soon = (datetime.date.today() + datetime.timedelta(days=4)).isoformat()
+    todo += [j for j in jobs if id(j) not in seen_ids and j.get("chk") != today_s and j.get("url") and (not j.get("deadline") or j["deadline"] <= soon) and j.get("category") != "공기업"]
     todo.sort(key=lambda j: j["date"] or j["first_seen"], reverse=True)
     for j in todo:
         if _dl_budget2[0] <= 0:
@@ -685,6 +705,11 @@ def fill_deadlines(jobs):
             page_url = j["url"]
             soup = BeautifulSoup(fetch(page_url), "html.parser")
             txt = soup.get_text(" ")
+            j["chk"] = today_s
+            if page_closed(soup):
+                j["closed"] = "채용 완료"
+            elif j.get("closed") == "채용 완료" and not j.get("closing"):
+                j.pop("closed", None)   # 다시 열렸으면 표시 해제
             if "nst.re.kr" in page_url:
                 # NST 게시판 상세 페이지는 각 연구소 공고 주소만 담고 있어서 그 링크를 따라간다
                 m = re.search(r"주소 링크\s*(https?://\S+)", txt)
@@ -905,7 +930,7 @@ def main():
                 it["closed"] = old[key]["closed"]
             if old.get(key, {}).get("dl_tried"):
                 it["dl_tried"] = old[key]["dl_tried"]
-                for f in ("info", "link", "dl_hint", "dl_ver", "lk_ver", "info_ver"):
+                for f in ("info", "link", "dl_hint", "dl_ver", "lk_ver", "info_ver", "chk"):
                     if old[key].get(f):
                         it[f] = old[key][f]
                 if not it.get("deadline") and old[key].get("deadline"):
