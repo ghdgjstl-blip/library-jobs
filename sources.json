@@ -2387,5 +2387,17 @@
   "staff_ok": "행정.{0,8}인턴|인턴.{0,8}행정|청년인턴|체험형",
   "exclude": "연구직|박사후|포닥|[Pp]ost|연수연구원|연구원\\s*(채용|모집)|전문위원|입찰|결과|합격|발표|사내변호사|의사|전임의|연구과제|위탁연구",
   "top": 6
+ },
+ {
+  "name": "인크루트 사서 검색(공공·전문도서관)",
+  "mode": "nationwide",
+  "category": "국공립·공공",
+  "selector": "a[href*='jobpost.asp']",
+  "org_from_title": true,
+  "org_skip": "대학|캠퍼스|학술정보",
+  "urls": [
+   "https://search.incruit.com/list/search.asp?col=job&kw=%EC%82%AC%EC%84%9C",
+   "https://search.incruit.com/list/search.asp?col=job&kw=%EB%8F%84%EC%84%9C%EA%B4%80+%EC%82%AC%EC%84%9C"
+  ]
  }
 ]

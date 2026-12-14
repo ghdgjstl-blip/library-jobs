@@ -489,6 +489,8 @@ def crawl_nationwide(src):
                     continue
             elif not N_PAT.search(title) or not N_REC.search(title) or any(x in title for x in N_EXCLUDE):
                 continue
+            if src.get("org_skip") and re.search(src["org_skip"], org or ""):
+                continue   # 대학은 학교 게시판·다른 모음에서 따로 수집하므로 뺀다
             dl = find_deadline(title, row_text, find_date(row_text))
             if not dl and src.get("detail_deadline"):
                 full = urljoin(url, href)
