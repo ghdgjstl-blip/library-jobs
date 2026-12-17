@@ -602,7 +602,10 @@ def deadline_from_text(txt, posted):
         try:
             y1, m1 = int(m[1]), int(m[2])
             y2 = int(m[4]) if m[4] else (y1 if int(m[5]) >= m1 else y1 + 1)
-            cands.append((m.start(), datetime.date(y2, int(m[5]), int(m[6]))))
+            d2 = datetime.date(y2, int(m[5]), int(m[6]))
+            if m[4] and d2 < datetime.date(y1, m1, int(m[3])) and y2 == y1:
+                d2 = datetime.date(y2 + 1, int(m[5]), int(m[6]))   # "2026.12.16 ~ 2026.1.22"처럼 끝 연도를 잘못 쓴 경우
+            cands.append((m.start(), d2))
         except ValueError:
             pass
     if base:
@@ -611,7 +614,33 @@ def deadline_from_text(txt, posted):
     return min(cands)[1].isoformat() if cands else ""
 
 
-_pdf_budget = [25]
+ATT_EXT = re.compile(r"\.(?:pdf|hwpx?|docx?)\b|download|filedown|fileDown|atch|attach|getFile", re.I)
+ATT_FORM = re.compile(r"양식|서식|지원서|이력서|자기소개|동의서|개인정보|신청서|증명서|프로필|서약|확인서|위임장")
+
+
+def attach_links(soup, page_url):
+    """상세 페이지에서 공고문 첨부파일(PDF·한글·워드) 주소를 찾는다. 지원서 양식류는 뺀다."""
+    got = []
+    for a in soup.find_all("a", href=True):
+        h = a["href"].strip()
+        if not h or h.startswith(("javascript", "#", "mailto")):
+            continue
+        lab = a.get_text(" ", strip=True)
+        if len(lab) < 3 and a.parent and len(a.parent.find_all("a")) == 1:
+            lab = a.parent.get_text(" ", strip=True)[:120]
+        if "미리보기" in a.get_text() or ATT_FORM.search(lab):
+            continue
+        if not (re.search(r"\.(?:pdf|hwpx?|docx?)\b", lab + " " + h, re.I) or ATT_EXT.search(h)):
+            continue
+        u2 = urljoin(page_url, h)
+        if u2 not in got:
+            got.append(u2)
+    # 공고문처럼 보이는 이름(공고·채용·모집·계획)을 앞으로
+    got.sort(key=lambda u: 0)
+    return got
+
+
+_pdf_budget = [70]
 
 
 def fetch_bytes(url):
@@ -628,14 +657,80 @@ def fetch_bytes(url):
     return r.content if len(r.content) <= 6_000_000 else b""
 
 
-def pdf_text(url):
+def _hwp_text(data):
+    """한글(.hwp) 파일 본문 글자만 뽑는다(압축·암호 없는 일반 문서). 실패하면 빈 문자열."""
+    import io, zlib, struct
+    import olefile
+    ole = olefile.OleFileIO(io.BytesIO(data))
+    head = ole.openstream("FileHeader").read()
+    compressed = bool(head[36] & 1) if len(head) > 36 else True
+    if len(head) > 36 and head[36] & 2:
+        return ""   # 암호 걸린 문서
+    out = []
+    for name in sorted(n for n in ole.listdir() if n[0] == "BodyText"):
+        raw = ole.openstream(name).read()
+        if compressed:
+            raw = zlib.decompress(raw, -15)
+        out.append(_hwp_records(raw))
+        if sum(map(len, out)) > 20000:
+            break
+    return " ".join(out)
+
+
+def _hwp_records(raw):
+    import struct
+    i, n, parts = 0, len(raw), []
+    while i + 4 <= n:
+        h = struct.unpack_from("<I", raw, i)[0]
+        i += 4
+        tag, size = h & 0x3FF, h >> 20
+        if size == 0xFFF:
+            if i + 4 > n:
+                break
+            size = struct.unpack_from("<I", raw, i)[0]
+            i += 4
+        if tag == 67:   # HWPTAG_PARA_TEXT
+            t = raw[i:i + size].decode("utf-16le", "ignore")
+            t = "".join(ch if (ch >= " " or ch in "\n\t") else " " for ch in t)
+            parts.append(t)
+        i += size
+    return " ".join(parts)
+
+
+def _zip_text(data):
+    """한글(.hwpx)·워드(.docx) 안의 글자를 뽑는다."""
+    import io, zipfile
+    z = zipfile.ZipFile(io.BytesIO(data))
+    names = sorted(n for n in z.namelist() if re.search(r"(Contents/section\d+\.xml|word/document\.xml)$", n))
+    out = []
+    for n in names[:4]:
+        x = z.read(n).decode("utf-8", "ignore")
+        x = re.sub(r"</(?:hp:p|w:p)>", "\n", x)
+        out.append(re.sub(r"<[^>]+>", "", x))
+    return " ".join(out)
+
+
+def attach_text(url):
+    """첨부파일(PDF·한글·워드)을 받아 글자를 돌려준다. 읽을 수 없으면 빈 문자열."""
     import io
-    from pypdf import PdfReader
     data = fetch_bytes(url)
-    if data[:4] != b"%PDF":
-        return ""
-    rd = PdfReader(io.BytesIO(data))
-    return " ".join((p.extract_text() or "") for p in rd.pages[:3])
+    return text_from_bytes(data)
+
+
+def text_from_bytes(data):
+    import io
+    if data[:4] == b"%PDF":
+        from pypdf import PdfReader
+        rd = PdfReader(io.BytesIO(data))
+        return " ".join((p.extract_text() or "") for p in rd.pages[:3])
+    if data[:2] == b"PK":
+        return _zip_text(data)
+    if data[:4] == b"\xd0\xcf\x11\xe0":
+        return _hwp_text(data)
+    return ""
+
+
+pdf_text = attach_text   # 예전 이름 호환
 
 
 def info_from_text(title, txt):
@@ -739,7 +834,7 @@ def low_conf(j):
 def fill_deadlines(jobs):
     """상세 페이지(필요하면 첨부 PDF)를 열어 마감일이 비어 있으면 채우고, 공고 요약도 만든다."""
     today_s = datetime.datetime.now(KST).date().isoformat()
-    todo = [j for j in jobs if (j.get("dl_tried") != 5 or j.get("info_ver") != 3 or (not j.get("deadline") and j.get("dl_ver") != 3) or ("nst.re.kr" in j.get("url", "") and j.get("lk_ver") != 2)) and j.get("url")]
+    todo = [j for j in jobs if (j.get("dl_tried") != 5 or j.get("info_ver") != 3 or (not j.get("deadline") and j.get("dl_ver") != 4) or ("nst.re.kr" in j.get("url", "") and j.get("lk_ver") != 2)) and j.get("url")]
     seen_ids = {id(j) for j in todo}
     soon = (datetime.date.today() + datetime.timedelta(days=4)).isoformat()
     todo += [j for j in jobs if id(j) not in seen_ids and j.get("chk") != today_s and j.get("url") and (not j.get("deadline") or j["deadline"] <= soon) and j.get("category") != "공기업"]
@@ -789,15 +884,8 @@ def fill_deadlines(jobs):
                 j["deadline"] = deadline_from_text(txt, posted)
             alltxt = txt
             if not j["deadline"] and _pdf_budget[0] > 0:
-                links = []
-                for a in soup.find_all("a", href=True):
-                    h = a["href"]
-                    lab = a.get_text(" ") + " " + h + " " + (a.parent.get_text(" ") if a.parent else "")
-                    if re.search(r"\.pdf", lab, re.I) and not h.startswith(("javascript", "#", "mailto")):
-                        u2 = urljoin(page_url, h)
-                        if u2 not in links:
-                            links.append(u2)
-                for u2 in links[:2]:
+                links = attach_links(soup, page_url)
+                for u2 in links[:3]:
                     if _pdf_budget[0] <= 0:
                         break
                     _pdf_budget[0] -= 1
@@ -824,7 +912,7 @@ def fill_deadlines(jobs):
                 j["info"] = info
             j["dl_tried"] = 5
             j["info_ver"] = 3   # 근무기간·모집인원·접수방법·제출서류까지 뽑았다는 표시
-            j["dl_ver"] = 3   # 마감일 패턴 개선 후 한 번 다시 시도했다는 표시
+            j["dl_ver"] = 4   # 마감일 패턴 개선 후 한 번 다시 시도했다는 표시
             j["lk_ver"] = 2   # 연구소 링크를 확인·보정했다는 표시
         except Exception:
             pass   # 접속 실패는 다음에 다시 시도

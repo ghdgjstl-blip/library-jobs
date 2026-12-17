@@ -59,6 +59,15 @@ check("제출서류 파일명 제외", "docs" in i, False)
 i = c.info_from_text("x", "근무기간 : 2027.01.01 ~ 2027.12.31 제출서류 : 입사지원서, 자기소개서 접수")
 check("근무기간 정상", i.get("term"), "2027.01.01 ~ 2027.12.31")
 
+# 6) 첨부파일 글자 읽기·마감일
+import io as _io, zipfile as _zf
+_b = _io.BytesIO(); _z = _zf.ZipFile(_b, "w")
+_z.writestr("Contents/section0.xml", "<s><hp:p><hp:t>접수기간: 2026. 12. 16.(수) ~ 2026. 12. 28.(월)</hp:t></hp:p></s>"); _z.close()
+check("hwpx 마감", c.deadline_from_text(c.text_from_bytes(_b.getvalue()), "2026-12-16"), "2026-12-28")
+check("끝 연도 오기", c.deadline_from_text("접수기간: 2026. 12. 16.(수) ~ 2026. 1. 22.(화) 09:00", "2026-12-16"), "2027-01-22")
+check("공백 낀 일까지", c.deadline_from_text("접수기간 2026. 12. 15. 일부터 2026. 12. 23 일까지", "2026-12-15"), "2026-12-23")
+check("지원서 양식은 첨부 후보 제외", c.attach_links(B('<a href="/a.hwp">양식_입사지원서.hwp</a><a href="/b.hwp">공고문.hwp</a>', "html.parser"), "http://x/p"), ["http://x/b.hwp"])
+
 if fails:
     print("실패 %d건" % len(fails))
     for f in fails:
