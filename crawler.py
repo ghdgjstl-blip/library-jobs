@@ -260,6 +260,8 @@ def crawl(src, old):
                     continue
                 if re.search(r"교수|교원|초빙|겸임|강사|비전임|연구원", title) and not PAT.search(title):
                     continue   # 교원 채용 공고는 본문에 '사서'가 언급돼도 사서 공고가 아니다
+                if not PAT.search(title) and (re.search(r"상담|심리|간호|영양|조리|청소|경비|운전|시설|의무|임상|약사|치과|통역|번역|코치|트레이너|감독|연구보조|연구참여", title) or not re.search(r"채용|모집|공고|선발|공개", title)):
+                    continue   # 상담사·간호사 등 다른 직종이거나 채용 글이 아닌 제목은 본문에 '사서'가 언급돼도 사서 공고가 아니다
                 if detail_n < src.get("max_detail", MAX_DETAIL):
                     detail_n += 1
                     try:
