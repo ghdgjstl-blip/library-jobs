@@ -588,8 +588,9 @@ def deadline_from_text(txt, posted):
             pass
     for m in DL_BARE.finditer(txt):           # "12월 17일까지", "2026. 12. 17.(수) 17:00까지"
         ctx = txt[max(0, m.start() - 60): m.start()]
-        if not re.search(r"접수|제출|지원|마감|모집|원서|서류", ctx):
-            continue
+        labs = re.findall(r"접수|제출|지원|마감|모집|원서|서류|공고|신청|일시|근무|계약|임용|재직|급여|수당|연장", ctx)
+        if not labs or labs[-1] in ("근무", "계약", "임용", "재직", "급여", "수당", "연장"):
+            continue   # "근무기간 … 12월 31일까지" 같은 계약 기간 끝은 마감일이 아니다
         try:
             y = int(m[1]) if m[1] else (base.year if base else datetime.date.today().year)
             d = datetime.date(y, int(m[2]), int(m[3]))
@@ -640,6 +641,7 @@ def attach_links(soup, page_url):
     return got
 
 
+ROLLING = re.compile(r"(?:채용|모집|충원|선발|결원)\s*(?:시|될\s*때)\s*까지|(?:채용|모집|충원)\s*시\s*마감|상시\s*(?:채용|모집|접수)|수시\s*(?:채용|모집|접수)|~\s*채용\s*시|소정\s*인원\s*충원")
 _pdf_budget = [70]
 
 
@@ -897,6 +899,10 @@ def fill_deadlines(jobs):
                     j["deadline"] = deadline_from_text(ptxt, posted)
                     if j["deadline"]:
                         break
+            if not j.get("deadline") and ROLLING.search(" ".join(alltxt.split())):
+                j["rolling"] = True   # "채용 시까지" 같은 상시 모집
+            else:
+                j.pop("rolling", None)
             if not j.get("deadline"):
                 # 마감일을 못 찾은 이유를 나중에 분석할 수 있게 주변 문구를 남긴다
                 flat = " ".join(alltxt.split())
@@ -1070,7 +1076,7 @@ def main():
                 it["closed"] = old[key]["closed"]
             if old.get(key, {}).get("dl_tried"):
                 it["dl_tried"] = old[key]["dl_tried"]
-                for f in ("info", "link", "dl_hint", "dl_ver", "lk_ver", "info_ver", "chk"):
+                for f in ("info", "link", "rolling", "dl_hint", "dl_ver", "lk_ver", "info_ver", "chk"):
                     if old[key].get(f):
                         it[f] = old[key][f]
                 if not it.get("deadline") and old[key].get("deadline"):

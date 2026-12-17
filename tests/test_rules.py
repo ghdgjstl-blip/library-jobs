@@ -68,6 +68,10 @@ check("끝 연도 오기", c.deadline_from_text("접수기간: 2026. 12. 16.(수
 check("공백 낀 일까지", c.deadline_from_text("접수기간 2026. 12. 15. 일부터 2026. 12. 23 일까지", "2026-12-15"), "2026-12-23")
 check("지원서 양식은 첨부 후보 제외", c.attach_links(B('<a href="/a.hwp">양식_입사지원서.hwp</a><a href="/b.hwp">공고문.hwp</a>', "html.parser"), "http://x/p"), ["http://x/b.hwp"])
 
+check("공고기간 라벨", c.deadline_from_text("4. 공고기간 : 2026. 12. 15. 일부터 2026. 12. 23 일까지", "2026-12-04"), "2026-12-23")
+check("근무기간 끝은 마감 아님", c.deadline_from_text("근무기간 : 2027. 1. 5 일부터 2027. 2. 3 일까지", "2027-01-02"), "")
+check("채용 시까지 감지", bool(c.ROLLING.search("모집기간 : 모집시 까지")), True)
+
 if fails:
     print("실패 %d건" % len(fails))
     for f in fails:

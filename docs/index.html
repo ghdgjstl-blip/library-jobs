@@ -349,7 +349,7 @@ function ended(j){ if(j.closed) return true; var n = dleft(j); return n !== null
 function ddBadge(j){
   if(j.closed) return '<span class="dd ended">'+j.closed+'</span>';
   var n = dleft(j);
-  if(n === null) return '<span class="dd" title="공고 원문에서 마감일을 확인하세요">마감일 미확인</span>';
+  if(n === null) return j.rolling ? '<span class="dd" title="공고에 \'채용 시까지\'처럼 적혀 있어요. 원문에서 확인하세요">상시·채용 시까지</span>' : '<span class="dd" title="공고 원문에서 마감일을 확인하세요">마감일 미확인</span>';
   var md = j.deadline.slice(5).replace("-","/");
   if(n < 0) return '<span class="dd ended">마감 '+md+'</span>';
   if(n === 0) return '<span class="dd urgent">오늘 마감</span>';
