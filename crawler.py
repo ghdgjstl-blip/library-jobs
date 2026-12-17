@@ -371,7 +371,7 @@ def crawl_recruiter(src):
         if r.get("receiptState") != "접수중":
             continue
         t = (r.get("jobnoticeName") or "").strip()
-        if not t or disabled_only(t) or re.search(r"입찰|합격|발표|결과", t):
+        if not t or disabled_only(t) or re.search(r"입찰|합격|발표|결과|테스트", t):
             continue
         if src.get("filter", True) and (IRR.search(t) or (RES.search(t) and not ADM.search(t)) or not (ADM.search(t) or GEN.search(t))):
             continue                                                  # 연구직·시설직 등은 빼고 행정/직원/계약직/인턴만
