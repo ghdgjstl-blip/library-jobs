@@ -2867,5 +2867,32 @@
   ],
   "org_pat": "한국항공우주연구원",
   "pc_hint": true
+ },
+ {
+  "name": "DGIST 채용시스템",
+  "mode": "recruiter",
+  "category": "과기원",
+  "region": "대구",
+  "urls": [
+   "https://dgist.recruiter.co.kr"
+  ]
+ },
+ {
+  "name": "한국기술교육대학교",
+  "mode": "recruiter",
+  "category": "대학(행정직)",
+  "region": "충남",
+  "urls": [
+   "https://koreatech.recruiter.co.kr"
+  ]
+ },
+ {
+  "name": "한국전통문화대학교",
+  "mode": "recruiter",
+  "category": "대학(행정직)",
+  "region": "충남",
+  "urls": [
+   "https://knuh.recruiter.co.kr"
+  ]
  }
 ]
