@@ -2845,5 +2845,27 @@
   "title_sel": "td.left",
   "org_td": 3,
   "dl_td": 7
+ },
+ {
+  "name": "국방과학연구소",
+  "mode": "nationwide",
+  "category": "정출연·연구소",
+  "selector": "a[href*='/jobs/']",
+  "urls": [
+   "https://add.applyin.co.kr/jobs/"
+  ],
+  "org_pat": "국방과학연구소",
+  "pc_hint": true
+ },
+ {
+  "name": "한국항공우주연구원",
+  "mode": "nationwide",
+  "category": "정출연·연구소",
+  "selector": "a[href*='/jobs/']",
+  "urls": [
+   "https://kari.applyin.co.kr/jobs/"
+  ],
+  "org_pat": "한국항공우주연구원",
+  "pc_hint": true
  }
 ]
