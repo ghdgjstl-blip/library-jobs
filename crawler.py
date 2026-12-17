@@ -437,10 +437,22 @@ def crawl_sogang(src):
     return items
 
 
+def _fill_date(v):
+    """설정의 {d0}, {d-60} 같은 자리표시자를 오늘 기준 날짜(YYYY.MM.DD)로 바꾼다."""
+    if not isinstance(v, str):
+        return v
+    def rep(m):
+        d = datetime.datetime.now(KST).date() + datetime.timedelta(days=int(m[1] or 0))
+        return d.strftime("%Y.%m.%d")
+    return re.sub(r"\{d(-?\d*)\}", rep, v)
+
+
 def crawl_nationwide(src):
     items = []
     for u in src["urls"]:
         url, data = (u["url"], u.get("data")) if isinstance(u, dict) else (u, None)
+        if data:
+            data = {k: _fill_date(v) for k, v in data.items()}   # "{d-60}" → 60일 전 날짜
         if isinstance(u, dict) and u.get("json_list"):
             rows = json.loads(fetch(url, data))["data"]["list"]
             page_html = "".join('<li><a href="%s">%s</a> %s</li>' % (
@@ -453,16 +465,21 @@ def crawl_nationwide(src):
         for a in soup.select(src.get("selector", "a")):
             href = a.get("href", "")
             tt = a.select_one(".tit")
-            title = " ".join((tt or a).get_text(" ", strip=True).split())
+            row = a.find_parent(["li", "tr"]) or a.parent
+            if src.get("title_sel") and row is not None and row.select_one(src["title_sel"]):
+                title = " ".join(row.select_one(src["title_sel"]).get_text(" ", strip=True).split())
+            else:
+                title = " ".join((tt or a).get_text(" ", strip=True).split())
             if not title or not href or href.startswith(("javascript", "#")):
                 continue
-            row = a.find_parent(["li", "tr"]) or a.parent
             if id(row) in seen:
                 continue
             seen.add(id(row))
             row_text = " ".join(row.get_text(" ", strip=True).split())
             tds = row.find_all("td") if row.name == "tr" else []
-            if len(tds) >= 3:
+            if src.get("org_td") and len(tds) > src["org_td"]:
+                org = tds[src["org_td"]].get_text(" ", strip=True)
+            elif len(tds) >= 3:
                 org = tds[1].get_text(" ", strip=True)
             else:
                 m = re.search(r"\d{4}[.\-]\d{2}[.\-]\d{2}\s*/\s*(.+)$", row_text)
@@ -494,6 +511,13 @@ def crawl_nationwide(src):
             if src.get("org_skip") and re.search(src["org_skip"], (org or "") + " " + title):
                 continue   # 대학은 학교 게시판·다른 모음에서 따로 수집하므로 뺀다
             dl = find_deadline(title, row_text, find_date(row_text))
+            if src.get("dl_td") and len(tds) > src["dl_td"]:
+                mm = re.search(r"(\d{2,4})[.\-](\d{2})[.\-](\d{2})", tds[src["dl_td"]].get_text(" ", strip=True))
+                if mm:
+                    yy = int(mm[1]) + (2000 if int(mm[1]) < 100 else 0)
+                    dl = "%04d-%s-%s" % (yy, mm[2], mm[3])
+                if re.search(r"마감|종료", tds[-1].get_text(" ", strip=True)) and "진행" not in tds[-1].get_text(" ", strip=True):
+                    continue
             if not dl and src.get("detail_deadline"):
                 full = urljoin(url, href)
                 dl = _dl_cache.get(full, "")
