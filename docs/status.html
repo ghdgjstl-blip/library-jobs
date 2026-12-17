@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>수집 상태</title>
+<style>
+body{font:14px/1.5 -apple-system,"Malgun Gothic",sans-serif;margin:0;background:#f6f7f9;color:#222}
+.w{max-width:960px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:4px 0 2px}.sub{color:#666;margin-bottom:12px}
+.sum{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.sum div{background:#fff;border-radius:10px;padding:8px 14px;box-shadow:0 1px 2px #0001}
+.sum b{font-size:18px;display:block}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 2px #0001}
+th,td{padding:7px 9px;border-bottom:1px solid #eee;text-align:left;vertical-align:top;font-size:13px}
+th{background:#1f4e79;color:#fff;position:sticky;top:0}
+.bad{background:#fdecea}.warn{background:#fff8e1}.ok{color:#2e7d32}
+.err{color:#b71c1c;font-size:12px;word-break:break-all}
+a{color:#1f4e79}
+.tabs button{border:0;background:#e5e9ef;padding:6px 12px;border-radius:14px;margin-right:6px;cursor:pointer}
+.tabs button.on{background:#1f4e79;color:#fff}
+</style></head><body><div class="w">
+<h1>수집 상태</h1>
+<div class="sub">소스(학교·기관 게시판)별로 마지막 성공 시각과 실패 횟수를 보여줍니다. <a href="./">← 채용공고로</a></div>
+<div class="sum" id="sum"></div>
+<div class="tabs"><button class="on" data-f="problem">문제 있는 곳</button><button data-f="all">전체</button></div>
+<p></p>
+<table><thead><tr><th>소스</th><th>분류</th><th>서버(GitHub)</th><th>PC</th><th>상태·메모</th></tr></thead><tbody id="tb"></tbody></table>
+<h2 style="font-size:16px;margin-top:22px">직종 필터로 빠진 공고(최근 수집)</h2>
+<ul id="drop" style="font-size:13px"></ul>
+</div>
+<script>
+function d0(s){return s?Math.round((Date.now()-new Date(s+"T00:00:00+09:00"))/864e5):null}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var H={},F="problem";
+function side(r){
+  if(!r) return '<span style="color:#999">기록 없음</span>';
+  var ago=d0(r.ok), s=r.fails?'<span class="err">연속 실패 '+r.fails+'회</span>':'<span class="ok">정상</span>';
+  return s+'<br><small>마지막 성공 '+(r.ok? (ago===0?'오늘':ago+'일 전'):'없음')+' · '+(r.n||0)+'건</small>';
+}
+function level(e){
+  var gh=e.gh,pc=e.pc,best=null;
+  [gh,pc].forEach(function(r){ if(r&&r.ok){var a=d0(r.ok); if(best===null||a<best)best=a;}});
+  var anyNonzero=null; [gh,pc].forEach(function(r){ if(r&&r.nonzero){var a=d0(r.nonzero); if(anyNonzero===null||a<anyNonzero)anyNonzero=a;}});
+  if(best===null) return 2;           // 한 번도 성공 못함
+  if(best>=3) return 2;               // 3일 넘게 성공이 없음
+  if(anyNonzero===null||anyNonzero>=30) return 1; // 정상 접속인데 한 달 넘게 0건
+  return 0;
+}
+function render(){
+  var rows=Object.keys(H).map(function(k){return {k:k,e:H[k],l:level(H[k])}});
+  rows.sort(function(a,b){return b.l-a.l||a.k.localeCompare(b.k)});
+  var c=[0,0,0];rows.forEach(function(r){c[r.l]++});
+  $("sum").innerHTML='<div><b>'+rows.length+'</b>전체 소스</div><div><b style="color:#2e7d32">'+c[0]+'</b>정상</div><div><b style="color:#b8860b">'+c[1]+'</b>한 달 넘게 0건</div><div><b style="color:#b71c1c">'+c[2]+'</b>접속 실패(3일 이상)</div>';
+  var show=rows.filter(function(r){return F==="all"||r.l>0});
+  $("tb").innerHTML=show.length?show.map(function(r){
+    var e=r.e,memo=r.l===2?'접속 실패':r.l===1?'접속은 되지만 공고 0건(공고가 없거나 게시판 구조가 바뀜)':'';
+    var err=(e.gh&&e.gh.err)||(e.pc&&e.pc.err)||'';
+    return '<tr class="'+(r.l===2?'bad':r.l===1?'warn':'')+'"><td>'+esc(r.k)+'</td><td>'+esc(e.cat||'')+'</td><td>'+side(e.gh)+'</td><td>'+side(e.pc)+'</td><td>'+memo+(err?'<div class="err">'+esc(err)+'</div>':'')+'</td></tr>';
+  }).join(""):'<tr><td colspan="5">문제 있는 소스가 없습니다.</td></tr>';
+}
+function $(i){return document.getElementById(i)}
+document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){document.querySelectorAll(".tabs button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");F=b.dataset.f;render()}});
+fetch("health.json?_="+Date.now()).then(function(r){return r.json()}).then(function(j){H=j;render()}).catch(function(){$("tb").innerHTML='<tr><td colspan="5">상태 데이터가 아직 없습니다. 다음 수집 후 표시됩니다.</td></tr>'});
+fetch("dropped.json?_="+Date.now()).then(function(r){return r.json()}).then(function(j){$("drop").innerHTML=(j["직종"]||[]).length?(j["직종"]).map(function(t){return"<li>"+esc(t)+"</li>"}).join(""):"<li>없음</li>"}).catch(function(){$("drop").innerHTML="<li>아직 기록이 없습니다.</li>"});
+</script></body></html>

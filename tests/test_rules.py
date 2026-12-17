@@ -1,0 +1,67 @@
+"""규칙 정답집: 지금까지 틀렸던 사례를 고정해 두고, 코드를 바꿀 때마다 같은 실수가 재발하는지 검사한다.
+실행: python tests/test_rules.py  (실패가 있으면 종료코드 1)"""
+import os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+import crawler as c
+from bs4 import BeautifulSoup as B
+
+fails = []
+
+
+def check(name, got, want):
+    if got != want:
+        fails.append(f"{name}: 기대 {want!r} / 실제 {got!r}")
+
+
+# 1) 사무·행정·사서가 아닌 직종은 빠져야 한다 (True = 제외)
+NON_OFFICE = [
+    ("서울대학교 경영대학 1급상담사/2급상담사 채용 공고", True),
+    ("KAIST 디지털인문사회과학부 2027학년도 (3.1.부) 신규 강사 채용", True),
+    ("한림대학교 겸임교수 채용 안내", True),
+    ("2027년 한국해양수산개발원 제1차 무기계약직 공무직(안전관리자) 채용 공고", True),
+    ("○○대학교 간호사 채용 공고", True),
+    ("○○대학교 시설관리 직원 채용", True),
+    # 아래는 남아야 하는 정상 공고
+    ("아주대학교 사서 채용공고(~12.21)", False),
+    ("동국대학교 중앙도서관 학술정보서비스팀 직원(한시계약직) 채용 공고", False),
+    ("한국기계연구원 2026년도 제7회 기간제 근로자 공개채용(연구직, 기술직, 행정직)", False),
+    ("○○대학교 학생상담센터 행정직원 채용", False),
+    ("광주과학기술원 연구지원팀 행정지원직 채용 공고", False),
+    ("세종대학교 미래교육원 행정조교 모집(~12/18)", False),
+]
+for t, want in NON_OFFICE:
+    check("직종필터 " + t[:30], c.non_office(t), want)
+
+# 2) 날짜: 제목 속 임용일은 게시일·마감일이 아니다
+check("게시일 공백형", c.find_date("x 2026. 12. 09 198"), "2026-12-09")
+check("게시일 미래 임용일 건너뜀", c.find_date("세종대 모집공고(2027.01.01채용) 2026.12.08"), "2026-12-08")
+check("임용일만 있으면 비움", c.find_date("(2027.01.01채용)"), "")
+t = "2027.01.01.부 산학협력단 계약직 채용 공고"
+check("마감 임용일(부) 제외", c.find_deadline(t, t + " 2026-12-10", "2026-12-10"), "")
+t = "세종대학교 일반사무 계약직 모집공고(2027.01.01채용)"
+check("마감 임용일(채용) 제외", c.find_deadline(t, t + " 2026.12.01", "2026-12-01"), "")
+check("마감 일반 접수기간", c.find_deadline("a", "a 2026.12.01 2026.12.14", "2026-12-01"), "2026-12-14")
+
+# 3) 본문에서 마감일 읽기
+check("본문 12월 17일까지", c.deadline_from_text("모집기간 2026.12.10 ~ 12월 17일 까지", "2026-12-10"), "2026-12-17")
+check("본문 서류 제출", c.deadline_from_text("서류 제출 : 12월 17일(수) 17:00까지 이메일", "2026-12-10"), "2026-12-17")
+check("본문 임용/근무 종료일은 마감 아님", c.deadline_from_text("근무 개시일 2027.01.01.부 2027년 1월 5일까지 근무", "2026-12-10"), "")
+
+# 4) 상세 페이지의 '채용완료' 표시
+check("채용완료 라벨", c.page_closed(B('<div><span class="s">채용완료</span><h3>제목</h3></div>', "html.parser")), True)
+check("문장 속 채용완료는 무시", c.page_closed(B("<p>채용완료 후 안내드립니다</p>", "html.parser")), False)
+check("메뉴 마감 링크 무시", c.page_closed(B('<ul><li><a href="#">마감</a></li></ul>', "html.parser")), False)
+
+# 5) 상세 정보 오탐
+i = c.info_from_text("x", "근무시간 : 10:00~16:30) 근무기간 1년] 경력무관 제출서류 양식(합본).hwp 접수")
+check("근무기간 시간대 제외", "term" in i, False)
+check("제출서류 파일명 제외", "docs" in i, False)
+i = c.info_from_text("x", "근무기간 : 2027.01.01 ~ 2027.12.31 제출서류 : 입사지원서, 자기소개서 접수")
+check("근무기간 정상", i.get("term"), "2027.01.01 ~ 2027.12.31")
+
+if fails:
+    print("실패 %d건" % len(fails))
+    for f in fails:
+        print(" -", f)
+    sys.exit(1)
+print("모든 규칙 검사 통과")

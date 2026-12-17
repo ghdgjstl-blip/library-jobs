@@ -690,6 +690,52 @@ def page_closed(soup):
     return False
 
 
+NON_OFFICE = re.compile(r"강사|비전임|교수|교원|초빙|겸임|상담|심리|간호|영양|조리|급식|청소|미화|경비|방호|운전|시설\s*(?:관리|직)|안전\s*관리자|임상|약사|치과|의사|통\s*[·ㆍ]?\s*번역|코치|트레이너|박사\s*후|[Pp]ost-?\s*[Dd]oc")
+OFFICE_OK = re.compile(r"행정|사무|사서|일반직|교학|총무|도서관|학술정보|지원직|연구관리|연구지원")
+CORE_OK = re.compile(r"사서|행정|사무|직원|계약직|기간제|무기계약|정규직|조교|인턴|전담|일반직|교직원|총무|교학|기록|학술정보")
+
+
+HEALTH = "docs/health.json"
+
+
+def update_health(sources, results, today):
+    """소스별 마지막 성공·연속 실패·0건 지속을 기록한다(서버 'gh'와 PC 'pc'를 따로)."""
+    who = "gh" if os.environ.get("GITHUB_ACTIONS") else "pc"
+    try:
+        h = json.load(open(HEALTH, encoding="utf-8"))
+    except Exception:
+        h = {}
+    for src, (found, err) in zip(sources, results):
+        e = h.setdefault(src["name"], {})
+        r = e.setdefault(who, {})
+        hard = bool(err) and not err.endswith("0건 수집") and "0건 수집" not in err
+        r["run"] = today
+        r["n"] = len(found)
+        if hard:
+            r["fails"] = r.get("fails", 0) + 1
+            r["err"] = err.split(": ", 1)[-1][:80]
+        else:
+            r["fails"] = 0
+            r["ok"] = today
+            r.pop("err", None)
+        if found:
+            r["nonzero"] = today
+        e["cat"] = src.get("category", "대학")
+    h = {k: v for k, v in h.items() if k in {s["name"] for s in sources}}
+    json.dump(h, open(HEALTH, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    return h
+
+
+def non_office(title):
+    """사무·행정·사서 계열이 아닌 직종(강사·상담사·간호 등)이면 True. 모든 수집 경로에 공통으로 적용한다."""
+    return bool(NON_OFFICE.search(title)) and not OFFICE_OK.search(title)
+
+
+def low_conf(j):
+    """제목만으로는 사서·행정 공고인지 애매하게 통과한 공고(화면에 '확인 필요' 표시)."""
+    return j.get("reason") == "본문" or not CORE_OK.search(j.get("title", ""))
+
+
 def fill_deadlines(jobs):
     """상세 페이지(필요하면 첨부 PDF)를 열어 마감일이 비어 있으면 채우고, 공고 요약도 만든다."""
     today_s = datetime.datetime.now(KST).date().isoformat()
@@ -860,6 +906,9 @@ except Exception:
     REGIONS = {}
 
 
+DROPPED = {}
+
+
 def main():
     sources = json.load(open("sources.json", encoding="utf-8"))
     try:
@@ -919,6 +968,7 @@ def main():
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
         results = list(ex.map(run_src, sources))   # 순서는 sources.json 순서 그대로 유지
+    health = update_health(sources, results, today)
     for src, (found, err) in zip(sources, results):
         if err:
             errors.append(err)
@@ -955,7 +1005,13 @@ def main():
         if j["school"].startswith(("충남대 문헌정보학과", "숙명여대 문헌정보학과")):
             return (now.date() - datetime.date.fromisoformat(d)).days <= 10   # 사서 공고 모음 게시판은 마감일이 없는 글이 많아 열흘만 보여줌
         return (now.date() - datetime.date.fromisoformat(d)).days <= 21   # 마감일을 모르면 3주 지난 공고는 숨김
+    dropped = {"직종": []}
     live = [j for j in mark_closed(jobs) if fresh(j) and not disabled_only(j["title"]) and not re.search(r"지킴이|전문경력", j["title"])]
+    for j in list(live):
+        if non_office(j["title"]):
+            dropped["직종"].append(j["school"] + " | " + j["title"][:50])
+            live.remove(j)
+    DROPPED.update(dropped)
     fill_deadlines(live)
     if os.environ.get("CRAWL_DEBUG"):
         for j in jobs.values():
@@ -963,6 +1019,11 @@ def main():
                 print("DBG", "KEEP" if (j in live and fresh(j)) else "DROP", j.get("category"), j["school"][:12], "|", j["title"][:60], "| dl=", j.get("deadline"), "| closed=", j.get("closed"), "| dt=", j["date"])
     live = [j for j in live if fresh(j)]
     live.sort(key=lambda j: (j["date"] or j["first_seen"]), reverse=True)
+    for j in live:
+        if low_conf(j):
+            j["conf"] = "low"
+        else:
+            j.pop("conf", None)
     for j in live:
         # 제목 끝에 붙은 "2026.12.02 / 기관명", 접수기간 날짜 꼬리표를 정리
         j["title"] = re.sub(r"\s*\d{4}[.\-]\d{2}[.\-]\d{2}\s*/.*$", "", j["title"]).strip()
@@ -1031,6 +1092,8 @@ def main():
     json.dump({"v": VERSION, "updated": now.strftime("%Y-%m-%d %H:%M KST"),
                "errors": errors, "jobs": result},
               open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    if DROPPED:
+        json.dump({"updated": now.strftime("%Y-%m-%d %H:%M KST"), **DROPPED}, open("docs/dropped.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"{len(result)}건 저장, 오류 {len(errors)}건")
     for e in errors:
         print(" -", e)
