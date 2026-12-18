@@ -79,6 +79,9 @@ check("공고기간 라벨", c.deadline_from_text("4. 공고기간 : 2026. 12. 1
 check("근무기간 끝은 마감 아님", c.deadline_from_text("근무기간 : 2027. 1. 5 일부터 2027. 2. 3 일까지", "2027-01-02"), "")
 check("채용 시까지 감지", bool(c.ROLLING.search("모집기간 : 모집시 까지")), True)
 
+check("채용인원 0명", c.zero_slot("채용기간 2026-12-11~2026-12-17 채용인원 0명 채용내용상세"), True)
+check("채용인원 10명은 아님", c.zero_slot("채용인원 10명"), False)
+
 if fails:
     print("실패 %d건" % len(fails))
     for f in fails:

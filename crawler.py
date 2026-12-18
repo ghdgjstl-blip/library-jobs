@@ -798,6 +798,11 @@ BAD_HOST = re.compile(r"alio\.go\.kr|alioplus|mofe\.go\.kr|youtube|facebook|inst
 CLOSED_LABEL = re.compile(r"^\s*[\[(<【]?\s*(채용\s*완료|모집\s*완료|채용\s*종료|모집\s*종료|공고\s*종료|접수\s*종료|접수\s*마감|채용\s*마감|모집\s*마감|마감\s*됨|마감\s*되었습니다)\s*[\])>】]?\s*$")
 
 
+def zero_slot(txt):
+    """'채용인원: 0명'처럼 남은 자리가 0명이라고 적힌 공고(학교가 모집을 끝내고 고쳐 둔 것)."""
+    return re.search(r"(?:채용|모집|선발)\s*인원\s*[:：]?\s*0\s*명", txt) is not None
+
+
 def page_closed(soup):
     """상세 페이지에 '채용완료' 같은 상태 표시가 따로 붙어 있는지(본문 문장 속 단어는 제외)."""
     for el in soup.find_all(["span", "em", "strong", "b", "i", "label", "p", "div", "td", "dd"], limit=4000):
@@ -875,7 +880,7 @@ def fill_deadlines(jobs):
             soup = BeautifulSoup(fetch(page_url), "html.parser")
             txt = soup.get_text(" ")
             j["chk"] = today_s
-            if page_closed(soup):
+            if page_closed(soup) or zero_slot(txt):
                 j["closed"] = "채용 완료"
             elif j.get("closed") == "채용 완료" and not j.get("closing"):
                 j.pop("closed", None)   # 다시 열렸으면 표시 해제
