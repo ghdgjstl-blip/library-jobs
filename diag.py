@@ -1,13 +1,14 @@
-import json, crawler as c
-S={x['name']:x for x in json.load(open('sources.json'))+json.load(open('sources_auto.json'))}
-for n in ('명지대학교',):
-    src=S[n]
-    try:
-        r=c.crawl(src,[]) 
-        print(n,type(r),(r[0] if isinstance(r,tuple) else r)[:5], r[1] if isinstance(r,tuple) else '')
-    except Exception as e: print('ERR',n,e)
-import requests, re
+import re, requests, urllib3, crawler as c
 from bs4 import BeautifulSoup
-h=c.fetch("https://www.mju.ac.kr/bbs/mjukr/141/artclList.do"); s=BeautifulSoup(h,'html.parser')
-a=s.select("a[href*='artclView']"); print(len(a), [x.get_text(' ',strip=True)[:40] for x in a[:3]])
-print(s.select_one('tr') and str(s.select_one('tbody tr'))[:600])
+urllib3.disable_warnings()
+for u in ["https://www.gojobs.go.kr/apmList.do?menuNo=401","https://www.gojobs.go.kr/apmList.do?menuNo=401&selMenuNo=400&upperMenuNo=","https://www.gojobs.go.kr/","https://www.korea.kr/recruit/recruitList.do","https://www.korea.kr/archive/recruitInfoList.do"]:
+    try:
+        r=requests.get(u,headers=c.hdr(u),timeout=30,verify=False); r.encoding=r.apparent_encoding or 'utf-8'
+        s=BeautifulSoup(r.text,'html.parser')
+        print('==',u,r.status_code,len(r.text),(s.title.get_text(strip=True) if s.title else ''))
+        rows=s.select('table tbody tr')
+        print(' rows',len(rows))
+        for tr in rows[:3]: print('  ',' | '.join(td.get_text(' ',strip=True)[:40] for td in tr.find_all('td'))[:230], '||', [a.get('href','')[:70] for a in tr.find_all('a')][:2], [a.get('onclick','')[:70] for a in tr.find_all('a')][:1])
+        f=s.find('form'); 
+        if f: print(' form',f.get('action'),[(i.get('name'),i.get('value')) for i in f.find_all(['input','select']) if i.get('name')][:25])
+    except Exception as e: print('ERR',u,type(e).__name__,str(e)[:80])
