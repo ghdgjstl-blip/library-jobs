@@ -1,12 +1,12 @@
 {
   "v": 3,
-  "updated": "2026-12-18 16:48 KST",
+  "updated": "2026-12-18 17:16 KST",
   "errors": [
     "목원대학교: 403 Client Error: Forbidden for url: https://www.mokwon.ac.kr/kr/html/sub06/0601.html?mode=L&GotoPage=1",
-    "충남대 문헌정보학과(사서 공고 모음): 504 Server Error: Gateway Time-out for url: https://lis.cnu.ac.kr/lis/notice/notice-job.do",
     "DGIST(대구경북과학기술원): ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
     "숙명여자대학교: HTTPSConnectionPool(host='snowe.sookmyung.ac.kr', port=443): Max retries exceeded with url: /bbs5/boards/jobopening (Caused by ConnectTimeoutError(<HTTPSConnect",
     "세명대학교: HTTPSConnectionPool(host='www.semyung.ac.kr', port=443): Max retries exceeded with url: /prog/vwBoard/bbs05/kor/sub08_02_07/list.do (Caused by SSLError(SSLError",
+    "명지대학교: 0건 수집(후보글 0개 검사, 페이지 51116자, 링크 37개, articleNo 0회, 샘플:  \r \r \r \r \r \r \r \r \r \r \r \r \r \r \r \r   \r     \r <!DOCTYPE HTML>\r <!--[if lt IE 7 ]><html dir=\"ltr\" lang=\"ko\" class=\"no-js ie ie6 lte7 lte8 lte9\"><![endif]-->\r <!--[if IE 7 ]><html dir=\"ltr\" lang=\"ko\" class)",
     "조선대학교: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
     "가천대학교: HTTPSConnectionPool(host='www.gachon.ac.kr', port=443): Max retries exceeded with url: /kor/4008/subview.do (Caused by SSLError(SSLError(1, '[SSL: SSLV3_ALERT_H",
     "대진대학교: HTTPSConnectionPool(host='daejin.ac.kr', port=443): Max retries exceeded with url: /daejin/1007/subview.do (Caused by ConnectTimeoutError(<HTTPSConnection(host=",
@@ -15,38 +15,34 @@
     "한국항공우주연구원: HTTPSConnectionPool(host='kari.applyin.co.kr', port=443): Max retries exceeded with url: /jobs/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='kari.apply",
     "국립한국교통대학교: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
     "건양대학교: HTTPSConnectionPool(host='www.konyang.ac.kr', port=443): Max retries exceeded with url: /cop/bbs/BBSMSTR_000000000588/selectBoardList.do (Caused by ConnectTimeo",
+    "경성대학교: HTTPSConnectionPool(host='kscms.ks.ac.kr', port=443): Max retries exceeded with url: /kor/CMS/Board/Board.do?mCode=MN107 (Caused by ConnectTimeoutError(<HTTPSCo",
     "대구가톨릭대학교: HTTPSConnectionPool(host='www.cu.ac.kr', port=443): Max retries exceeded with url: /plaza/notice/recruitment (Caused by ConnectTimeoutError(<HTTPSConnection(hos",
     "동양대학교: HTTPSConnectionPool(host='dyujob.dyu.ac.kr', port=443): Max retries exceeded with url: /board/notice (Caused by ConnectTimeoutError(<HTTPSConnection(host='dyujo",
     "아신대학교: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
     "아주대학교: HTTPSConnectionPool(host='www.ajou.ac.kr', port=443): Max retries exceeded with url: /kr/guide/recruit.do (Caused by ConnectTimeoutError(<HTTPSConnection(host='",
     "유원대학교: HTTPSConnectionPool(host='www.u1.ac.kr', port=443): Max retries exceeded with url: /wine/department/notice.do (Caused by ConnectTimeoutError(<HTTPSConnection(ho",
     "영산선학대학교: 403 Client Error: Forbidden for url: https://youngsan.ac.kr/bbs/board.php?bo_table=info4",
-    "청주대학교: 404 Client Error: Not Found for url: https://www.cju.ac.kr/www/selectBbsNttList.do?bbsNo=1624&key=8573&",
     "호남대학교: HTTPConnectionPool(host='www.honam.ac.kr', port=80): Read timed out. (read timeout=40)",
     "대전신학대학교: HTTPSConnectionPool(host='www.daejeon.ac.kr', port=443): Max retries exceeded with url: /bbs/board.php?bo_table=A01_03 (Caused by ConnectTimeoutError(<HTTPSConn",
     "송원대학교: HTTPSConnectionPool(host='www.songwon.ac.kr', port=443): Max retries exceeded with url: /sb/SE_Board.asp?action=read&SEQ=102&pgKey=238&boardID=recruit (Caused b",
     "제주국제대학교: HTTPSConnectionPool(host='www.jeju.ac.kr', port=443): Max retries exceeded with url: /square/careers.htm (Caused by SSLError(SSLError(1, '[SSL: SSLV3_ALERT_HAND",
     "진주교육대학교: HTTPSConnectionPool(host='www.cue.ac.kr', port=443): Max retries exceeded with url: /kor/CMS/Board/Board.do?mCode=MN297 (Caused by SSLError(SSLError(1, '[SSL: S",
-    "광주보건대학교: HTTPSConnectionPool(host='www.ghu.ac.kr', port=443): Max retries exceeded with url: /Department/HealthAdmin/Notice (Caused by SSLError(SSLError(1, '[SSL: WRONG_",
+    "광주보건대학교: HTTPSConnectionPool(host='www.ghu.ac.kr', port=443): Max retries exceeded with url: /Department/HealthAdmin/Notice (Caused by ConnectTimeoutError(<HTTPSConnecti",
     "전주기전대학: HTTPSConnectionPool(host='www.kijeon.ac.kr', port=443): Max retries exceeded with url: /kor/CMS/Board/Board.do?mCode=MN163 (Caused by ConnectTimeoutError(<HTTPS",
     "대구보건대학교: HTTPSConnectionPool(host='www.dhc.ac.kr', port=443): Max retries exceeded with url: /dhc/community/board_view.jsp?pg=1&intDepth=0&viewPgNum=01&strBoardID=mNotic",
     "대전과학기술대학교: HTTPSConnectionPool(host='www.dst.ac.kr', port=443): Max retries exceeded with url: /kor/CMS/Board/Board.do?mCode=MN308 (Caused by ConnectTimeoutError(<HTTPSCon",
     "두원공과대학교: HTTPSConnectionPool(host='www.doowon.ac.kr', port=443): Max retries exceeded with url: /sites/kr/index.do (Caused by ConnectTimeoutError(<HTTPSConnection(host='",
     "부산여자대학교: HTTPSConnectionPool(host='www.bwc.ac.kr', port=443): Max retries exceeded with url: /sch/sub04/sub0404_list.asp (Caused by SSLError(SSLError(1, '[SSL: SSLV3_ALE",
     "삼육보건대학교: HTTPSConnectionPool(host='www.shu.ac.kr', port=443): Max retries exceeded with url: /cms/FrCon/index.do?MENU_ID=790 (Caused by ConnectTimeoutError(<HTTPSConnect",
-    "전남과학대학교: 400 Client Error: Bad Request for url: https://www.cntu.ac.kr/menu.es?mid=a20601040000",
-    "한국폴리텍 IV 대학 충남캠퍼스: www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
-    "한국폴리텍 V 대학 광주캠퍼스: www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
-    "한국폴리텍 V 대학 전북캠퍼스: www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
-    "한국폴리텍 V 대학 전남캠퍼스: www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
-    "한국폴리텍 V 대학 익산캠퍼스: www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
-    "한국폴리텍 VII 대학 창원캠퍼스: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+    "전남과학대학교: HTTPSConnectionPool(host='www.cntu.ac.kr', port=443): Max retries exceeded with url: /menu.es?mid=a20601040000 (Caused by ConnectTimeoutError(<HTTPSConnection(h",
+    "부산예술대학교: HTTPSConnectionPool(host='www.pia.ac.kr', port=443): Max retries exceeded with url: /page/board/board.php?TREE_NO=1231&DEPTH=3 (Caused by ConnectTimeoutError(<H",
+    "한국폴리텍 V 대학 익산캠퍼스: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
     "한국폴리텍 VII 대학 부산캠퍼스: www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
     "한국폴리텍 특성화대학 반도체융합캠퍼스: www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
     "한국폴리텍 특성화대학 항공캠퍼스: www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
     "청암대학교: HTTPSConnectionPool(host='ca.ac.kr', port=443): Max retries exceeded with url: /boardList.do?boardId=CA_32&pageId=www45 (Caused by ConnectTimeoutError(<HTTPSCon",
     "한국폴리텍 VI 대학 영주캠퍼스: www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
-    "한국폴리텍 I 대학 제주캠퍼스: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+    "기독간호대학교: HTTPSConnectionPool(host='ccn.ac.kr', port=443): Max retries exceeded with url: /board.jsp?sID=0501 (Caused by ConnectTimeoutError(<HTTPSConnection(host='ccn.ac",
     "한국폴리텍 특성화대학 로봇캠퍼스: www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
     "한국폴리텍 II 대학 화성캠퍼스: www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
     "한국폴리텍 VII 대학 동부산캠퍼스: www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)"
@@ -90,7 +86,10 @@
       "dl_tried": 5,
       "info_ver": 3,
       "dl_ver": 4,
-      "lk_ver": 2
+      "lk_ver": 2,
+      "also": [
+        "https://hannam.ac.kr/kor/community/community_01_1.html?pPostNo=203891&pPageNo=1&pRowCount=30&isGongjiPostList=N"
+      ]
     },
     {
       "school": "산업연구원",
@@ -101,17 +100,17 @@
       "reason": "전국",
       "deadline": "2027-01-04",
       "first_seen": "2026-12-18",
-      "chk": "2026-12-18",
-      "link": "https://www.kiet.re.kr/communicate/ntcHireView?ntc_no=10764&skey=&sval=&pg=1&pp=10",
+      "dl_tried": 5,
       "info": {
         "type": "위촉직",
         "n": "1명",
         "way": "이메일·온라인"
       },
-      "dl_tried": 5,
-      "info_ver": 3,
+      "link": "https://www.kiet.re.kr/communicate/ntcHireView?ntc_no=10764&skey=&sval=&pg=1&pp=10",
       "dl_ver": 4,
-      "lk_ver": 2
+      "lk_ver": 2,
+      "info_ver": 3,
+      "chk": "2026-12-18"
     },
     {
       "school": "한국에너지기술평가원",
@@ -142,17 +141,17 @@
       "reason": "전국",
       "deadline": "2026-12-28",
       "first_seen": "2026-12-18",
-      "chk": "2026-12-18",
-      "link": "https://etri.re.kr/kor/bbs/view.etri?b_board_id=ETRI39&b_idx=19886",
+      "dl_tried": 5,
       "info": {
         "type": "계약직",
         "term": "이 10 년 이상인 자 ④ 위와 동등한 자격이 있는 전문가",
         "way": "이메일·우편·온라인"
       },
-      "dl_tried": 5,
-      "info_ver": 3,
+      "link": "https://etri.re.kr/kor/bbs/view.etri?b_board_id=ETRI39&b_idx=19886",
       "dl_ver": 4,
-      "lk_ver": 2
+      "lk_ver": 2,
+      "info_ver": 3,
+      "chk": "2026-12-18"
     },
     {
       "school": "GIST(광주과학기술원)",
@@ -163,15 +162,15 @@
       "deadline": "2027-01-04",
       "category": "과기원",
       "first_seen": "2026-12-18",
-      "chk": "2026-12-18",
+      "dl_tried": 5,
       "info": {
         "way": "이메일·온라인",
         "docs": "가 미비할 경우 , 별도 통지 없이 자동 탈락 처리 ■"
       },
-      "dl_tried": 5,
-      "info_ver": 3,
       "dl_ver": 4,
-      "lk_ver": 2
+      "lk_ver": 2,
+      "info_ver": 3,
+      "chk": "2026-12-18"
     },
     {
       "school": "고려대학교",
@@ -199,11 +198,11 @@
       "reason": "직접",
       "deadline": "2026-12-28",
       "first_seen": "2026-12-18",
-      "chk": "2026-12-18",
       "dl_tried": 5,
-      "info_ver": 3,
       "dl_ver": 4,
-      "lk_ver": 2
+      "lk_ver": 2,
+      "info_ver": 3,
+      "chk": "2026-12-18"
     },
     {
       "school": "성균관대학교",
@@ -237,14 +236,34 @@
       "category": "대학(행정직)",
       "region": "서울",
       "first_seen": "2026-12-18",
-      "chk": "2026-12-18",
+      "dl_tried": 5,
+      "info": {
+        "type": "기간제"
+      },
       "dl_hint": {
         "len": 398,
         "snip": [],
         "att": []
       },
+      "dl_ver": 4,
+      "lk_ver": 2,
+      "info_ver": 3,
+      "chk": "2026-12-18"
+    },
+    {
+      "school": "강서대학교",
+      "title": "2026학년도 정규직 직원(홍보·국제교류) 채용공고",
+      "url": "https://gangseo.ac.kr/kcua/boardView?menuCode=BC0704&boardNum=21999&thisPage=1",
+      "date": "2026-12-18",
+      "reason": "행정",
+      "deadline": "2026-12-30",
+      "category": "대학(행정직)",
+      "region": "서울",
+      "first_seen": "2026-12-18",
+      "chk": "2026-12-18",
       "info": {
-        "type": "기간제"
+        "type": "정규직",
+        "way": "이메일·온라인"
       },
       "dl_tried": 5,
       "info_ver": 3,
@@ -411,16 +430,16 @@
       "category": "대학(행정직)",
       "region": "전남",
       "first_seen": "2026-12-18",
-      "chk": "2026-12-18",
+      "dl_tried": 5,
       "info": {
         "type": "계약직",
         "n": "1명",
         "way": "이메일"
       },
-      "dl_tried": 5,
-      "info_ver": 3,
       "dl_ver": 4,
-      "lk_ver": 2
+      "lk_ver": 2,
+      "info_ver": 3,
+      "chk": "2026-12-18"
     },
     {
       "school": "전북대학교",
@@ -432,7 +451,11 @@
       "category": "대학(행정직)",
       "region": "전북",
       "first_seen": "2026-12-18",
-      "chk": "2026-12-18",
+      "dl_tried": 5,
+      "info": {
+        "type": "기간제",
+        "way": "이메일"
+      },
       "rolling": true,
       "dl_hint": {
         "len": 7180,
@@ -446,9 +469,25 @@
           "총동아리"
         ]
       },
+      "dl_ver": 4,
+      "lk_ver": 2,
+      "info_ver": 3,
+      "chk": "2026-12-18"
+    },
+    {
+      "school": "한국체육대학교",
+      "title": "[공지] 2026년 국립대학육성사업 기간제 계약직원(사무원) 채용 공고",
+      "url": "https://www.knsu.ac.kr/knsu/unilife/notice.do?mode=view&articleNo=56897&article.offset=0&articleLimit=10",
+      "date": "",
+      "reason": "행정",
+      "deadline": "2026-12-24",
+      "category": "대학(행정직)",
+      "region": "서울",
+      "first_seen": "2026-12-18",
+      "chk": "2026-12-18",
       "info": {
         "type": "기간제",
-        "way": "이메일"
+        "way": "이메일·우편·온라인"
       },
       "dl_tried": 5,
       "info_ver": 3,
@@ -499,6 +538,26 @@
       ]
     },
     {
+      "school": "세종대학교",
+      "title": "[미래교육원교학과] 행정조교 모집(~12/23)",
+      "url": "https://www.sejong.ac.kr/kor/intro/notice8.do?mode=view&articleNo=898318&article.offset=0&articleLimit=10",
+      "date": "2026-12-18",
+      "reason": "행정",
+      "deadline": "2026-12-23",
+      "category": "대학(행정직)",
+      "region": "서울",
+      "first_seen": "2026-12-18",
+      "chk": "2026-12-18",
+      "info": {
+        "n": "1명",
+        "way": "이메일"
+      },
+      "dl_tried": 5,
+      "info_ver": 3,
+      "dl_ver": 4,
+      "lk_ver": 2
+    },
+    {
       "school": "한성대학교",
       "title": "한성공지 [채용] 한성대학교 진로취업지원팀 계약직원 채용 (~12/27) 새글",
       "url": "https://www.hansung.ac.kr/bbs/hansung/2127/226851/artclView.do",
@@ -517,6 +576,43 @@
       "info_ver": 3,
       "dl_ver": 4,
       "lk_ver": 2
+    },
+    {
+      "school": "충남대 문헌정보학과(사서 공고 모음)",
+      "title": "[경북] 김천대학교 도서관 사서직 채용",
+      "url": "https://lis.cnu.ac.kr/lis/notice/notice-job.do?mode=view&articleNo=600093&article.offset=0&articleLimit=10",
+      "date": "",
+      "reason": "목록",
+      "deadline": "",
+      "category": "대학",
+      "first_seen": "2026-12-17",
+      "dl_tried": 5,
+      "info": {
+        "type": "계약직",
+        "cert": "사서자격증 우대",
+        "pay": "연봉 1,800만원",
+        "n": "1명",
+        "term": "1년 단위 계약제 2",
+        "way": "이메일",
+        "docs": "는 최종 합격자에 한하여 별도로 제출하며, 제출된 서류는 최종 합격자 발표일로부터 3개월간 보관 후 파기됩니"
+      },
+      "link": "https://www.gimcheon.ac.kr/site/gimcheon/html/sub6/060302.html?mode=V&rmng_no=561",
+      "dl_hint": {
+        "len": 7870,
+        "snip": [
+          " 자세한 내용은 붙임문서 참조 ★ 제출서류 1. 채용지원서 1부(대학 홈페이지에서 작성-하단 유의사항 참조) 2. 자기소개서 1부(대학 홈페이지에서 작성-하단 유의사항 참조) 3. 기타서류(최종합격자에 한해서 별도제",
+          " 다. 관련 분야 자격증 소지자 우대 氠瑢 1. 채용지원서 1부(대학 홈페이지에서 작성 - 하단 유의 사항 참조) 󰏭 제출 서류 2. 자기소개서 1부(대학 홈페이지에서 작성 - 하단 유의 사항 참조) 3. 기타 서류",
+          "10. 1.(목) ~ 10. 14.(수) 14일 채용지원서 접수 汤捯 2026. 10. 1.(목) ~ 10. 14.(수) 대학 홈페이지 작성 ․ 제출 지원서만 인정 서류전형 합격자 발표 2026. 10. 15.(목)",
+          " 1.(목) ~ 10. 14.(수) 14일 채용지원서 접수 汤捯 2026. 10. 1.(목) ~ 10. 14.(수) 대학 홈페이지 작성 ․ 제출 지원서만 인정 서류전형 합격자 발표 2026. 10. 15.(목) 개별"
+        ],
+        "att": [
+          "김천대학교+계약직+직원+채용+계획(안).hwp"
+        ]
+      },
+      "dl_ver": 4,
+      "lk_ver": 2,
+      "info_ver": 3,
+      "chk": "2026-12-18"
     },
     {
       "school": "국가생명윤리정책원",
@@ -686,15 +782,15 @@
       "deadline": "2026-12-24",
       "region": "제주",
       "first_seen": "2026-12-18",
-      "chk": "2026-12-18",
+      "dl_tried": 5,
       "info": {
         "type": "무기계약직",
         "way": "이메일·방문"
       },
-      "dl_tried": 5,
-      "info_ver": 3,
       "dl_ver": 4,
-      "lk_ver": 2
+      "lk_ver": 2,
+      "info_ver": 3,
+      "chk": "2026-12-18"
     },
     {
       "school": "전주교육대학교",
@@ -706,15 +802,15 @@
       "deadline": "2026-12-23",
       "region": "전북",
       "first_seen": "2026-12-18",
-      "chk": "2026-12-18",
+      "dl_tried": 5,
       "info": {
         "type": "기간제",
         "way": "이메일"
       },
-      "dl_tried": 5,
-      "info_ver": 3,
       "dl_ver": 4,
-      "lk_ver": 2
+      "lk_ver": 2,
+      "info_ver": 3,
+      "chk": "2026-12-18"
     },
     {
       "school": "상명대학교",
@@ -927,43 +1023,6 @@
       "lk_ver": 2
     },
     {
-      "school": "충남대 문헌정보학과(사서 공고 모음)",
-      "title": "[경북] 김천대학교 도서관 사서직 채용",
-      "url": "https://lis.cnu.ac.kr/lis/notice/notice-job.do?mode=view&articleNo=600093&article.offset=0&articleLimit=10",
-      "date": "",
-      "reason": "목록",
-      "deadline": "",
-      "category": "대학",
-      "first_seen": "2026-12-17",
-      "dl_tried": 5,
-      "info": {
-        "type": "계약직",
-        "cert": "사서자격증 우대",
-        "pay": "연봉 1,800만원",
-        "n": "1명",
-        "term": "1년 단위 계약제 2",
-        "way": "이메일",
-        "docs": "는 최종 합격자에 한하여 별도로 제출하며, 제출된 서류는 최종 합격자 발표일로부터 3개월간 보관 후 파기됩니"
-      },
-      "link": "https://www.gimcheon.ac.kr/site/gimcheon/html/sub6/060302.html?mode=V&rmng_no=561",
-      "dl_hint": {
-        "len": 7870,
-        "snip": [
-          " 자세한 내용은 붙임문서 참조 ★ 제출서류 1. 채용지원서 1부(대학 홈페이지에서 작성-하단 유의사항 참조) 2. 자기소개서 1부(대학 홈페이지에서 작성-하단 유의사항 참조) 3. 기타서류(최종합격자에 한해서 별도제",
-          " 다. 관련 분야 자격증 소지자 우대 氠瑢 1. 채용지원서 1부(대학 홈페이지에서 작성 - 하단 유의 사항 참조) 󰏭 제출 서류 2. 자기소개서 1부(대학 홈페이지에서 작성 - 하단 유의 사항 참조) 3. 기타 서류",
-          "10. 1.(목) ~ 10. 14.(수) 14일 채용지원서 접수 汤捯 2026. 10. 1.(목) ~ 10. 14.(수) 대학 홈페이지 작성 ․ 제출 지원서만 인정 서류전형 합격자 발표 2026. 10. 15.(목)",
-          " 1.(목) ~ 10. 14.(수) 14일 채용지원서 접수 汤捯 2026. 10. 1.(목) ~ 10. 14.(수) 대학 홈페이지 작성 ․ 제출 지원서만 인정 서류전형 합격자 발표 2026. 10. 15.(목) 개별"
-        ],
-        "att": [
-          "김천대학교+계약직+직원+채용+계획(안).hwp"
-        ]
-      },
-      "dl_ver": 4,
-      "lk_ver": 2,
-      "info_ver": 3,
-      "chk": "2026-12-18"
-    },
-    {
       "school": "KAIST",
       "title": "2026년 12월 KAIST 기간제 근로자 모집 공고(본원_인턴)",
       "url": "https://www.kaist.ac.kr/kr/html/footer/0814.html?mode=V&no=d3fc736322adc654d188cc56c381a65e&GotoPage=1",
@@ -1016,6 +1075,38 @@
       "lk_ver": 2,
       "info_ver": 3,
       "chk": "2026-12-15"
+    },
+    {
+      "school": "충남대 문헌정보학과(사서 공고 모음)",
+      "title": "[대전] 관평도서관 직원 채용 공고",
+      "url": "https://lis.cnu.ac.kr/lis/notice/notice-job.do?mode=view&articleNo=606008&article.offset=0&articleLimit=10",
+      "date": "",
+      "reason": "목록",
+      "deadline": "2027-01-22",
+      "category": "대학",
+      "first_seen": "2026-12-16",
+      "dl_tried": 5,
+      "info": {
+        "type": "기간제",
+        "term": "2027. 1. 1. ~ 2028. 12. 31. 3",
+        "way": "이메일·방문"
+      },
+      "dl_hint": {
+        "len": 2143,
+        "snip": [
+          "1. 3. 근무지: 대전광역시 유성구 관평도서관 4. 공고기간: 2026. 12. 16.(수) ~ 2026. 1. 22.(화) 5. 접수기간: 2026. 12. 16.(수) ~ 2026. 1. 22.(화) 09:00",
+          ". 16.(수) ~ 2026. 1. 22.(화) 5. 접수기간: 2026. 12. 16.(수) ~ 2026. 1. 22.(화) 09:00~18:00 ※ 점심시간(12:00~13:00) 및 휴관일(12월 21일) 접수",
+          "간(12:00~13:00) 및 휴관일(12월 21일) 접수 불가 6. 접수방법 : 방문 접수(관평도서관) 7. 문의: 042-716-0352 ※ 자세한 사항은 첨부파일 공고문을 참고하시기 바랍니다. 첨부 2027년 ",
+          "3:00) 및 휴관일(12월 21일) 접수 불가 6. 접수방법 : 방문 접수(관평도서관) 7. 문의: 042-716-0352 ※ 자세한 사항은 첨부파일 공고문을 참고하시기 바랍니다. 첨부 2027년 도서관경영연구소("
+        ],
+        "att": [
+          "2027년 도서관경영연구소(관평도서관) 직원 채용공고.hwpx"
+        ]
+      },
+      "dl_ver": 4,
+      "lk_ver": 2,
+      "info_ver": 3,
+      "chk": "2026-12-17"
     },
     {
       "school": "한국해양수산개발원",
@@ -1166,28 +1257,6 @@
       "info": {
         "type": "계약직",
         "way": "이메일"
-      },
-      "dl_tried": 5,
-      "info_ver": 3,
-      "dl_ver": 4,
-      "lk_ver": 2
-    },
-    {
-      "school": "명지대학교",
-      "title": "[AI·D 30+ 집중캠프 사업단] 기간제 전담직 모집 공고 새글",
-      "url": "https://www.mju.ac.kr/bbs/mjukr/141/238065/artclView.do",
-      "date": "2026-12-16",
-      "reason": "행정",
-      "deadline": "2026-12-19",
-      "category": "대학(행정직)",
-      "region": "경기",
-      "first_seen": "2026-12-16",
-      "chk": "2026-12-18",
-      "info": {
-        "type": "기간제",
-        "term": "2027. 01. 01. ~ 2027. 12. 31. ( 총 12 개월 ",
-        "way": "이메일",
-        "docs": "미비자는"
       },
       "dl_tried": 5,
       "info_ver": 3,
@@ -1346,36 +1415,26 @@
       "lk_ver": 2
     },
     {
-      "school": "충남대 문헌정보학과(사서 공고 모음)",
-      "title": "[대전] 관평도서관 직원 채용 공고",
-      "url": "https://lis.cnu.ac.kr/lis/notice/notice-job.do?mode=view&articleNo=606008&article.offset=0&articleLimit=10",
-      "date": "",
-      "reason": "목록",
-      "deadline": "2027-01-22",
-      "category": "대학",
+      "school": "명지대학교",
+      "title": "[AI·D 30+ 집중캠프 사업단] 기간제 전담직 모집 공고 새글",
+      "url": "https://www.mju.ac.kr/bbs/mjukr/141/238065/artclView.do",
+      "date": "2026-12-16",
+      "reason": "행정",
+      "deadline": "2026-12-19",
+      "category": "대학(행정직)",
+      "region": "경기",
       "first_seen": "2026-12-16",
-      "dl_tried": 5,
+      "chk": "2026-12-18",
       "info": {
         "type": "기간제",
-        "term": "2027. 1. 1. ~ 2028. 12. 31. 3",
-        "way": "이메일·방문"
+        "term": "2027. 01. 01. ~ 2027. 12. 31. ( 총 12 개월 ",
+        "way": "이메일",
+        "docs": "미비자는"
       },
-      "dl_hint": {
-        "len": 2143,
-        "snip": [
-          "1. 3. 근무지: 대전광역시 유성구 관평도서관 4. 공고기간: 2026. 12. 16.(수) ~ 2026. 1. 22.(화) 5. 접수기간: 2026. 12. 16.(수) ~ 2026. 1. 22.(화) 09:00",
-          ". 16.(수) ~ 2026. 1. 22.(화) 5. 접수기간: 2026. 12. 16.(수) ~ 2026. 1. 22.(화) 09:00~18:00 ※ 점심시간(12:00~13:00) 및 휴관일(12월 21일) 접수",
-          "간(12:00~13:00) 및 휴관일(12월 21일) 접수 불가 6. 접수방법 : 방문 접수(관평도서관) 7. 문의: 042-716-0352 ※ 자세한 사항은 첨부파일 공고문을 참고하시기 바랍니다. 첨부 2027년 ",
-          "3:00) 및 휴관일(12월 21일) 접수 불가 6. 접수방법 : 방문 접수(관평도서관) 7. 문의: 042-716-0352 ※ 자세한 사항은 첨부파일 공고문을 참고하시기 바랍니다. 첨부 2027년 도서관경영연구소("
-        ],
-        "att": [
-          "2027년 도서관경영연구소(관평도서관) 직원 채용공고.hwpx"
-        ]
-      },
-      "dl_ver": 4,
-      "lk_ver": 2,
+      "dl_tried": 5,
       "info_ver": 3,
-      "chk": "2026-12-17"
+      "dl_ver": 4,
+      "lk_ver": 2
     },
     {
       "school": "목원대학교",
@@ -1905,6 +1964,69 @@
       "lk_ver": 2
     },
     {
+      "school": "충남대 문헌정보학과(사서 공고 모음)",
+      "title": "[강원] 한림성심대학교 도서관 사서 모집",
+      "url": "https://lis.cnu.ac.kr/lis/notice/notice-job.do?mode=view&articleNo=593747&article.offset=0&articleLimit=10",
+      "date": "",
+      "reason": "목록",
+      "deadline": "",
+      "category": "대학",
+      "first_seen": "2026-12-14",
+      "dl_tried": 5,
+      "info": {
+        "type": "임기제",
+        "cert": "사서자격증 필요",
+        "way": "이메일"
+      },
+      "link": "https://www.hsc.ac.kr/site/hsc/boardView.do?post=100947&key=45&boardSeq=141",
+      "dl_hint": {
+        "len": 2018,
+        "snip": [
+          " 지원자격 : 사서 자격증 보유자(준사서 이상) 4. 모집기간 : 2026. 8. 3(월) ~ 8. 9(일) 자세한 사항은 홈페이지 참고 : https://www.hsc.ac.kr/site/hsc/boardView."
+        ],
+        "att": []
+      },
+      "dl_ver": 4,
+      "lk_ver": 2,
+      "info_ver": 3,
+      "chk": "2026-12-18"
+    },
+    {
+      "school": "충남대 문헌정보학과(사서 공고 모음)",
+      "title": "[충남] 천안시 임기제공무원(도서관운영요원) 채용 공고",
+      "url": "https://lis.cnu.ac.kr/lis/notice/notice-job.do?mode=view&articleNo=592284&article.offset=0&articleLimit=10",
+      "date": "",
+      "reason": "목록",
+      "deadline": "",
+      "category": "대학",
+      "first_seen": "2026-12-14",
+      "dl_tried": 5,
+      "info": {
+        "type": "임기제",
+        "n": "17명",
+        "term": "업무실적 및 사업의 필요성에 따라 총 5년의 범위 내 연장가능",
+        "way": "이메일·우편"
+      },
+      "dl_hint": {
+        "len": 5574,
+        "snip": [
+          "공무원(도서관운영요원) 2. 채용인원 : 17명 3. 접수시간 : 2026. 7. 24.(금) ~ 7. 28.(화) (3일간, 주말제외) 4. 지원방법 : 방문 또는 우편접수(천안시 행정지원과 인사팀/6층) ※ 공고",
+          "(3일간, 주말제외) 4. 지원방법 : 방문 또는 우편접수(천안시 행정지원과 인사팀/6층) ※ 공고문 참고 첨부 (공고문) 2026년 제6회 천안시 지방임기제공무원 채용시험 시행계획 공고(재공고 포함).pdf (미리",
+          " 시행계획 공고(재공고 포함).pdf (미리보기) 응시원서 등 제출서류 양식.hwpx 목록 이전글 [경북] 김천대학교 도서관 계약직 직원(사서) 채용 공고 다음글 [강원] 한림성심대학교 도서관 사서 모집 세계로 도약",
+          "인원이 선발예정 인원과 같거나 적은 경우에 해당 (응시원서를 기 접수한 응시자는 별도 절차 없이 재공고에 따른 응시원서를 제출한 것으로 간주하여 시험절차를 진행) 2026년 7월 10일 천안시인사위원회위원장 1 채용"
+        ],
+        "att": [
+          "(공고문) 2026년 제6회 천안시 지방임기제공무원 채용시험 시행계획 공",
+          "응시원서 등 제출서류 양식.hwpx"
+        ]
+      },
+      "dl_ver": 4,
+      "lk_ver": 2,
+      "info_ver": 3,
+      "chk": "2026-12-18",
+      "conf": "low"
+    },
+    {
       "school": "전남대학교",
       "category": "국공립·공공",
       "title": "2026년도 제2회 전남대학교 국가공무원 경력경쟁채용 공고(사서8급, 공업9급, 전산8급, 해양수산9급)",
@@ -2375,69 +2497,6 @@
       "chk": "2026-12-18"
     },
     {
-      "school": "충남대 문헌정보학과(사서 공고 모음)",
-      "title": "[강원] 한림성심대학교 도서관 사서 모집",
-      "url": "https://lis.cnu.ac.kr/lis/notice/notice-job.do?mode=view&articleNo=593747&article.offset=0&articleLimit=10",
-      "date": "",
-      "reason": "목록",
-      "deadline": "",
-      "category": "대학",
-      "first_seen": "2026-12-14",
-      "dl_tried": 5,
-      "info": {
-        "type": "임기제",
-        "cert": "사서자격증 필요",
-        "way": "이메일"
-      },
-      "link": "https://www.hsc.ac.kr/site/hsc/boardView.do?post=100947&key=45&boardSeq=141",
-      "dl_hint": {
-        "len": 2018,
-        "snip": [
-          " 지원자격 : 사서 자격증 보유자(준사서 이상) 4. 모집기간 : 2026. 8. 3(월) ~ 8. 9(일) 자세한 사항은 홈페이지 참고 : https://www.hsc.ac.kr/site/hsc/boardView."
-        ],
-        "att": []
-      },
-      "dl_ver": 4,
-      "lk_ver": 2,
-      "info_ver": 3,
-      "chk": "2026-12-18"
-    },
-    {
-      "school": "충남대 문헌정보학과(사서 공고 모음)",
-      "title": "[충남] 천안시 임기제공무원(도서관운영요원) 채용 공고",
-      "url": "https://lis.cnu.ac.kr/lis/notice/notice-job.do?mode=view&articleNo=592284&article.offset=0&articleLimit=10",
-      "date": "",
-      "reason": "목록",
-      "deadline": "",
-      "category": "대학",
-      "first_seen": "2026-12-14",
-      "dl_tried": 5,
-      "info": {
-        "type": "임기제",
-        "n": "17명",
-        "term": "업무실적 및 사업의 필요성에 따라 총 5년의 범위 내 연장가능",
-        "way": "이메일·우편"
-      },
-      "dl_hint": {
-        "len": 5574,
-        "snip": [
-          "공무원(도서관운영요원) 2. 채용인원 : 17명 3. 접수시간 : 2026. 7. 24.(금) ~ 7. 28.(화) (3일간, 주말제외) 4. 지원방법 : 방문 또는 우편접수(천안시 행정지원과 인사팀/6층) ※ 공고",
-          "(3일간, 주말제외) 4. 지원방법 : 방문 또는 우편접수(천안시 행정지원과 인사팀/6층) ※ 공고문 참고 첨부 (공고문) 2026년 제6회 천안시 지방임기제공무원 채용시험 시행계획 공고(재공고 포함).pdf (미리",
-          " 시행계획 공고(재공고 포함).pdf (미리보기) 응시원서 등 제출서류 양식.hwpx 목록 이전글 [경북] 김천대학교 도서관 계약직 직원(사서) 채용 공고 다음글 [강원] 한림성심대학교 도서관 사서 모집 세계로 도약",
-          "인원이 선발예정 인원과 같거나 적은 경우에 해당 (응시원서를 기 접수한 응시자는 별도 절차 없이 재공고에 따른 응시원서를 제출한 것으로 간주하여 시험절차를 진행) 2026년 7월 10일 천안시인사위원회위원장 1 채용"
-        ],
-        "att": [
-          "(공고문) 2026년 제6회 천안시 지방임기제공무원 채용시험 시행계획 공",
-          "응시원서 등 제출서류 양식.hwpx"
-        ]
-      },
-      "dl_ver": 4,
-      "lk_ver": 2,
-      "info_ver": 3,
-      "chk": "2026-12-18",
-      "conf": "low"
-    },
-    {
       "school": "아주대학교",
       "also": [
         "https://lis.kku.ac.kr/cms/FR_CON/BoardView.do?SITE_NO=62&BOARD_SEQ=10&MENU_ID=370&BBS_SEQ=36690",
@@ -2687,7 +2746,10 @@
       "category": "대학(행정직)",
       "region": "경기",
       "first_seen": "2026-12-18",
-      "chk": "2026-12-18",
+      "dl_tried": 5,
+      "info": {
+        "way": "이메일·우편"
+      },
       "rolling": true,
       "dl_hint": {
         "len": 8437,
@@ -2700,13 +2762,10 @@
           "교내전화번호안내 (pdf)"
         ]
       },
-      "info": {
-        "way": "이메일·우편"
-      },
-      "dl_tried": 5,
-      "info_ver": 3,
       "dl_ver": 4,
-      "lk_ver": 2
+      "lk_ver": 2,
+      "info_ver": 3,
+      "chk": "2026-12-18"
     },
     {
       "school": "동명대학교",
@@ -2792,15 +2851,15 @@
       "deadline": "2026-12-18",
       "region": "전남",
       "first_seen": "2026-12-18",
-      "chk": "2026-12-18",
+      "dl_tried": 5,
       "info": {
         "type": "정규직",
         "way": "이메일"
       },
-      "dl_tried": 5,
-      "info_ver": 3,
       "dl_ver": 4,
       "lk_ver": 2,
+      "info_ver": 3,
+      "chk": "2026-12-18",
       "conf": "low"
     },
     {
@@ -3099,26 +3158,6 @@
       "info": {
         "type": "계약직",
         "way": "온라인"
-      },
-      "dl_tried": 5,
-      "info_ver": 3,
-      "dl_ver": 4,
-      "lk_ver": 2,
-      "chk": "2026-12-18"
-    },
-    {
-      "school": "세종대학교",
-      "title": "세종대학교 미래교육원 행정조교 모집(~12/18)",
-      "url": "https://www.sejong.ac.kr/kor/intro/notice8.do?mode=view&articleNo=897821&article.offset=0&articleLimit=10",
-      "date": "2026-12-09",
-      "reason": "행정",
-      "deadline": "2026-12-18",
-      "category": "대학(행정직)",
-      "region": "서울",
-      "first_seen": "2026-12-14",
-      "info": {
-        "n": "1명",
-        "way": "이메일"
       },
       "dl_tried": 5,
       "info_ver": 3,
@@ -3559,6 +3598,26 @@
       "first_seen": "2026-12-18"
     },
     {
+      "school": "청주대학교",
+      "title": "청주대학교 산학협력단 계약직원 채용공고(반도체부트캠프사업단)",
+      "url": "https://cju.ac.kr/www/selectBbsNttView.do?bbsNo=883&nttNo=153714&&pageUnit=10&key=4580&pageIndex=1",
+      "date": "2026-12-07",
+      "reason": "행정",
+      "deadline": "2026-12-20",
+      "category": "대학(행정직)",
+      "region": "충북",
+      "first_seen": "2026-12-18",
+      "chk": "2026-12-18",
+      "info": {
+        "type": "계약직",
+        "way": "이메일"
+      },
+      "dl_tried": 5,
+      "info_ver": 3,
+      "dl_ver": 4,
+      "lk_ver": 2
+    },
+    {
       "school": "한국농수산대학교",
       "title": "2026년 한국농수산대학교 일반직공무원(전산주사보) 경력경쟁채용시험 공고",
       "url": "https://www.af.ac.kr/board/post/view.do?boardUid=ff808081944e945801944ebdd9530069&menuUid=ff80808193de90040193e16eba64008b&postUid=8a148fb2a0c7c16001a24edadaf004e9",
@@ -3938,29 +3997,6 @@
       "category": "대학(행정직)",
       "region": "서울",
       "first_seen": "2026-12-18"
-    },
-    {
-      "school": "한국학중앙연구원",
-      "category": "공기업",
-      "title": "(수정) 2027년도 한국학중앙연구원 한국학도서관 문헌정보팀 청년인턴 채용 공고",
-      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=307844",
-      "date": "2026-11-27",
-      "reason": "전국",
-      "deadline": "",
-      "first_seen": "2026-12-18",
-      "chk": "2026-12-18",
-      "dl_hint": {
-        "len": 0,
-        "snip": [],
-        "att": []
-      },
-      "info": {
-        "type": "인턴"
-      },
-      "dl_tried": 5,
-      "info_ver": 3,
-      "dl_ver": 4,
-      "lk_ver": 2
     },
     {
       "school": "부산외국어대학교",
