@@ -870,6 +870,10 @@ def non_office(title):
     """사무·행정·사서 계열이 아닌 직종(강사·상담사·간호 등)이면 True. 모든 수집 경로에 공통으로 적용한다."""
     if re.search(r"\.(?:pdf|hwpx?|docx?|xlsx?|zip)\s*$", title.strip(), re.I) or re.search(r"\(\s*테스트\s*\)|테스트\s*공고", title):
         return True   # 첨부파일 이름 그대로인 글, 시험용 글
+    if re.search(r"(?:해양수산|공업|농업|시설|토목|전기|기계|화공|임업|수의|건축|환경)\s*\d\s*급", title) and not re.search(r"사서|행정|전산|사무|도서관", title):
+        return True   # 기술직 공무원 채용(사서·행정이 같이 적힌 공고만 남긴다)
+    if re.search(r"생산직|제조직|기능직|현장직|화폐본부|제지본부|생산\s*(?:근로|사원)", title) and not re.search(r"사무|행정|사서", title):
+        return True
     if re.search(r"고사장|합격자|최종\s*합격|면접\s*(?:일정|대상|전형\s*안내)|전형\s*결과|결과\s*(?:안내|발표|공지)", title):
         return True   # 채용 결과·시험 안내(모집 공고 아님)
     return bool(NON_OFFICE.search(title)) and not OFFICE_OK.search(title)
