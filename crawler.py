@@ -853,6 +853,10 @@ def update_health(sources, results, today):
 
 def non_office(title):
     """사무·행정·사서 계열이 아닌 직종(강사·상담사·간호 등)이면 True. 모든 수집 경로에 공통으로 적용한다."""
+    if re.search(r"\.(?:pdf|hwpx?|docx?|xlsx?|zip)\s*$", title.strip(), re.I) or re.search(r"\(\s*테스트\s*\)|테스트\s*공고", title):
+        return True   # 첨부파일 이름 그대로인 글, 시험용 글
+    if re.search(r"고사장|합격자|최종\s*합격|면접\s*(?:일정|대상|전형\s*안내)|전형\s*결과|결과\s*(?:안내|발표|공지)", title):
+        return True   # 채용 결과·시험 안내(모집 공고 아님)
     return bool(NON_OFFICE.search(title)) and not OFFICE_OK.search(title)
 
 
