@@ -82,6 +82,9 @@ check("채용 시까지 감지", bool(c.ROLLING.search("모집기간 : 모집시
 check("채용인원 0명", c.zero_slot("채용기간 2026-12-11~2026-12-17 채용인원 0명 채용내용상세"), True)
 check("채용인원 10명은 아님", c.zero_slot("채용인원 10명"), False)
 
+check("지난 공고는 옛 접수기간을 마감일로", c.deadline_from_text("채용지원서 접수 2026. 7. 9.(목) ~ 7. 23.(목) 15일", "2026-12-14"), "2026-07-23")
+check("정상 공고는 그대로", c.deadline_from_text("접수 2026. 12. 9.(수) ~ 12. 23.(수)", "2026-12-14"), "2026-12-23")
+
 if fails:
     print("실패 %d건" % len(fails))
     for f in fails:

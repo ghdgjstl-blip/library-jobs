@@ -634,6 +634,10 @@ def deadline_from_text(txt, posted):
         except ValueError:
             pass
     if base:
+        old_end = [c[1] for c in cands if c[1] < base - datetime.timedelta(days=45)]
+        if old_end and not any(base - datetime.timedelta(days=45) <= c[1] <= base + datetime.timedelta(days=60) for c in cands):
+            # 접수기간이 모두 기준일보다 한참 전이면 지난 공고(예: 모음 사이트가 옛 공고 페이지로 연결)라서 가장 늦은 날짜를 마감일로 둔다
+            return max(old_end).isoformat()
         # 이미 마감된 공고도 마감일을 채워 두면 자동으로 숨겨진다(기준일 45일 전까지 허용)
         cands = [c for c in cands if base - datetime.timedelta(days=45) <= c[1] <= base + datetime.timedelta(days=60)]   # 계약기간 끝날짜 등 먼 날짜를 마감일로 착각하지 않게
     return min(cands)[1].isoformat() if cands else ""
