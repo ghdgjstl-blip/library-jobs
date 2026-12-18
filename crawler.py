@@ -662,6 +662,8 @@ def deadline_from_text(txt, posted):
         except ValueError:
             pass
     for m in DL_FROMTO.finditer(txt):         # "2026. 12. 15. 일부터 2026. 12. 23 일까지"
+        if re.search(r"근무|계약|임용|재직|급여|연장|기간제", txt[max(0, m.start() - 20): m.start()]):
+            continue
         try:
             y1, m1 = int(m[1]), int(m[2])
             y2 = int(m[4]) if m[4] else (y1 if int(m[5]) >= m1 else y1 + 1)
