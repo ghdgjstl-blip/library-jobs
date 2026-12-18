@@ -2004,26 +2004,6 @@
       "chk": "2026-12-17"
     },
     {
-      "school": "한국조폐공사",
-      "category": "정출연·연구소",
-      "title": "2027년도 제1차 한국조폐공사 화폐본부 대체 기간제근로자 채용공고",
-      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=308048",
-      "date": "2026-12-14",
-      "reason": "전국",
-      "deadline": "2026-12-28",
-      "first_seen": "2026-12-14",
-      "dl_tried": 5,
-      "info": {
-        "type": "기간제",
-        "n": "2명"
-      },
-      "link": "https://www.komsco.com/kor/88/recruitment/211?pageIndex=1&searchCondition=&searchKeyword=",
-      "dl_ver": 3,
-      "lk_ver": 2,
-      "info_ver": 3,
-      "chk": "2026-12-15"
-    },
-    {
       "school": "한국형사·법무정책연구원",
       "category": "정출연·연구소",
       "title": "2026년도 제14차 채용 [청년인턴, 취업지원대상자 제한경쟁]",
@@ -2785,26 +2765,6 @@
       "chk": "2026-12-15"
     },
     {
-      "school": "한국조폐공사",
-      "category": "정출연·연구소",
-      "title": "(수정) 2027년도 제1차 한국조폐공사 제지본부 기간제근로자 채용공고",
-      "url": "http://www.alio.go.kr/information/informationRecruitDtl.do?seq=308036",
-      "date": "2026-12-10",
-      "reason": "전국",
-      "deadline": "2026-12-24",
-      "first_seen": "2026-12-14",
-      "dl_tried": 5,
-      "info": {
-        "type": "기간제",
-        "n": "12명"
-      },
-      "link": "https://www.komsco.com/kor/88/recruitment/210?pageIndex=1&searchCondition=&searchKeyword=",
-      "dl_ver": 3,
-      "lk_ver": 2,
-      "info_ver": 3,
-      "chk": "2026-12-15"
-    },
-    {
       "school": "한국에너지기술연구원",
       "title": "2026년도 제3차 신규직원 채용(기술직/행정직) (2026. 12. 10.(목) ~ 12. 28.(월))",
       "url": "https://www.kier.re.kr/board/view?pageNum=1&rowCnt=10&no1=551&linkId=262788&menuId=MENU00459&schType=0&schText=&boardStyle=&categoryId=&continent=&country=",
@@ -2842,25 +2802,6 @@
       "dl_ver": 4,
       "lk_ver": 2,
       "conf": "low"
-    },
-    {
-      "school": "국립목포해양대학교",
-      "title": "2026년 제8회 국립목포해양대학교 일반직공무원 경력경쟁채용 공고(해양수산 9급)",
-      "url": "https://www.mmu.ac.kr/main/board/393/1/read/90460",
-      "date": "2026-12-10",
-      "reason": "행정",
-      "deadline": "2026-12-18",
-      "category": "대학(행정직)",
-      "region": "전남",
-      "first_seen": "2026-12-17",
-      "chk": "2026-12-18",
-      "info": {
-        "way": "우편·방문"
-      },
-      "dl_tried": 5,
-      "info_ver": 3,
-      "dl_ver": 4,
-      "lk_ver": 2
     },
     {
       "school": "서울과학기술대학교",
