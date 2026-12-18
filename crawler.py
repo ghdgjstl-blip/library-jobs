@@ -597,6 +597,10 @@ _dl_budget2 = [200]
 DL_RANGE = re.compile(r"(20\d\d)\s*\.\s*(\d{1,2})\s*\.\s*(\d{1,2})\s*\.?\s*(?:\([^)]{1,3}\))?\s*(?:\d{1,2}\s*:\s*\d{2})?\s*[~～∼]\s*(?:(20\d\d)\s*\.\s*)?(\d{1,2})\s*\.\s*(\d{1,2})")
 
 
+DL_RANGE_D = re.compile(r"(20\d\d)\s*\.\s*(\d{1,2})\s*\.\s*(\d{1,2})\s*\.?\s*(?:\([^)]{1,3}\))?\s*(?:\d{1,2}\s*:\s*\d{2})?\s*[~～∼]\s*(\d{1,2})\s*(?:\.\s*)?(?:\(\s*[월화수목금토일]\s*\)|일)")
+DL_FROMTO = re.compile(r"(20\d\d)\s*[.\-/년]\s*(\d{1,2})\s*[.\-/월]\s*(\d{1,2})\s*[.일]?\s*(?:\([^)]{1,3}\))?\s*부터\s*(?:(20\d\d)\s*[.\-/년]\s*)?(\d{1,2})\s*[.\-/월]\s*(\d{1,2})\s*일?\s*(?:\([^)]{1,3}\))?\s*(?:\d{1,2}\s*(?::|시)\s*\d{0,2}\s*분?\s*)?까지")
+
+
 def deadline_from_text(txt, posted):
     """공고 본문에서 접수 마감일(YYYY-MM-DD) 추출. 못 찾으면 빈 문자열."""
     txt = " ".join(txt.split())
@@ -646,6 +650,22 @@ def deadline_from_text(txt, posted):
             if m[4] and d2 < datetime.date(y1, m1, int(m[3])) and y2 == y1:
                 d2 = datetime.date(y2 + 1, int(m[5]), int(m[6]))   # "2026.12.16 ~ 2026.1.22"처럼 끝 연도를 잘못 쓴 경우
             cands.append((m.start(), d2))
+        except ValueError:
+            pass
+    for m in DL_RANGE_D.finditer(txt):        # "2026.12.08.(화)~14.(월)" 처럼 끝 날짜에 월이 없는 접수기간
+        if re.search(r"근무|계약|임용|재직|급여|연장|기간제", txt[max(0, m.start() - 20): m.start()]):
+            continue
+        try:
+            y1, m1, d1, d2 = int(m[1]), int(m[2]), int(m[3]), int(m[4])
+            e = datetime.date(y1, m1, d2) if d2 >= d1 else datetime.date(y1 + (m1 == 12), m1 % 12 + 1, d2)
+            cands.append((m.start(), e))
+        except ValueError:
+            pass
+    for m in DL_FROMTO.finditer(txt):         # "2026. 12. 15. 일부터 2026. 12. 23 일까지"
+        try:
+            y1, m1 = int(m[1]), int(m[2])
+            y2 = int(m[4]) if m[4] else (y1 if int(m[5]) >= m1 else y1 + 1)
+            cands.append((m.start(), datetime.date(y2, int(m[5]), int(m[6]))))
         except ValueError:
             pass
     if base:
@@ -887,7 +907,7 @@ def low_conf(j):
 def fill_deadlines(jobs):
     """상세 페이지(필요하면 첨부 PDF)를 열어 마감일이 비어 있으면 채우고, 공고 요약도 만든다."""
     today_s = datetime.datetime.now(KST).date().isoformat()
-    todo = [j for j in jobs if (j.get("dl_tried") != 5 or j.get("info_ver") != 3 or (not j.get("deadline") and j.get("dl_ver") != 4) or ("nst.re.kr" in j.get("url", "") and j.get("lk_ver") != 2)) and j.get("url")]
+    todo = [j for j in jobs if (j.get("dl_tried") != 5 or j.get("info_ver") != 3 or (not j.get("deadline") and j.get("dl_ver") != 5) or ("nst.re.kr" in j.get("url", "") and j.get("lk_ver") != 2)) and j.get("url")]
     seen_ids = {id(j) for j in todo}
     soon = (datetime.date.today() + datetime.timedelta(days=4)).isoformat()
     todo += [j for j in jobs if id(j) not in seen_ids and j.get("chk") != today_s and j.get("url") and (not j.get("deadline") or j["deadline"] <= soon) and j.get("category") != "공기업"]
@@ -969,7 +989,7 @@ def fill_deadlines(jobs):
                 j["info"] = info
             j["dl_tried"] = 5
             j["info_ver"] = 3   # 근무기간·모집인원·접수방법·제출서류까지 뽑았다는 표시
-            j["dl_ver"] = 4   # 마감일 패턴 개선 후 한 번 다시 시도했다는 표시
+            j["dl_ver"] = 5   # 마감일 패턴 개선 후 한 번 다시 시도했다는 표시
             j["lk_ver"] = 2   # 연구소 링크를 확인·보정했다는 표시
         except Exception:
             pass   # 접속 실패는 다음에 다시 시도

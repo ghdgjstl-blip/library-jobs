@@ -91,6 +91,9 @@ check("정상 공고는 그대로", c.deadline_from_text("접수 2026. 12. 9.(�
 
 # 7) 정답 표본(tests/golden.json): 보여야 할 공고가 걸러지거나, 걸러야 할 공고가 통과하면 실패
 import json as _json
+check("끝 날짜에 월 없는 접수기간", c.deadline_from_text("제출기간: 2026.12.08.(화)~14.(월), 13:00까지", "2026-12-08"), "2026-12-14")
+check("일부터 일까지", c.deadline_from_text("모집기간 2026. 12. 15. 일부터 2026. 12. 23 일까지 5. 접수방법", "2026-12-04"), "2026-12-23")
+check("근무기간 범위는 마감일 아님", c.deadline_from_text("근무기간 2027.1.1~31일", "2026-12-08"), "")
 _g = _json.load(open(os.path.join(os.path.dirname(__file__), "golden.json"), encoding="utf8"))
 _miss = [t for t in _g["keep"] if c.non_office(t)]
 _leak = [t for t in _g["drop"] if not c.non_office(t)]
