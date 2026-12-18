@@ -89,6 +89,17 @@ check("채용 시까지 감지", bool(c.ROLLING.search("모집기간 : 모집시
 check("지난 공고는 옛 접수기간을 마감일로", c.deadline_from_text("채용지원서 접수 2026. 7. 9.(목) ~ 7. 23.(목) 15일", "2026-12-14"), "2026-07-23")
 check("정상 공고는 그대로", c.deadline_from_text("접수 2026. 12. 9.(수) ~ 12. 23.(수)", "2026-12-14"), "2026-12-23")
 
+# 7) 정답 표본(tests/golden.json): 보여야 할 공고가 걸러지거나, 걸러야 할 공고가 통과하면 실패
+import json as _json
+_g = _json.load(open(os.path.join(os.path.dirname(__file__), "golden.json"), encoding="utf8"))
+_miss = [t for t in _g["keep"] if c.non_office(t)]
+_leak = [t for t in _g["drop"] if not c.non_office(t)]
+for t in _miss:
+    fails.append("정답 표본: 보여야 하는 공고가 걸러짐 → " + t[:60])
+for t in _leak:
+    fails.append("정답 표본: 걸러야 하는 공고가 통과함 → " + t[:60])
+print("정답 표본: 보존 %d건 중 %d건 손실, 제외 %d건 중 %d건 누출" % (len(_g["keep"]), len(_miss), len(_g["drop"]), len(_leak)))
+
 if fails:
     print("실패 %d건" % len(fails))
     for f in fails:

@@ -1,0 +1,26 @@
+name: watchdog
+# 매일 한 번, 서버 수집과 PC 수집이 최근에 정상으로 올라왔는지 확인한다.
+# 오래 멈춰 있으면 이 작업이 '실패'로 끝나고, GitHub가 저장소 주인에게 이메일로 알려 준다.
+on:
+  schedule:
+    - cron: '17 3 * * *'   # 한국 시간 12:17
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - name: 최근 수집 기록 확인
+        run: |
+          now=$(date +%s)
+          bad=0
+          for who in "local-crawler:30:PC 수집(run.bat)" "bot:30:서버 수집"; do
+            name=${who%%:*}; rest=${who#*:}; hours=${rest%%:*}; label=${rest#*:}
+            ts=$(git log -1 --author="$name" --format=%ct -- docs/jobs.json)
+            if [ -z "$ts" ]; then echo "::error::$label: 기록 없음"; bad=1; continue; fi
+            age=$(( (now - ts) / 3600 ))
+            echo "$label: 마지막 기록 ${age}시간 전"
+            if [ "$age" -gt "$hours" ]; then echo "::error::$label가 ${age}시간째 멈춰 있습니다(기준 ${hours}시간)"; bad=1; fi
+          done
+          exit $bad
