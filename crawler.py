@@ -58,6 +58,8 @@ TIMEOUT = 20
 _cache = {}
 _host_locks = {}   # 같은 사이트는 한 번에 하나씩(예의상 간격), 다른 사이트는 동시에 수집
 _dead_hosts = set()
+FLAKY_HOSTS = ("korea.kr", "alio.go.kr", "alioplus.go.kr", "gojobs.go.kr", "recruiter.co.kr")
+_dead_att = set()
 _dl_cache = {}      # url -> 이전에 찾은 마감일
 _dl_budget = [60]  # 한 번 실행에서 상세페이지를 열어볼 최대 횟수
 
@@ -83,22 +85,35 @@ def _fetch_locked(url, data, key, host):
         if data:
             return requests.post(url, data=data, headers=hdr(url), timeout=to, verify=verify)
         return requests.get(url, headers=hdr(url), timeout=to, verify=verify)
-    try:
+    flaky = any(h in host for h in FLAKY_HOSTS)   # 가끔 느려지는 공공 사이트: 포기하기 전에 몇 번 더 시도
+    tries = 4 if flaky else 1
+    r = None
+    for attempt in range(tries):
         try:
-            r = do(True)
-        except requests.exceptions.SSLError:
-            r = do(False)
-    except (requests.exceptions.ConnectTimeout, requests.exceptions.ReadTimeout):
-        # 느린 사이트(알리오플러스 등)는 한 번 더 길게 기다려 보고, 그래도 안 되면 그 사이트는 건너뛴다
-        try:
-            time.sleep(3)
-            r = do(True, TIMEOUT * 2)
-        except requests.exceptions.RequestException:
-            _dead_hosts.add(host)
-            raise
-    except requests.exceptions.ConnectionError:
-        _dead_hosts.add(host)
-        raise
+            try:
+                r = do(True, TIMEOUT * (1 + attempt // 2))
+            except requests.exceptions.SSLError:
+                r = do(False)
+            break
+        except (requests.exceptions.ConnectTimeout, requests.exceptions.ReadTimeout):
+            if attempt == 0 and not flaky:
+                # 느린 사이트는 한 번 더 길게 기다려 보고, 그래도 안 되면 그 사이트는 건너뛴다
+                try:
+                    time.sleep(3)
+                    r = do(True, TIMEOUT * 2)
+                    break
+                except requests.exceptions.RequestException:
+                    _dead_hosts.add(host)
+                    raise
+            if attempt == tries - 1:
+                _dead_hosts.add(host)
+                raise
+            time.sleep(12 * (attempt + 1))
+        except requests.exceptions.ConnectionError:
+            if attempt == tries - 1:
+                _dead_hosts.add(host)
+                raise
+            time.sleep(12 * (attempt + 1))
     r.raise_for_status()
     r.encoding = r.apparent_encoding or "utf-8"
     for wait in (60, 120):
@@ -675,12 +690,12 @@ _pdf_budget = [70]
 
 def fetch_bytes(url):
     host = urlparse(url).netloc
-    if host in _dead_hosts:
+    if host in _dead_hosts or host in _dead_att:
         raise RuntimeError(host)
     try:
         r = requests.get(url, headers=hdr(url), timeout=TIMEOUT, verify=False)
     except (requests.exceptions.ConnectTimeout, requests.exceptions.ReadTimeout, requests.exceptions.ConnectionError):
-        _dead_hosts.add(host)
+        _dead_att.add(host)   # 첨부 내려받기만 건너뛴다(게시판 목록 수집은 막지 않는다)
         raise
     r.raise_for_status()
     time.sleep(0.7)
