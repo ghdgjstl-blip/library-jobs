@@ -784,8 +784,44 @@ def attach_text(url):
     return text_from_bytes(data)
 
 
+def ocr_bytes(data):
+    """이미지(공고문 사진)를 글자로 바꾼다. tesseract가 없으면 빈 문자열."""
+    import shutil, subprocess, tempfile
+    exe = shutil.which("tesseract")
+    if not exe or len(data) < 15000:
+        return ""
+    with tempfile.NamedTemporaryFile(suffix=".img") as f:
+        f.write(data)
+        f.flush()
+        try:
+            r = subprocess.run([exe, f.name, "-", "-l", "kor+eng", "--psm", "6"], capture_output=True, timeout=60)
+            return r.stdout.decode("utf8", "replace")
+        except Exception:
+            return ""
+
+
+_ocr_budget = [20]
+IMG_SKIP = re.compile(r"logo|icon|btn|button|banner|common|sns|blank|bg_|arrow|profile|thumb|qr|footer|header|menu|bullet|ico_", re.I)
+
+
+def image_links(soup, page_url):
+    """본문 안의 공고문 이미지 주소(로고·버튼 등은 제외)."""
+    from urllib.parse import urljoin
+    out = []
+    for im in soup.find_all("img"):
+        src = (im.get("src") or "").strip()
+        if not src or src.startswith("data:") or IMG_SKIP.search(src) or IMG_SKIP.search(" ".join(im.get("class") or [])):
+            continue
+        u = urljoin(page_url, src)
+        if u not in out:
+            out.append(u)
+    return out
+
+
 def text_from_bytes(data):
     import io
+    if data[:4] == b"\x89PNG" or data[:3] == b"\xff\xd8\xff":
+        return ocr_bytes(data)
     if data[:4] == b"%PDF":
         from pypdf import PdfReader
         rd = PdfReader(io.BytesIO(data))
@@ -903,7 +939,7 @@ def non_office(title):
 
 def low_conf(j):
     """제목만으로는 사서·행정 공고인지 애매하게 통과한 공고(화면에 '확인 필요' 표시)."""
-    return j.get("reason") == "본문" or not CORE_OK.search(j.get("title", ""))
+    return j.get("link_bad") or j.get("reason") == "본문" or not CORE_OK.search(j.get("title", ""))
 
 
 def fill_deadlines(jobs):
@@ -955,6 +991,16 @@ def fill_deadlines(jobs):
                     if h.startswith("http") and t.startswith("http") and "download" not in h and not BAD_HOST.search(h):
                         j["link"] = h
                         break
+                if j.get("link") and "lis.cnu.ac.kr" in page_url:
+                    # 모음 사이트가 알려 준 원문 주소가 엉뚱한 글인지 확인: 학교 이름이 원문에 없으면 링크를 버린다
+                    try:
+                        lt = " ".join(BeautifulSoup(fetch(j["link"]), "html.parser").get_text(" ").split())
+                        sch = re.search(r"([가-힣]{2,8}?)(?:대학교|대학|대)", re.sub(r"^\[[^\]]*\]\s*", "", j["title"]))
+                        if sch and sch[1][:2] not in lt:
+                            j.pop("link", None)
+                            j["link_bad"] = True
+                    except Exception:
+                        pass   # 접속 실패는 링크를 그대로 둔다
             if not j.get("deadline"):
                 j["deadline"] = deadline_from_text(txt, posted)
             alltxt = txt
@@ -971,6 +1017,24 @@ def fill_deadlines(jobs):
                     alltxt += " " + ptxt
                     j["deadline"] = deadline_from_text(ptxt, posted)
                     if j["deadline"]:
+                        break
+            if not j["deadline"] and _ocr_budget[0] > 0:
+                # 글자로는 못 찾았으면 본문 이미지(공고문 사진)를 글자로 바꿔 읽어 본다
+                for u3 in image_links(soup, page_url)[:4]:
+                    if _ocr_budget[0] <= 0:
+                        break
+                    try:
+                        data3 = fetch_bytes(u3)
+                    except Exception:
+                        continue
+                    if len(data3) < 15000:
+                        continue
+                    _ocr_budget[0] -= 1
+                    otxt = ocr_bytes(data3)
+                    alltxt += " " + otxt
+                    j["deadline"] = deadline_from_text(otxt, posted)
+                    if j["deadline"]:
+                        j["ocr"] = True
                         break
             if not j.get("deadline") and ROLLING.search(" ".join(alltxt.split())):
                 j["rolling"] = True   # "채용 시까지" 같은 상시 모집
@@ -1149,7 +1213,7 @@ def main():
                 it["closed"] = old[key]["closed"]
             if old.get(key, {}).get("dl_tried"):
                 it["dl_tried"] = old[key]["dl_tried"]
-                for f in ("info", "link", "rolling", "dl_hint", "dl_ver", "lk_ver", "info_ver", "chk"):
+                for f in ("info", "link", "rolling", "ocr", "link_bad", "dl_hint", "dl_ver", "lk_ver", "info_ver", "chk"):
                     if old[key].get(f):
                         it[f] = old[key][f]
                 if not it.get("deadline") and old[key].get("deadline"):
