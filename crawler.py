@@ -945,7 +945,7 @@ def low_conf(j):
 def fill_deadlines(jobs):
     """상세 페이지(필요하면 첨부 PDF)를 열어 마감일이 비어 있으면 채우고, 공고 요약도 만든다."""
     today_s = datetime.datetime.now(KST).date().isoformat()
-    todo = [j for j in jobs if (j.get("dl_tried") != 5 or j.get("info_ver") != 3 or (not j.get("deadline") and j.get("dl_ver") != 5) or ("nst.re.kr" in j.get("url", "") and j.get("lk_ver") != 2)) and j.get("url")]
+    todo = [j for j in jobs if (j.get("dl_tried") != 5 or j.get("info_ver") != 3 or (not j.get("deadline") and j.get("dl_ver") != 6) or ("nst.re.kr" in j.get("url", "") and j.get("lk_ver") != 2)) and j.get("url")]
     seen_ids = {id(j) for j in todo}
     soon = (datetime.date.today() + datetime.timedelta(days=4)).isoformat()
     todo += [j for j in jobs if id(j) not in seen_ids and j.get("chk") != today_s and j.get("url") and (not j.get("deadline") or j["deadline"] <= soon) and j.get("category") != "공기업"]
@@ -1055,7 +1055,7 @@ def fill_deadlines(jobs):
                 j["info"] = info
             j["dl_tried"] = 5
             j["info_ver"] = 3   # 근무기간·모집인원·접수방법·제출서류까지 뽑았다는 표시
-            j["dl_ver"] = 5   # 마감일 패턴 개선 후 한 번 다시 시도했다는 표시
+            j["dl_ver"] = 6   # 마감일 패턴 개선 후 한 번 다시 시도했다는 표시
             j["lk_ver"] = 2   # 연구소 링크를 확인·보정했다는 표시
         except Exception:
             pass   # 접속 실패는 다음에 다시 시도
