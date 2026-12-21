@@ -13,7 +13,7 @@
   "gh": {
    "run": "2026-12-21",
    "n": 0,
-   "fails": 15,
+   "fails": 16,
    "err": "403 Client Error: Forbidden for url: https://www.mokwon.ac.kr/kr/html/sub06/0601"
   },
   "cat": "대학"
@@ -21,11 +21,10 @@
  "KAIST": {
   "gh": {
    "run": "2026-12-21",
-   "n": 0,
-   "fails": 1,
-   "ok": "2026-12-20",
-   "nonzero": "2026-12-20",
-   "err": "HTTPSConnectionPool(host='www.kaist.ac.kr', port=443): Max retries exceeded with"
+   "n": 9,
+   "fails": 0,
+   "ok": "2026-12-21",
+   "nonzero": "2026-12-21"
   },
   "cat": "과기원"
  },
@@ -51,32 +50,31 @@
  "충남대 문헌정보학과(사서 공고 모음)": {
   "gh": {
    "run": "2026-12-21",
-   "n": 5,
-   "fails": 0,
+   "n": 0,
+   "fails": 1,
    "ok": "2026-12-21",
-   "nonzero": "2026-12-21"
+   "nonzero": "2026-12-21",
+   "err": "504 Server Error: Gateway Time-out for url: https://lis.cnu.ac.kr/lis/notice/not"
   },
   "cat": "대학"
  },
  "정책브리핑 채용정보(나라일터)": {
   "gh": {
    "run": "2026-12-21",
-   "n": 0,
-   "fails": 1,
-   "ok": "2026-12-20",
-   "nonzero": "2026-12-20",
-   "err": "HTTPSConnectionPool(host='www.korea.kr', port=443): Max retries exceeded with ur"
+   "n": 35,
+   "fails": 0,
+   "ok": "2026-12-21",
+   "nonzero": "2026-12-21"
   },
   "cat": "국공립·공공"
  },
  "알리오플러스(공공기관)": {
   "gh": {
    "run": "2026-12-21",
-   "n": 0,
-   "fails": 1,
-   "ok": "2026-12-20",
-   "nonzero": "2026-12-20",
-   "err": "HTTPSConnectionPool(host='www.alioplus.go.kr', port=443): Max retries exceeded w"
+   "n": 31,
+   "fails": 0,
+   "ok": "2026-12-21",
+   "nonzero": "2026-12-21"
   },
   "cat": "공기업"
  },
@@ -92,11 +90,10 @@
  "알리오플러스(정출연·연구소 행정직)": {
   "gh": {
    "run": "2026-12-21",
-   "n": 0,
-   "fails": 1,
-   "ok": "2026-12-20",
-   "nonzero": "2026-12-20",
-   "err": "www.alioplus.go.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)"
+   "n": 26,
+   "fails": 0,
+   "ok": "2026-12-21",
+   "nonzero": "2026-12-21"
   },
   "cat": "정출연·연구소"
  },
@@ -134,7 +131,7 @@
   "gh": {
    "run": "2026-12-21",
    "n": 0,
-   "fails": 15,
+   "fails": 16,
    "err": "('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
   },
   "cat": "과기원"
@@ -152,22 +149,20 @@
  "UNIST(울산과학기술원)": {
   "gh": {
    "run": "2026-12-21",
-   "n": 0,
-   "fails": 1,
-   "ok": "2026-12-20",
-   "nonzero": "2026-12-20",
-   "err": "HTTPSConnectionPool(host='www.unist.ac.kr', port=443): Max retries exceeded with"
+   "n": 27,
+   "fails": 0,
+   "ok": "2026-12-21",
+   "nonzero": "2026-12-21"
   },
   "cat": "과기원"
  },
  "알리오플러스(공기업·공공기관 행정·사무직)": {
   "gh": {
    "run": "2026-12-21",
-   "n": 0,
-   "fails": 1,
-   "ok": "2026-12-20",
-   "nonzero": "2026-12-20",
-   "err": "www.alioplus.go.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)"
+   "n": 24,
+   "fails": 0,
+   "ok": "2026-12-21",
+   "nonzero": "2026-12-21"
   },
   "cat": "공기업"
  },
@@ -243,10 +238,11 @@
  "동국대학교": {
   "gh": {
    "run": "2026-12-21",
-   "n": 14,
-   "fails": 0,
+   "n": 0,
+   "fails": 1,
    "ok": "2026-12-21",
-   "nonzero": "2026-12-21"
+   "nonzero": "2026-12-21",
+   "err": "www.dongguk.edu 접속 불가(앞선 요청 시간 초과, 건너뜀)"
   },
   "cat": "대학"
  },
@@ -263,10 +259,11 @@
  "이화여자대학교": {
   "gh": {
    "run": "2026-12-21",
-   "n": 7,
-   "fails": 0,
+   "n": 0,
+   "fails": 1,
    "ok": "2026-12-21",
-   "nonzero": "2026-12-21"
+   "nonzero": "2026-12-21",
+   "err": "HTTPSConnectionPool(host='www.ewha.ac.kr', port=443): Max retries exceeded with "
   },
   "cat": "대학"
  },
@@ -282,11 +279,10 @@
  "정책브리핑 채용정보(국립대 직원)": {
   "gh": {
    "run": "2026-12-21",
-   "n": 0,
-   "fails": 1,
-   "ok": "2026-12-20",
-   "nonzero": "2026-12-20",
-   "err": "www.korea.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)"
+   "n": 80,
+   "fails": 0,
+   "ok": "2026-12-21",
+   "nonzero": "2026-12-21"
   },
   "cat": "대학(행정직)"
  },
@@ -363,7 +359,7 @@
   "gh": {
    "run": "2026-12-21",
    "n": 0,
-   "fails": 15,
+   "fails": 16,
    "err": "HTTPSConnectionPool(host='snowe.sookmyung.ac.kr', port=443): Max retries exceede"
   },
   "cat": "대학"
@@ -438,9 +434,8 @@
   "gh": {
    "run": "2026-12-21",
    "n": 0,
-   "fails": 1,
-   "ok": "2026-12-20",
-   "err": "HTTPSConnectionPool(host='www.cbnu.ac.kr', port=443): Max retries exceeded with "
+   "fails": 0,
+   "ok": "2026-12-21"
   },
   "cat": "대학"
  },
@@ -476,7 +471,7 @@
   "gh": {
    "run": "2026-12-21",
    "n": 0,
-   "fails": 15,
+   "fails": 16,
    "err": "HTTPSConnectionPool(host='www.semyung.ac.kr', port=443): Max retries exceeded wi"
   },
   "cat": "대학"
@@ -734,9 +729,8 @@
   "gh": {
    "run": "2026-12-21",
    "n": 0,
-   "fails": 1,
-   "ok": "2026-12-20",
-   "err": "HTTPSConnectionPool(host='www.kribb.re.kr', port=443): Max retries exceeded with"
+   "fails": 0,
+   "ok": "2026-12-21"
   },
   "cat": "정출연·연구소"
  },
@@ -860,7 +854,7 @@
   "gh": {
    "run": "2026-12-21",
    "n": 0,
-   "fails": 15,
+   "fails": 16,
    "err": "('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
   },
   "cat": "대학"
@@ -869,7 +863,7 @@
   "gh": {
    "run": "2026-12-21",
    "n": 0,
-   "fails": 15,
+   "fails": 16,
    "err": "HTTPSConnectionPool(host='www.gachon.ac.kr', port=443): Max retries exceeded wit"
   },
   "cat": "대학"
@@ -888,7 +882,7 @@
   "gh": {
    "run": "2026-12-21",
    "n": 0,
-   "fails": 15,
+   "fails": 16,
    "err": "HTTPSConnectionPool(host='daejin.ac.kr', port=443): Max retries exceeded with ur"
   },
   "cat": "대학"
@@ -1002,11 +996,10 @@
  "한국환경연구원": {
   "gh": {
    "run": "2026-12-21",
-   "n": 0,
-   "fails": 1,
-   "ok": "2026-12-20",
-   "nonzero": "2026-12-20",
-   "err": "(\"Connection broken: BrokenPipeError(32, 'Broken pipe')\", BrokenPipeError(32, 'B"
+   "n": 3,
+   "fails": 0,
+   "ok": "2026-12-21",
+   "nonzero": "2026-12-21"
   },
   "cat": "정출연·연구소"
  },
@@ -1135,7 +1128,7 @@
   "gh": {
    "run": "2026-12-21",
    "n": 0,
-   "fails": 15,
+   "fails": 16,
    "err": "HTTPSConnectionPool(host='www.kriso.re.kr', port=443): Max retries exceeded with"
   },
   "cat": "정출연·연구소"
@@ -1144,9 +1137,8 @@
   "gh": {
    "run": "2026-12-21",
    "n": 0,
-   "fails": 1,
-   "ok": "2026-12-20",
-   "err": "HTTPSConnectionPool(host='www.kopti.re.kr', port=443): Max retries exceeded with"
+   "fails": 0,
+   "ok": "2026-12-21"
   },
   "cat": "정출연·연구소"
  },
@@ -1163,31 +1155,30 @@
  "국립강릉원주대학교": {
   "gh": {
    "run": "2026-12-21",
-   "n": 0,
+   "n": 3,
    "fails": 0,
    "ok": "2026-12-21",
-   "nonzero": "2026-12-18"
+   "nonzero": "2026-12-21"
   },
   "cat": "대학"
  },
  "강원대학교": {
   "gh": {
    "run": "2026-12-21",
-   "n": 0,
+   "n": 3,
    "fails": 0,
    "ok": "2026-12-21",
-   "nonzero": "2026-12-18"
+   "nonzero": "2026-12-21"
   },
   "cat": "대학"
  },
  "경북대학교": {
   "gh": {
    "run": "2026-12-21",
-   "n": 0,
-   "fails": 1,
-   "ok": "2026-12-20",
-   "nonzero": "2026-12-20",
-   "err": "HTTPSConnectionPool(host='www.knu.ac.kr', port=443): Max retries exceeded with u"
+   "n": 1,
+   "fails": 0,
+   "ok": "2026-12-21",
+   "nonzero": "2026-12-21"
   },
   "cat": "대학"
  },
@@ -1204,7 +1195,7 @@
  "국립공주대학교": {
   "gh": {
    "run": "2026-12-21",
-   "n": 4,
+   "n": 3,
    "fails": 0,
    "ok": "2026-12-21",
    "nonzero": "2026-12-21"
@@ -1224,15 +1215,16 @@
   "gh": {
    "run": "2026-12-21",
    "n": 0,
-   "fails": 0,
-   "ok": "2026-12-21"
+   "fails": 1,
+   "ok": "2026-12-21",
+   "err": "HTTPSConnectionPool(host='www.kumoh.ac.kr', port=443): Max retries exceeded with"
   },
   "cat": "대학"
  },
  "국립목포대학교": {
   "gh": {
    "run": "2026-12-21",
-   "n": 2,
+   "n": 1,
    "fails": 0,
    "ok": "2026-12-21",
    "nonzero": "2026-12-21"
@@ -1271,11 +1263,10 @@
  "전북대학교": {
   "gh": {
    "run": "2026-12-21",
-   "n": 0,
-   "fails": 1,
-   "ok": "2026-12-20",
-   "nonzero": "2026-12-20",
-   "err": "HTTPSConnectionPool(host='www.jbnu.ac.kr', port=443): Max retries exceeded with "
+   "n": 2,
+   "fails": 0,
+   "ok": "2026-12-21",
+   "nonzero": "2026-12-21"
   },
   "cat": "대학"
  },
@@ -1322,7 +1313,7 @@
   "gh": {
    "run": "2026-12-21",
    "n": 0,
-   "fails": 15,
+   "fails": 16,
    "err": "('Connection aborted.', RemoteDisconnected('Remote end closed connection without"
   },
   "cat": "대학"
@@ -1388,7 +1379,7 @@
   "gh": {
    "run": "2026-12-21",
    "n": 0,
-   "fails": 15,
+   "fails": 16,
    "err": "HTTPSConnectionPool(host='www.konyang.ac.kr', port=443): Max retries exceeded wi"
   },
   "cat": "대학"
@@ -1437,9 +1428,9 @@
   "gh": {
    "run": "2026-12-21",
    "n": 0,
-   "fails": 1,
+   "fails": 2,
    "ok": "2026-12-20",
-   "err": "HTTPSConnectionPool(host='kscms.ks.ac.kr', port=443): Max retries exceeded with "
+   "err": "HTTPConnectionPool(host='kscms.ks.ac.kr', port=80): Max retries exceeded with ur"
   },
   "cat": "대학"
  },
@@ -1514,7 +1505,7 @@
   "gh": {
    "run": "2026-12-21",
    "n": 0,
-   "fails": 15,
+   "fails": 16,
    "err": "HTTPSConnectionPool(host='www.cu.ac.kr', port=443): Max retries exceeded with ur"
   },
   "cat": "대학"
@@ -1568,7 +1559,7 @@
  "동아대학교": {
   "gh": {
    "run": "2026-12-21",
-   "n": 8,
+   "n": 7,
    "fails": 0,
    "ok": "2026-12-21",
    "nonzero": "2026-12-21"
@@ -1579,7 +1570,7 @@
   "gh": {
    "run": "2026-12-21",
    "n": 0,
-   "fails": 15,
+   "fails": 16,
    "err": "HTTPSConnectionPool(host='dyujob.dyu.ac.kr', port=443): Max retries exceeded wit"
   },
   "cat": "대학"
@@ -1672,9 +1663,10 @@
  "숭실대학교": {
   "gh": {
    "run": "2026-12-21",
-   "n": 0,
+   "n": 1,
    "fails": 0,
-   "ok": "2026-12-21"
+   "ok": "2026-12-21",
+   "nonzero": "2026-12-21"
   },
   "cat": "대학"
  },
@@ -1692,7 +1684,7 @@
   "gh": {
    "run": "2026-12-21",
    "n": 0,
-   "fails": 15,
+   "fails": 16,
    "err": "('Connection aborted.', RemoteDisconnected('Remote end closed connection without"
   },
   "cat": "대학"
@@ -1701,7 +1693,7 @@
   "gh": {
    "run": "2026-12-21",
    "n": 0,
-   "fails": 15,
+   "fails": 16,
    "err": "HTTPSConnectionPool(host='www.ajou.ac.kr', port=443): Max retries exceeded with "
   },
   "cat": "대학"
@@ -1729,7 +1721,7 @@
   "gh": {
    "run": "2026-12-21",
    "n": 0,
-   "fails": 15,
+   "fails": 16,
    "err": "HTTPSConnectionPool(host='www.u1.ac.kr', port=443): Max retries exceeded with ur"
   },
   "cat": "대학"
@@ -1738,7 +1730,7 @@
   "gh": {
    "run": "2026-12-21",
    "n": 0,
-   "fails": 15,
+   "fails": 16,
    "err": "403 Client Error: Forbidden for url: https://youngsan.ac.kr/bbs/board.php?bo_tab"
   },
   "cat": "대학"
@@ -1965,7 +1957,7 @@
   "gh": {
    "run": "2026-12-21",
    "n": 0,
-   "fails": 15,
+   "fails": 16,
    "err": "HTTPConnectionPool(host='www.honam.ac.kr', port=80): Read timed out. (read timeo"
   },
   "cat": "대학"
@@ -2031,7 +2023,7 @@
   "gh": {
    "run": "2026-12-21",
    "n": 0,
-   "fails": 15,
+   "fails": 16,
    "err": "HTTPSConnectionPool(host='www.daejeon.ac.kr', port=443): Max retries exceeded wi"
   },
   "cat": "대학"
@@ -2050,7 +2042,7 @@
   "gh": {
    "run": "2026-12-21",
    "n": 0,
-   "fails": 15,
+   "fails": 16,
    "err": "HTTPSConnectionPool(host='www.songwon.ac.kr', port=443): Max retries exceeded wi"
   },
   "cat": "대학"
@@ -2077,7 +2069,7 @@
   "gh": {
    "run": "2026-12-21",
    "n": 0,
-   "fails": 15,
+   "fails": 16,
    "err": "HTTPSConnectionPool(host='www.jeju.ac.kr', port=443): Max retries exceeded with "
   },
   "cat": "대학"
@@ -2095,10 +2087,9 @@
   "gh": {
    "run": "2026-12-21",
    "n": 0,
-   "fails": 1,
-   "ok": "2026-12-20",
-   "nonzero": "2026-12-18",
-   "err": "www.unist.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)"
+   "fails": 0,
+   "ok": "2026-12-21",
+   "nonzero": "2026-12-18"
   },
   "cat": "대학"
  },
@@ -2143,7 +2134,7 @@
   "gh": {
    "run": "2026-12-21",
    "n": 0,
-   "fails": 15,
+   "fails": 16,
    "err": "HTTPSConnectionPool(host='www.cue.ac.kr', port=443): Max retries exceeded with u"
   },
   "cat": "대학"
@@ -2216,9 +2207,8 @@
   "gh": {
    "run": "2026-12-21",
    "n": 0,
-   "fails": 1,
-   "ok": "2026-12-20",
-   "err": "HTTPSConnectionPool(host='www.iscu.ac.kr', port=443): Max retries exceeded with "
+   "fails": 0,
+   "ok": "2026-12-21"
   },
   "cat": "대학"
  },
@@ -2271,11 +2261,10 @@
  "한국과학기술원": {
   "gh": {
    "run": "2026-12-21",
-   "n": 0,
-   "fails": 1,
-   "ok": "2026-12-20",
-   "nonzero": "2026-12-20",
-   "err": "www.kaist.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)"
+   "n": 1,
+   "fails": 0,
+   "ok": "2026-12-21",
+   "nonzero": "2026-12-21"
   },
   "cat": "대학"
  },
@@ -2331,8 +2320,9 @@
   "gh": {
    "run": "2026-12-21",
    "n": 0,
-   "fails": 0,
-   "ok": "2026-12-21"
+   "fails": 1,
+   "ok": "2026-12-21",
+   "err": "HTTPConnectionPool(host='www.yflc.ac.kr', port=80): Max retries exceeded with ur"
   },
   "cat": "대학"
  },
@@ -2349,7 +2339,7 @@
   "gh": {
    "run": "2026-12-21",
    "n": 0,
-   "fails": 15,
+   "fails": 16,
    "err": "HTTPSConnectionPool(host='www.ghu.ac.kr', port=443): Max retries exceeded with u"
   },
   "cat": "대학"
@@ -2377,7 +2367,7 @@
   "gh": {
    "run": "2026-12-21",
    "n": 0,
-   "fails": 15,
+   "fails": 16,
    "err": "HTTPSConnectionPool(host='www.kijeon.ac.kr', port=443): Max retries exceeded wit"
   },
   "cat": "대학"
@@ -2395,7 +2385,7 @@
   "gh": {
    "run": "2026-12-21",
    "n": 0,
-   "fails": 15,
+   "fails": 16,
    "err": "HTTPSConnectionPool(host='www.dhc.ac.kr', port=443): Max retries exceeded with u"
   },
   "cat": "대학"
@@ -2424,7 +2414,7 @@
   "gh": {
    "run": "2026-12-21",
    "n": 0,
-   "fails": 15,
+   "fails": 16,
    "err": "HTTPSConnectionPool(host='www.dst.ac.kr', port=443): Max retries exceeded with u"
   },
   "cat": "대학"
@@ -2470,7 +2460,7 @@
   "gh": {
    "run": "2026-12-21",
    "n": 0,
-   "fails": 9,
+   "fails": 10,
    "ok": "2026-12-18",
    "err": "HTTPSConnectionPool(host='www.doowon.ac.kr', port=443): Max retries exceeded wit"
   },
@@ -2489,7 +2479,7 @@
   "gh": {
    "run": "2026-12-21",
    "n": 0,
-   "fails": 15,
+   "fails": 16,
    "err": "HTTPSConnectionPool(host='www.bwc.ac.kr', port=443): Max retries exceeded with u"
   },
   "cat": "대학"
@@ -2507,7 +2497,7 @@
   "gh": {
    "run": "2026-12-21",
    "n": 0,
-   "fails": 15,
+   "fails": 16,
    "err": "HTTPSConnectionPool(host='www.shu.ac.kr', port=443): Max retries exceeded with u"
   },
   "cat": "대학"
@@ -2580,7 +2570,7 @@
   "gh": {
    "run": "2026-12-21",
    "n": 0,
-   "fails": 15,
+   "fails": 16,
    "err": "400 Client Error: Bad Request for url: https://www.cntu.ac.kr/menu.es?mid=a20601"
   },
   "cat": "대학"
@@ -2651,7 +2641,7 @@
  "한림성심대학교": {
   "gh": {
    "run": "2026-12-21",
-   "n": 3,
+   "n": 2,
    "fails": 0,
    "ok": "2026-12-21",
    "nonzero": "2026-12-21"
@@ -2816,22 +2806,20 @@
  "한국폴리텍 V 대학 광주캠퍼스": {
   "gh": {
    "run": "2026-12-21",
-   "n": 0,
-   "fails": 1,
-   "ok": "2026-12-20",
-   "nonzero": "2026-12-20",
-   "err": "('Connection aborted.', RemoteDisconnected('Remote end closed connection without"
+   "n": 1,
+   "fails": 0,
+   "ok": "2026-12-21",
+   "nonzero": "2026-12-21"
   },
   "cat": "대학"
  },
  "한국폴리텍 V 대학 전북캠퍼스": {
   "gh": {
    "run": "2026-12-21",
-   "n": 0,
-   "fails": 2,
-   "ok": "2026-12-20",
-   "nonzero": "2026-12-20",
-   "err": "www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)"
+   "n": 1,
+   "fails": 0,
+   "ok": "2026-12-21",
+   "nonzero": "2026-12-21"
   },
   "cat": "대학"
  },
@@ -2839,9 +2827,8 @@
   "gh": {
    "run": "2026-12-21",
    "n": 0,
-   "fails": 2,
-   "ok": "2026-12-20",
-   "err": "www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)"
+   "fails": 0,
+   "ok": "2026-12-21"
   },
   "cat": "대학"
  },
@@ -2849,9 +2836,8 @@
   "gh": {
    "run": "2026-12-21",
    "n": 0,
-   "fails": 2,
-   "ok": "2026-12-20",
-   "err": "www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)"
+   "fails": 0,
+   "ok": "2026-12-21"
   },
   "cat": "대학"
  },
@@ -2886,9 +2872,8 @@
   "gh": {
    "run": "2026-12-21",
    "n": 0,
-   "fails": 2,
-   "ok": "2026-12-20",
-   "err": "www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)"
+   "fails": 0,
+   "ok": "2026-12-21"
   },
   "cat": "대학"
  },
@@ -2924,9 +2909,8 @@
   "gh": {
    "run": "2026-12-21",
    "n": 0,
-   "fails": 2,
-   "ok": "2026-12-20",
-   "err": "www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)"
+   "fails": 0,
+   "ok": "2026-12-21"
   },
   "cat": "대학"
  },
@@ -2934,9 +2918,8 @@
   "gh": {
    "run": "2026-12-21",
    "n": 0,
-   "fails": 2,
-   "ok": "2026-12-20",
-   "err": "www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)"
+   "fails": 0,
+   "ok": "2026-12-21"
   },
   "cat": "대학"
  },
@@ -3010,7 +2993,7 @@
   "gh": {
    "run": "2026-12-21",
    "n": 0,
-   "fails": 15,
+   "fails": 16,
    "err": "HTTPSConnectionPool(host='ca.ac.kr', port=443): Max retries exceeded with url: /"
   },
   "cat": "대학"
@@ -3028,9 +3011,8 @@
   "gh": {
    "run": "2026-12-21",
    "n": 0,
-   "fails": 2,
-   "ok": "2026-12-20",
-   "err": "www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)"
+   "fails": 0,
+   "ok": "2026-12-21"
   },
   "cat": "대학"
  },
@@ -3102,11 +3084,10 @@
  "한국농수산대학교": {
   "gh": {
    "run": "2026-12-21",
-   "n": 0,
-   "fails": 1,
-   "ok": "2026-12-20",
-   "nonzero": "2026-12-20",
-   "err": "HTTPSConnectionPool(host='www.af.ac.kr', port=443): Max retries exceeded with ur"
+   "n": 4,
+   "fails": 0,
+   "ok": "2026-12-21",
+   "nonzero": "2026-12-21"
   },
   "cat": "대학"
  },
@@ -3114,9 +3095,8 @@
   "gh": {
    "run": "2026-12-21",
    "n": 0,
-   "fails": 2,
-   "ok": "2026-12-20",
-   "err": "www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)"
+   "fails": 0,
+   "ok": "2026-12-21"
   },
   "cat": "대학"
  },
@@ -3124,9 +3104,8 @@
   "gh": {
    "run": "2026-12-21",
    "n": 0,
-   "fails": 2,
-   "ok": "2026-12-20",
-   "err": "www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)"
+   "fails": 0,
+   "ok": "2026-12-21"
   },
   "cat": "대학"
  },
@@ -3143,9 +3122,8 @@
   "gh": {
    "run": "2026-12-21",
    "n": 0,
-   "fails": 2,
-   "ok": "2026-12-20",
-   "err": "www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)"
+   "fails": 0,
+   "ok": "2026-12-21"
   },
   "cat": "대학"
  },
@@ -3170,22 +3148,20 @@
  "알리오 채용정보(정출연·연구소 행정직)": {
   "gh": {
    "run": "2026-12-21",
-   "n": 0,
-   "fails": 1,
-   "ok": "2026-12-20",
-   "nonzero": "2026-12-20",
-   "err": "HTTPSConnectionPool(host='job.alio.go.kr', port=443): Max retries exceeded with "
+   "n": 23,
+   "fails": 0,
+   "ok": "2026-12-21",
+   "nonzero": "2026-12-21"
   },
   "cat": "정출연·연구소"
  },
  "알리오 채용정보(공기업·공공기관 행정·사무직)": {
   "gh": {
    "run": "2026-12-21",
-   "n": 0,
-   "fails": 1,
-   "ok": "2026-12-20",
-   "nonzero": "2026-12-20",
-   "err": "job.alio.go.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)"
+   "n": 17,
+   "fails": 0,
+   "ok": "2026-12-21",
+   "nonzero": "2026-12-21"
   },
   "cat": "공기업"
  },
@@ -3193,10 +3169,9 @@
   "gh": {
    "run": "2026-12-21",
    "n": 0,
-   "fails": 1,
-   "ok": "2026-12-20",
-   "nonzero": "2026-12-18",
-   "err": "job.alio.go.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)"
+   "fails": 0,
+   "ok": "2026-12-21",
+   "nonzero": "2026-12-18"
   },
   "cat": "공기업"
  },
@@ -3204,7 +3179,7 @@
   "gh": {
    "run": "2026-12-21",
    "n": 0,
-   "fails": 12,
+   "fails": 13,
    "err": "HTTPSConnectionPool(host='add.applyin.co.kr', port=443): Max retries exceeded wi"
   },
   "cat": "정출연·연구소"
@@ -3213,7 +3188,7 @@
   "gh": {
    "run": "2026-12-21",
    "n": 0,
-   "fails": 12,
+   "fails": 13,
    "err": "HTTPSConnectionPool(host='kari.applyin.co.kr', port=443): Max retries exceeded w"
   },
   "cat": "정출연·연구소"
