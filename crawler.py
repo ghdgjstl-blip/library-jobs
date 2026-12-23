@@ -1212,7 +1212,7 @@ def main():
         sources += auto
     except FileNotFoundError:
         pass
-    _LIST_URLS.update(u for s_ in sources for u in s_.get("urls", []))
+    _LIST_URLS.update(u for s_ in sources for u in s_.get("urls", []) if isinstance(u, str))
     try:
         prev = json.load(open(OUT, encoding="utf-8"))
         for j in prev["jobs"]:
