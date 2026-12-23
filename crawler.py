@@ -411,7 +411,7 @@ def crawl_saramin(src):
             if not a or name not in corp.replace(" ", ""):
                 continue
             t = " ".join((a.get("title") or a.get_text(" ", strip=True)).split())
-            if not t or non_office(t) or disabled_only(t) or re.search(r"교원|교수|초빙|강사|입찰|합격", t):
+            if not t or non_office(t) or disabled_only(t) or IRR.search(t) or re.search(r"교원|교수|초빙|강사|입찰|합격", t):
                 continue
             if not (CORE_OK.search(t) or ADM.search(t) or GEN.search(t)):
                 continue
@@ -935,7 +935,7 @@ def page_closed(soup):
     return False
 
 
-NON_OFFICE = re.compile(r"강사|비전임|교수|교원|초빙|겸임|상담|심리|간호|영양|조리|급식|청소|미화|경비|방호|운전|시설\s*(?:관리|직)|안전\s*관리자|임상|약사|치과|의사|통\s*[·ㆍ]?\s*번역|코치|트레이너|박사\s*후|[Pp]ost-?\s*[Dd]oc|참여\s*기업|참가\s*기업|입주\s*기업|수혜\s*기업|지원\s*사업|참가자|참여자|수강생|교육생|공모전|설명회|경진대회|세미나|입찰|카운[슬셀]|오퍼레이터|슈퍼바이저|바리스타|카페|커피|매점|판매원|제과|제빵|사감|미용사|조리사|영업사원|멘토링|집필|편찬|건강\s*코디")
+NON_OFFICE = re.compile(r"강사|비전임|교수|교원|초빙|겸임|상담|심리|간호|영양|조리|급식|청소|미화|경비|방호|운전|시설\s*(?:관리|직)|안전\s*관리자|임상|약사|치과|의사|통\s*[·ㆍ]?\s*번역|코치|트레이너|박사\s*후|[Pp]ost-?\s*[Dd]oc|참여\s*기업|참가\s*기업|입주\s*기업|수혜\s*기업|지원\s*사업|참가자|참여자|수강생|교육생|공모전|설명회|경진대회|세미나|입찰|카운[슬셀]|오퍼레이터|슈퍼바이저|바리스타|카페|커피|매점|판매원|제과|제빵|사감|미용사|조리사|영업사원|멘토링|집필|편찬|건강\s*코디|주방|종사원")
 OFFICE_OK = re.compile(r"행정|사무|사서|일반직|교학|총무|도서관|학술정보|지원직|연구관리|연구지원")
 CORE_OK = re.compile(r"사서|행정|사무|직원|계약직|기간제|무기계약|정규직|조교|인턴|전담|일반직|교직원|총무|교학|기록|학술정보")
 
@@ -1058,7 +1058,9 @@ def fill_deadlines(jobs):
                 if kp >= 0:
                     dl_txt = flat0[max(0, kp - 10): kp + len(j["title"]) + 160]
             if page_url in _LIST_URLS:
-                kp2 = flat0.find(j["title"][:14])
+                kp2 = flat0.find(j["title"].strip())
+                if kp2 < 0:
+                    kp2 = flat0.find(j["title"][:14])
                 if kp2 >= 0 and re.search(r"[\(\[]\s*(?:접수\s*)?(?:마감|종료)\s*[\)\]]", flat0[kp2: kp2 + len(j["title"]) + 12]):
                     j["closed"] = "마감"   # 목록 화면에서 이 공고 제목 옆에 (마감) 표시가 있다
             new_dl = deadline_from_text(dl_txt, posted)
