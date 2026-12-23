@@ -251,7 +251,7 @@ def crawl(src, old):
                 continue
             seen_rows.add(id(row))
             src["_cand"] += 1
-            if re.match(r"^\W*(?:접수\s*)?(?:마감|종료)", title) or (src.get("top") and src["_cand"] > src["top"] * len(src["urls"])):
+            if re.match(r"^\W*(?:접수\s*)?(?:마감|종료)", title) or re.search(r"[\(\[]\s*(?:접수\s*)?(?:마감|종료)\s*[\)\]]", row_text) or (src.get("top") and src["_cand"] > src["top"] * len(src["urls"])):
                 continue   # 이미 마감된 글, 또는 최신 N건 이후의 지난 공고
 
             if src.get("title_from_row") and row is not None and row.name == "tr":
@@ -591,7 +591,7 @@ DL_END = re.compile(r"마감(?:일|일시)?\s*[:：]?\s*(20\d{2})\s*[.\-/년]\s*
 DL_UNTIL = re.compile(r"(?:접수|마감|지원|모집)\s*기?간?\s*[:：]?\s*(20\d{2})\s*[.\-/년]\s*(\d{1,2})\s*[.\-/월]\s*(\d{1,2})\s*일?\s*(?:\(\s*[월화수목금토일]\s*\))?\s*(?:\d{1,2}\s*:\s*\d{2}\s*)?까지")
 DL_BARE = re.compile(r"(?:(20\d{2})\s*[.\-/년]\s*)?(\d{1,2})\s*[.\-/월]\s*(\d{1,2})\s*일?\s*\.?\s*(?:\(\s*[월화수목금토일]\s*\))?\s*(?:\d{1,2}\s*(?::|시)\s*\d{0,2}\s*분?\s*)?까지")
 _tried = set()
-_dl_budget2 = [200]
+_dl_budget2 = [400]
 
 
 DL_RANGE = re.compile(r"(20\d\d)\s*\.\s*(\d{1,2})\s*\.\s*(\d{1,2})\s*\.?\s*(?:\([^)]{1,3}\))?\s*(?:\d{1,2}\s*:\s*\d{2})?\s*[~～∼]\s*(?:(20\d\d)\s*\.\s*)?(\d{1,2})\s*\.\s*(\d{1,2})")
@@ -599,6 +599,9 @@ DL_RANGE = re.compile(r"(20\d\d)\s*\.\s*(\d{1,2})\s*\.\s*(\d{1,2})\s*\.?\s*(?:\(
 
 DL_RANGE_D = re.compile(r"(20\d\d)\s*\.\s*(\d{1,2})\s*\.\s*(\d{1,2})\s*\.?\s*(?:\([^)]{1,3}\))?\s*(?:\d{1,2}\s*:\s*\d{2})?\s*[~～∼]\s*(\d{1,2})\s*(?:\.\s*)?(?:\(\s*[월화수목금토일]\s*\)|일)")
 DL_FROMTO = re.compile(r"(20\d\d)\s*[.\-/년]\s*(\d{1,2})\s*[.\-/월]\s*(\d{1,2})\s*[.일]?\s*(?:\([^)]{1,3}\))?\s*부터\s*(?:(20\d\d)\s*[.\-/년]\s*)?(\d{1,2})\s*[.\-/월]\s*(\d{1,2})\s*일?\s*(?:\([^)]{1,3}\))?\s*(?:\d{1,2}\s*(?::|시)\s*\d{0,2}\s*분?\s*)?까지")
+
+
+DL_KEY2 = re.compile(r"(?:접수|모집|지원|제출|마감|원서)[^~]{0,25}?~\s*(\d{2})\s*\.\s*(\d{1,2})\s*\.\s*(\d{1,2})")
 
 
 def deadline_from_text(txt, posted):
@@ -619,6 +622,11 @@ def deadline_from_text(txt, posted):
         except ValueError:
             continue
         cands.append((m.start(), d))
+    for m in DL_KEY2.finditer(txt):           # "접수 기간: ~ 26. 12. 22.(화)" 처럼 연도를 두 자리로 쓴 경우
+        try:
+            cands.append((m.start(), datetime.date(2000 + int(m[1]), int(m[2]), int(m[3]))))
+        except ValueError:
+            pass
     for m in DL_END.finditer(txt):
         try:
             cands.append((m.start(), datetime.date(int(m[1]), int(m[2]), int(m[3]))))
@@ -888,7 +896,7 @@ def page_closed(soup):
     return False
 
 
-NON_OFFICE = re.compile(r"강사|비전임|교수|교원|초빙|겸임|상담|심리|간호|영양|조리|급식|청소|미화|경비|방호|운전|시설\s*(?:관리|직)|안전\s*관리자|임상|약사|치과|의사|통\s*[·ㆍ]?\s*번역|코치|트레이너|박사\s*후|[Pp]ost-?\s*[Dd]oc|참여\s*기업|참가\s*기업|입주\s*기업|수혜\s*기업|지원\s*사업|참가자|참여자|수강생|교육생|공모전|설명회|경진대회|세미나|입찰|카운[슬셀]|오퍼레이터|슈퍼바이저|바리스타|카페|커피|매점|판매원|제과|제빵|사감|미용사|조리사|영업사원")
+NON_OFFICE = re.compile(r"강사|비전임|교수|교원|초빙|겸임|상담|심리|간호|영양|조리|급식|청소|미화|경비|방호|운전|시설\s*(?:관리|직)|안전\s*관리자|임상|약사|치과|의사|통\s*[·ㆍ]?\s*번역|코치|트레이너|박사\s*후|[Pp]ost-?\s*[Dd]oc|참여\s*기업|참가\s*기업|입주\s*기업|수혜\s*기업|지원\s*사업|참가자|참여자|수강생|교육생|공모전|설명회|경진대회|세미나|입찰|카운[슬셀]|오퍼레이터|슈퍼바이저|바리스타|카페|커피|매점|판매원|제과|제빵|사감|미용사|조리사|영업사원|멘토링|집필|편찬|건강\s*코디")
 OFFICE_OK = re.compile(r"행정|사무|사서|일반직|교학|총무|도서관|학술정보|지원직|연구관리|연구지원")
 CORE_OK = re.compile(r"사서|행정|사무|직원|계약직|기간제|무기계약|정규직|조교|인턴|전담|일반직|교직원|총무|교학|기록|학술정보")
 
@@ -932,6 +940,8 @@ def non_office(title):
         return True   # 기술직 공무원 채용(사서·행정이 같이 적힌 공고만 남긴다)
     if re.search(r"생산직|제조직|기능직|현장직|화폐본부|제지본부|생산\s*(?:근로|사원)", title) and not re.search(r"사무|행정|사서", title):
         return True
+    if re.search(r"환경\s*관리원|환경\s*미화원|시설\s*관리원", title):
+        return True   # 도서관 이름이 들어 있어도 청소·시설 관리 인력은 사무직이 아니다
     if re.search(r"고사장|합격자|최종\s*합격|면접\s*(?:일정|대상|전형\s*안내)|전형\s*결과|결과\s*(?:안내|발표|공지)", title):
         return True   # 채용 결과·시험 안내(모집 공고 아님)
     return bool(NON_OFFICE.search(title)) and not OFFICE_OK.search(title)
@@ -945,7 +955,7 @@ def low_conf(j):
 def fill_deadlines(jobs):
     """상세 페이지(필요하면 첨부 PDF)를 열어 마감일이 비어 있으면 채우고, 공고 요약도 만든다."""
     today_s = datetime.datetime.now(KST).date().isoformat()
-    todo = [j for j in jobs if (j.get("dl_tried") != 5 or j.get("info_ver") != 3 or (not j.get("deadline") and j.get("dl_ver") != 6) or ("nst.re.kr" in j.get("url", "") and j.get("lk_ver") != 2)) and j.get("url")]
+    todo = [j for j in jobs if (j.get("dl_tried") != 5 or j.get("info_ver") != 3 or j.get("dl_ver") != 7 or ("nst.re.kr" in j.get("url", "") and j.get("lk_ver") != 2)) and j.get("url")]
     seen_ids = {id(j) for j in todo}
     soon = (datetime.date.today() + datetime.timedelta(days=4)).isoformat()
     todo += [j for j in jobs if id(j) not in seen_ids and j.get("chk") != today_s and j.get("url") and (not j.get("deadline") or j["deadline"] <= soon) and j.get("category") != "공기업"]
@@ -1001,8 +1011,16 @@ def fill_deadlines(jobs):
                             j["link_bad"] = True
                     except Exception:
                         pass   # 접속 실패는 링크를 그대로 둔다
-            if not j.get("deadline"):
-                j["deadline"] = deadline_from_text(txt, posted)
+            dl_txt = txt
+            flat0 = " ".join(txt.split())
+            if flat0.count("채용") >= 8 and len(flat0) > 3000:
+                # 여러 공고가 한 화면에 나열된 목록 페이지: 이 공고의 제목 바로 근처에서만 날짜를 찾는다
+                kp = flat0.find(j["title"][:14])
+                if kp >= 0:
+                    dl_txt = flat0[max(0, kp - 10): kp + len(j["title"]) + 160]
+            new_dl = deadline_from_text(dl_txt, posted)
+            if not j.get("deadline") or (new_dl and j.get("dl_ver") != 7):
+                j["deadline"] = new_dl or j.get("deadline", "")   # 개선된 규칙으로 다시 읽은 값이 있으면 옛 값을 바로잡는다
             alltxt = txt
             if not j["deadline"] and _pdf_budget[0] > 0:
                 links = attach_links(soup, page_url)
@@ -1055,7 +1073,7 @@ def fill_deadlines(jobs):
                 j["info"] = info
             j["dl_tried"] = 5
             j["info_ver"] = 3   # 근무기간·모집인원·접수방법·제출서류까지 뽑았다는 표시
-            j["dl_ver"] = 6   # 마감일 패턴 개선 후 한 번 다시 시도했다는 표시
+            j["dl_ver"] = 7   # 마감일 패턴 개선 후 한 번 다시 시도했다는 표시
             j["lk_ver"] = 2   # 연구소 링크를 확인·보정했다는 표시
         except Exception:
             pass   # 접속 실패는 다음에 다시 시도
