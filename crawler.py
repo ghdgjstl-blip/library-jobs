@@ -955,7 +955,7 @@ def low_conf(j):
 def fill_deadlines(jobs):
     """상세 페이지(필요하면 첨부 PDF)를 열어 마감일이 비어 있으면 채우고, 공고 요약도 만든다."""
     today_s = datetime.datetime.now(KST).date().isoformat()
-    todo = [j for j in jobs if (j.get("dl_tried") != 5 or j.get("info_ver") != 3 or j.get("dl_ver") != 7 or ("nst.re.kr" in j.get("url", "") and j.get("lk_ver") != 2)) and j.get("url")]
+    todo = [j for j in jobs if (j.get("dl_tried") != 5 or j.get("info_ver") != 3 or j.get("dl_ver") != 8 or ("nst.re.kr" in j.get("url", "") and j.get("lk_ver") != 2)) and j.get("url")]
     seen_ids = {id(j) for j in todo}
     soon = (datetime.date.today() + datetime.timedelta(days=4)).isoformat()
     todo += [j for j in jobs if id(j) not in seen_ids and j.get("chk") != today_s and j.get("url") and (not j.get("deadline") or j["deadline"] <= soon) and j.get("category") != "공기업"]
@@ -1013,13 +1013,13 @@ def fill_deadlines(jobs):
                         pass   # 접속 실패는 링크를 그대로 둔다
             dl_txt = txt
             flat0 = " ".join(txt.split())
-            if flat0.count("채용") >= 8 and len(flat0) > 3000:
+            if len(re.findall(r"20\d\d[.\-/]\s?\d{1,2}[.\-/]\s?\d{1,2}", flat0)) >= 10:
                 # 여러 공고가 한 화면에 나열된 목록 페이지: 이 공고의 제목 바로 근처에서만 날짜를 찾는다
                 kp = flat0.find(j["title"][:14])
                 if kp >= 0:
                     dl_txt = flat0[max(0, kp - 10): kp + len(j["title"]) + 160]
             new_dl = deadline_from_text(dl_txt, posted)
-            if not j.get("deadline") or (new_dl and j.get("dl_ver") != 7):
+            if not j.get("deadline") or (new_dl and j.get("dl_ver") != 8):
                 j["deadline"] = new_dl or j.get("deadline", "")   # 개선된 규칙으로 다시 읽은 값이 있으면 옛 값을 바로잡는다
             alltxt = txt
             if not j["deadline"] and _pdf_budget[0] > 0:
@@ -1073,7 +1073,7 @@ def fill_deadlines(jobs):
                 j["info"] = info
             j["dl_tried"] = 5
             j["info_ver"] = 3   # 근무기간·모집인원·접수방법·제출서류까지 뽑았다는 표시
-            j["dl_ver"] = 7   # 마감일 패턴 개선 후 한 번 다시 시도했다는 표시
+            j["dl_ver"] = 8   # 마감일 패턴 개선 후 한 번 다시 시도했다는 표시
             j["lk_ver"] = 2   # 연구소 링크를 확인·보정했다는 표시
         except Exception:
             pass   # 접속 실패는 다음에 다시 시도
