@@ -2894,5 +2894,284 @@
   "urls": [
    "https://knuh.recruiter.co.kr"
   ]
+ },
+ {
+  "name": "목원대학교 (사람인)",
+  "category": "대학(행정직)",
+  "mode": "saramin",
+  "saramin": "목원대학교",
+  "urls": [
+   "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%AA%A9%EC%9B%90%EB%8C%80%ED%95%99%EA%B5%90&recruitSort=reg_dt&recruitPageCount=40"
+  ]
+ },
+ {
+  "name": "숙명여자대학교 (사람인)",
+  "category": "대학(행정직)",
+  "mode": "saramin",
+  "saramin": "숙명여자대학교",
+  "urls": [
+   "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EC%88%99%EB%AA%85%EC%97%AC%EC%9E%90%EB%8C%80%ED%95%99%EA%B5%90&recruitSort=reg_dt&recruitPageCount=40"
+  ]
+ },
+ {
+  "name": "세명대학교 (사람인)",
+  "category": "대학(행정직)",
+  "mode": "saramin",
+  "saramin": "세명대학교",
+  "urls": [
+   "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EC%84%B8%EB%AA%85%EB%8C%80%ED%95%99%EA%B5%90&recruitSort=reg_dt&recruitPageCount=40"
+  ]
+ },
+ {
+  "name": "조선대학교 (사람인)",
+  "category": "대학(행정직)",
+  "mode": "saramin",
+  "saramin": "조선대학교",
+  "urls": [
+   "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EC%A1%B0%EC%84%A0%EB%8C%80%ED%95%99%EA%B5%90&recruitSort=reg_dt&recruitPageCount=40"
+  ]
+ },
+ {
+  "name": "가천대학교 (사람인)",
+  "category": "대학(행정직)",
+  "mode": "saramin",
+  "saramin": "가천대학교",
+  "urls": [
+   "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EA%B0%80%EC%B2%9C%EB%8C%80%ED%95%99%EA%B5%90&recruitSort=reg_dt&recruitPageCount=40"
+  ]
+ },
+ {
+  "name": "대진대학교 (사람인)",
+  "category": "대학(행정직)",
+  "mode": "saramin",
+  "saramin": "대진대학교",
+  "urls": [
+   "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%8C%80%EC%A7%84%EB%8C%80%ED%95%99%EA%B5%90&recruitSort=reg_dt&recruitPageCount=40"
+  ]
+ },
+ {
+  "name": "서경대학교 (사람인)",
+  "category": "대학(행정직)",
+  "mode": "saramin",
+  "saramin": "서경대학교",
+  "urls": [
+   "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EC%84%9C%EA%B2%BD%EB%8C%80%ED%95%99%EA%B5%90&recruitSort=reg_dt&recruitPageCount=40"
+  ]
+ },
+ {
+  "name": "국립금오공과대학교 (사람인)",
+  "category": "대학(행정직)",
+  "mode": "saramin",
+  "saramin": "국립금오공과대학교",
+  "urls": [
+   "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EA%B5%AD%EB%A6%BD%EA%B8%88%EC%98%A4%EA%B3%B5%EA%B3%BC%EB%8C%80%ED%95%99%EA%B5%90&recruitSort=reg_dt&recruitPageCount=40"
+  ]
+ },
+ {
+  "name": "국립한국교통대학교 (사람인)",
+  "category": "대학(행정직)",
+  "mode": "saramin",
+  "saramin": "국립한국교통대학교",
+  "urls": [
+   "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EA%B5%AD%EB%A6%BD%ED%95%9C%EA%B5%AD%EA%B5%90%ED%86%B5%EB%8C%80%ED%95%99%EA%B5%90&recruitSort=reg_dt&recruitPageCount=40"
+  ]
+ },
+ {
+  "name": "건양대학교 (사람인)",
+  "category": "대학(행정직)",
+  "mode": "saramin",
+  "saramin": "건양대학교",
+  "urls": [
+   "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EA%B1%B4%EC%96%91%EB%8C%80%ED%95%99%EA%B5%90&recruitSort=reg_dt&recruitPageCount=40"
+  ]
+ },
+ {
+  "name": "대구가톨릭대학교 (사람인)",
+  "category": "대학(행정직)",
+  "mode": "saramin",
+  "saramin": "대구가톨릭대학교",
+  "urls": [
+   "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%8C%80%EA%B5%AC%EA%B0%80%ED%86%A8%EB%A6%AD%EB%8C%80%ED%95%99%EA%B5%90&recruitSort=reg_dt&recruitPageCount=40"
+  ]
+ },
+ {
+  "name": "동양대학교 (사람인)",
+  "category": "대학(행정직)",
+  "mode": "saramin",
+  "saramin": "동양대학교",
+  "urls": [
+   "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%8F%99%EC%96%91%EB%8C%80%ED%95%99%EA%B5%90&recruitSort=reg_dt&recruitPageCount=40"
+  ]
+ },
+ {
+  "name": "아신대학교 (사람인)",
+  "category": "대학(행정직)",
+  "mode": "saramin",
+  "saramin": "아신대학교",
+  "urls": [
+   "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EC%95%84%EC%8B%A0%EB%8C%80%ED%95%99%EA%B5%90&recruitSort=reg_dt&recruitPageCount=40"
+  ]
+ },
+ {
+  "name": "아주대학교 (사람인)",
+  "category": "대학(행정직)",
+  "mode": "saramin",
+  "saramin": "아주대학교",
+  "urls": [
+   "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EC%95%84%EC%A3%BC%EB%8C%80%ED%95%99%EA%B5%90&recruitSort=reg_dt&recruitPageCount=40"
+  ]
+ },
+ {
+  "name": "유원대학교 (사람인)",
+  "category": "대학(행정직)",
+  "mode": "saramin",
+  "saramin": "유원대학교",
+  "urls": [
+   "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EC%9C%A0%EC%9B%90%EB%8C%80%ED%95%99%EA%B5%90&recruitSort=reg_dt&recruitPageCount=40"
+  ]
+ },
+ {
+  "name": "영산선학대학교 (사람인)",
+  "category": "대학(행정직)",
+  "mode": "saramin",
+  "saramin": "영산선학대학교",
+  "urls": [
+   "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EC%98%81%EC%82%B0%EC%84%A0%ED%95%99%EB%8C%80%ED%95%99%EA%B5%90&recruitSort=reg_dt&recruitPageCount=40"
+  ]
+ },
+ {
+  "name": "청주대학교 (사람인)",
+  "category": "대학(행정직)",
+  "mode": "saramin",
+  "saramin": "청주대학교",
+  "urls": [
+   "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EC%B2%AD%EC%A3%BC%EB%8C%80%ED%95%99%EA%B5%90&recruitSort=reg_dt&recruitPageCount=40"
+  ]
+ },
+ {
+  "name": "대전신학대학교 (사람인)",
+  "category": "대학(행정직)",
+  "mode": "saramin",
+  "saramin": "대전신학대학교",
+  "urls": [
+   "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%8C%80%EC%A0%84%EC%8B%A0%ED%95%99%EB%8C%80%ED%95%99%EA%B5%90&recruitSort=reg_dt&recruitPageCount=40"
+  ]
+ },
+ {
+  "name": "송원대학교 (사람인)",
+  "category": "대학(행정직)",
+  "mode": "saramin",
+  "saramin": "송원대학교",
+  "urls": [
+   "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EC%86%A1%EC%9B%90%EB%8C%80%ED%95%99%EA%B5%90&recruitSort=reg_dt&recruitPageCount=40"
+  ]
+ },
+ {
+  "name": "제주국제대학교 (사람인)",
+  "category": "대학(행정직)",
+  "mode": "saramin",
+  "saramin": "제주국제대학교",
+  "urls": [
+   "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EC%A0%9C%EC%A3%BC%EA%B5%AD%EC%A0%9C%EB%8C%80%ED%95%99%EA%B5%90&recruitSort=reg_dt&recruitPageCount=40"
+  ]
+ },
+ {
+  "name": "진주교육대학교 (사람인)",
+  "category": "대학(행정직)",
+  "mode": "saramin",
+  "saramin": "진주교육대학교",
+  "urls": [
+   "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EC%A7%84%EC%A3%BC%EA%B5%90%EC%9C%A1%EB%8C%80%ED%95%99%EA%B5%90&recruitSort=reg_dt&recruitPageCount=40"
+  ]
+ },
+ {
+  "name": "청운대학교 (사람인)",
+  "category": "대학(행정직)",
+  "mode": "saramin",
+  "saramin": "청운대학교",
+  "urls": [
+   "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EC%B2%AD%EC%9A%B4%EB%8C%80%ED%95%99%EA%B5%90&recruitSort=reg_dt&recruitPageCount=40"
+  ]
+ },
+ {
+  "name": "광주보건대학교 (사람인)",
+  "category": "대학(행정직)",
+  "mode": "saramin",
+  "saramin": "광주보건대학교",
+  "urls": [
+   "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EA%B4%91%EC%A3%BC%EB%B3%B4%EA%B1%B4%EB%8C%80%ED%95%99%EA%B5%90&recruitSort=reg_dt&recruitPageCount=40"
+  ]
+ },
+ {
+  "name": "전주기전대학 (사람인)",
+  "category": "대학(행정직)",
+  "mode": "saramin",
+  "saramin": "전주기전대학",
+  "urls": [
+   "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EC%A0%84%EC%A3%BC%EA%B8%B0%EC%A0%84%EB%8C%80%ED%95%99&recruitSort=reg_dt&recruitPageCount=40"
+  ]
+ },
+ {
+  "name": "대구보건대학교 (사람인)",
+  "category": "대학(행정직)",
+  "mode": "saramin",
+  "saramin": "대구보건대학교",
+  "urls": [
+   "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%8C%80%EA%B5%AC%EB%B3%B4%EA%B1%B4%EB%8C%80%ED%95%99%EA%B5%90&recruitSort=reg_dt&recruitPageCount=40"
+  ]
+ },
+ {
+  "name": "대전과학기술대학교 (사람인)",
+  "category": "대학(행정직)",
+  "mode": "saramin",
+  "saramin": "대전과학기술대학교",
+  "urls": [
+   "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%8C%80%EC%A0%84%EA%B3%BC%ED%95%99%EA%B8%B0%EC%88%A0%EB%8C%80%ED%95%99%EA%B5%90&recruitSort=reg_dt&recruitPageCount=40"
+  ]
+ },
+ {
+  "name": "두원공과대학교 (사람인)",
+  "category": "대학(행정직)",
+  "mode": "saramin",
+  "saramin": "두원공과대학교",
+  "urls": [
+   "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%91%90%EC%9B%90%EA%B3%B5%EA%B3%BC%EB%8C%80%ED%95%99%EA%B5%90&recruitSort=reg_dt&recruitPageCount=40"
+  ]
+ },
+ {
+  "name": "부산여자대학교 (사람인)",
+  "category": "대학(행정직)",
+  "mode": "saramin",
+  "saramin": "부산여자대학교",
+  "urls": [
+   "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EB%B6%80%EC%82%B0%EC%97%AC%EC%9E%90%EB%8C%80%ED%95%99%EA%B5%90&recruitSort=reg_dt&recruitPageCount=40"
+  ]
+ },
+ {
+  "name": "삼육보건대학교 (사람인)",
+  "category": "대학(행정직)",
+  "mode": "saramin",
+  "saramin": "삼육보건대학교",
+  "urls": [
+   "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EC%82%BC%EC%9C%A1%EB%B3%B4%EA%B1%B4%EB%8C%80%ED%95%99%EA%B5%90&recruitSort=reg_dt&recruitPageCount=40"
+  ]
+ },
+ {
+  "name": "전남과학대학교 (사람인)",
+  "category": "대학(행정직)",
+  "mode": "saramin",
+  "saramin": "전남과학대학교",
+  "urls": [
+   "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EC%A0%84%EB%82%A8%EA%B3%BC%ED%95%99%EB%8C%80%ED%95%99%EA%B5%90&recruitSort=reg_dt&recruitPageCount=40"
+  ]
+ },
+ {
+  "name": "청암대학교 (사람인)",
+  "category": "대학(행정직)",
+  "mode": "saramin",
+  "saramin": "청암대학교",
+  "urls": [
+   "https://www.saramin.co.kr/zf_user/search/recruit?searchword=%EC%B2%AD%EC%95%94%EB%8C%80%ED%95%99%EA%B5%90&recruitSort=reg_dt&recruitPageCount=40"
+  ]
  }
 ]

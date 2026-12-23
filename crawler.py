@@ -398,6 +398,44 @@ def crawl_recruiter(src):
     return items
 
 
+def crawl_saramin(src):
+    """사람인 검색 결과에서 그 학교(회사명 일치)가 올린 직원 채용만 가져온다. 학교 홈페이지가 서버에서 막힐 때의 보조 수단."""
+    items = []
+    name = src["saramin"]
+    today = datetime.datetime.now(KST).date()
+    for u in src["urls"]:
+        soup = BeautifulSoup(fetch(u), "html.parser")
+        for it in soup.select(".item_recruit"):
+            corp = " ".join(it.select_one(".corp_name").get_text(" ", strip=True).split()) if it.select_one(".corp_name") else ""
+            a = it.select_one(".job_tit a")
+            if not a or name not in corp.replace(" ", ""):
+                continue
+            t = " ".join((a.get("title") or a.get_text(" ", strip=True)).split())
+            if not t or non_office(t) or disabled_only(t) or re.search(r"교원|교수|초빙|강사|입찰|합격", t):
+                continue
+            if not (CORE_OK.search(t) or ADM.search(t) or GEN.search(t)):
+                continue
+            m = re.search(r"rec_idx=(\d+)", a.get("href", ""))
+            if not m:
+                continue
+            dt = (it.select_one(".job_date .date").get_text(" ", strip=True) if it.select_one(".job_date .date") else "")
+            dl = ""
+            md = re.search(r"~\s*(\d{1,2})/(\d{1,2})", dt)
+            if md:
+                try:
+                    d = datetime.date(today.year, int(md[1]), int(md[2]))
+                    if d < today - datetime.timedelta(days=200):
+                        d = datetime.date(today.year + 1, int(md[1]), int(md[2]))
+                    dl = d.isoformat()
+                except ValueError:
+                    pass
+            lib = bool(re.search(r"사서|도서관|학술정보", t))
+            items.append({"school": name, "category": "대학" if lib else src.get("category", "대학(행정직)"), "title": t,
+                          "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=" + m[1],
+                          "date": today.isoformat(), "reason": "직접", "deadline": dl})
+    return items
+
+
 def crawl_ku(src):
     """고려대 채용시스템(gmsportal): 진행중 공고를 JSON으로 받아 사서직/행정직으로 나눈다."""
     items = []
@@ -1191,7 +1229,7 @@ def main():
         if not src.get("urls"):
             return [], f"{src['name']}: URL 미설정"
         try:
-            found = crawl_recruiter(src) if src.get("mode") == "recruiter" else crawl_cau(src) if src.get("mode") == "cau" else crawl_hongik(src) if src.get("mode") == "hongik" else crawl_ku(src) if src.get("mode") == "korea_univ" else crawl_sogang(src) if src.get("mode") == "sogang" else crawl_nationwide(src) if src.get("mode") == "nationwide" else crawl(src, old)
+            found = crawl_recruiter(src) if src.get("mode") == "recruiter" else crawl_saramin(src) if src.get("mode") == "saramin" else crawl_cau(src) if src.get("mode") == "cau" else crawl_hongik(src) if src.get("mode") == "hongik" else crawl_ku(src) if src.get("mode") == "korea_univ" else crawl_sogang(src) if src.get("mode") == "sogang" else crawl_nationwide(src) if src.get("mode") == "nationwide" else crawl(src, old)
             err = ""
             if src.get("warn_empty") and not found:
                 html = fetch(src["urls"][0])
