@@ -1,22 +1,73 @@
 {
   "v": 3,
-  "updated": "2026-12-26 20:00 KST",
+  "updated": "2026-12-26 22:31 KST",
   "errors": [
-    "DGIST(대구경북과학기술원): ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))",
-    "연세대학교: HTTPSConnectionPool(host='www.yonsei.ac.kr', port=443): Max retries exceeded with url: /bbs/sc/68/artclList.do (Caused by ConnectTimeoutError(<HTTPSConnection(h",
-    "연세대학교 미래캠퍼스: www.yonsei.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
-    "경희대학교: 0건 수집(후보글 0개 검사, 페이지 1206597자, 링크 0개, articleNo 0회, 샘플: �PNG\r \u001a \u0000\u0000\u0000\rIHDR\u0000\u0000\u0004\u0000\u0000\u0000\u0004\u0000\b\u0006\u0000\u0000\u0000\u001d+�\u0000\u0000\u0000\u0001sRGB\u0000��\u001c�\u0000\u0000\u0000\u0004gAMA\u0000\u0000��\u000b�a\u0005\u0000\u0000\u0000\tpHYs\u0000\u0000\u0012t\u0000\u0000\u0012t\u0001�f\u001fx\u0000\u0000��IDATx^��\t��YU\u001f�b\u0014qJL�-�\b�P@\u0015 �\u0010'� $&1�ק���\\;�tb��I�;1�\u001d#�F����!Q\u0003\u0006TP\u000beT\u001c\" \"���\u0003cUQEQ�pNU�Sg����oX���}�ϳ��}����\u001a��)",
+    "목원대학교: 403 Client Error: Forbidden for url: https://www.mokwon.ac.kr/kr/html/sub06/0601.html?mode=L&GotoPage=1",
+    "우송대학교: HTTPSConnectionPool(host='sso.wsu.ac.kr', port=443): Max retries exceeded with url: /svc/tk/Auth.eps?id=www&ac=N&RelayState=%2Fboard%2Findex.jsp%3Fcode%3Dcommun",
+    "충남대 문헌정보학과(사서 공고 모음): 504 Server Error: Gateway Time-out for url: https://lis.cnu.ac.kr/lis/notice/notice-job.do",
+    "DGIST(대구경북과학기술원): ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+    "연세대학교: 0건 수집(후보글 0개 검사, 페이지 389자, 링크 0개, articleNo 0회, 샘플: <br>\r <br>\r <center>\r <h2>\r The request / response that are contrary to the Web firewall security policies have been blocked.\r </h2>\r <table>\r <tr>\r <td>Detect time</td>\r <td>2026-12-26 22:32:16</td>\r)",
+    "연세대학교 미래캠퍼스: 0건 수집(후보글 0개 검사, 페이지 390자, 링크 0개, articleNo 0회, 샘플: <br>\r <br>\r <center>\r <h2>\r The request / response that are contrary to the Web firewall security policies have been blocked.\r </h2>\r <table>\r <tr>\r <td>Detect time</td>\r <td>2026-12-26 22:32:19</td>\r)",
+    "성균관대학교: HTTPSConnectionPool(host='www.skku.edu', port=443): Max retries exceeded with url: /skku/campus/skk_comm/notice01.do?mode=list&srCategoryId1=20&article.offset=0",
+    "동국대학교: www.dongguk.edu 접속 불가(앞선 요청 시간 초과, 건너뜀)",
+    "경희대학교: HTTPSConnectionPool(host='k-recruit.khu.ac.kr', port=443): Max retries exceeded with url: /hjis2/index.jsp (Caused by ConnectTimeoutError(<HTTPSConnection(host=",
+    "숙명여자대학교: HTTPSConnectionPool(host='snowe.sookmyung.ac.kr', port=443): Max retries exceeded with url: /bbs5/boards/jobopening (Caused by ConnectTimeoutError(<HTTPSConnect",
     "세명대학교: HTTPSConnectionPool(host='www.semyung.ac.kr', port=443): Max retries exceeded with url: /prog/vwBoard/bbs05/kor/sub08_02_07/list.do (Caused by SSLError(SSLError",
-    "조선대학교: ('Connection aborted.', ConnectionResetError(10054, '현재 연결은 원격 호스트에 의해 강제로 끊겼습니다', None, 10054, None))",
-    "가천대학교: HTTPSConnectionPool(host='www.gachon.ac.kr', port=443): Max retries exceeded with url: /kor/4008/subview.do (Caused by SSLError(SSLError(1, '[SSL: SSLV3_ALERT_H",
-    "대진대학교: 0건 수집(후보글 10개 검사, 페이지 194938자, 링크 421개, articleNo 0회, 샘플: \r \r \r \r \r \r \r \r \r \r \r \r \r \r \r \r \r  \r     \r \t\r \t\r \r \r \r \r \r \r \r \r \r \r \r \r \r \r \r  \r <!DOCTYPE HTML> <!--[if lt IE 7 ]><html dir=\"ltr\" lang=\"ko\" class=\"no-js ie ie6 lte7 lte8 lte9\"><![endif]--> <!--[if I)",
+    "조선대학교: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+    "가천대학교: HTTPSConnectionPool(host='www.gachon.ac.kr', port=443): Max retries exceeded with url: /kor/4008/subview.do (Caused by ConnectTimeoutError(<HTTPSConnection(host",
+    "대진대학교: HTTPSConnectionPool(host='daejin.ac.kr', port=443): Max retries exceeded with url: /daejin/1007/subview.do (Caused by ConnectTimeoutError(<HTTPSConnection(host=",
+    "서경대학교: HTTPSConnectionPool(host='www.skuniv.ac.kr', port=443): Max retries exceeded with url: /notice?term=%EC%B1%84%EC%9A%A9%EA%B3%B5%EC%A7%80 (Caused by NameResoluti",
     "전주대학교: 0건 수집(후보글 11개 검사, 페이지 122368자, 링크 502개, articleNo 11회, 샘플: \t\t\t\r \t\t\t\t\t\t\t\t\r \t\t\t\t\t\t\t\t\r \t\t\t\t\t\t\t\t\r \r \t\t\t\t\t\t\t\t<a class=\"b-title\" data-article-no=\"538576\"\r \t\t\t\t\t\t\t\t\thref=\"?mode=view&amp;articleNo=538576&amp;article.offset=0&amp;articleLimit=10\"\r \t\t\t\t\t\t\t\t\ttitle=\"2027. 2. 1.자 앵커사업단 연구교수 채용 공고 자세히 보기\"> \r \t\t\t\t\t\t\t\t\t\r \t\t\t\t\t\t\t\t\t\r \t\t\t\t\t\t\t\t\t\r \t\t\t\t\t\t\t\t\t\t)",
+    "부산외국어대학교: HTTPSConnectionPool(host='www.bufs.ac.kr', port=443): Max retries exceeded with url: /bbs/board.php?bo_table=notice_rec (Caused by NameResolutionError(\"HTTPSCon",
+    "서강대학교: HTTPSConnectionPool(host='www.sogang.ac.kr', port=443): Max retries exceeded with url: /api/api/v1/mainKo/BbsData/boardList?pageNum=1&pageSize=30&bbsConfigFk=1&",
+    "선박해양플랜트연구소: HTTPSConnectionPool(host='www.kriso.re.kr', port=443): Max retries exceeded with url: /board.es?mid=a10402030000&bid=0012 (Caused by ConnectTimeoutError(<HTTPSC",
+    "국방과학연구소: HTTPSConnectionPool(host='add.applyin.co.kr', port=443): Max retries exceeded with url: /jobs/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='add.applyin",
+    "한국항공우주연구원: HTTPSConnectionPool(host='kari.applyin.co.kr', port=443): Max retries exceeded with url: /jobs/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='kari.apply",
+    "국립금오공과대학교: HTTPSConnectionPool(host='www.kumoh.ac.kr', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.kumoh.ac.kr', ",
+    "국립한국교통대학교: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+    "건양대학교: HTTPSConnectionPool(host='www.konyang.ac.kr', port=443): Max retries exceeded with url: /cop/bbs/BBSMSTR_000000000588/selectBoardList.do (Caused by ConnectTimeo",
+    "경성대학교: HTTPConnectionPool(host='kscms.ks.ac.kr', port=80): Max retries exceeded with url: /kor/CMS/Board/Board.do?mCode=MN107 (Caused by NameResolutionError(\"HTTPConne",
+    "대구가톨릭대학교: HTTPSConnectionPool(host='www.cu.ac.kr', port=443): Max retries exceeded with url: /plaza/notice/recruitment (Caused by ConnectTimeoutError(<HTTPSConnection(hos",
+    "동아대학교: HTTPSConnectionPool(host='www.donga.ac.kr', port=443): Max retries exceeded with url: /community/recruitment (Caused by NameResolutionError(\"HTTPSConnection(hos",
+    "동양대학교: HTTPSConnectionPool(host='dyujob.dyu.ac.kr', port=443): Max retries exceeded with url: /board/notice (Caused by ConnectTimeoutError(<HTTPSConnection(host='dyujo",
+    "선문대학교: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+    "아신대학교: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+    "아주대학교: HTTPSConnectionPool(host='www.ajou.ac.kr', port=443): Max retries exceeded with url: /kr/guide/recruit.do (Caused by NewConnectionError(\"HTTPSConnection(host='w",
+    "유원대학교: HTTPSConnectionPool(host='www.u1.ac.kr', port=443): Max retries exceeded with url: /wine/department/notice.do (Caused by ConnectTimeoutError(<HTTPSConnection(ho",
+    "영산선학대학교: 403 Client Error: Forbidden for url: https://youngsan.ac.kr/bbs/board.php?bo_table=info4",
+    "중부대학교: HTTPSConnectionPool(host='www.joongbu.ac.kr', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.joongbu.ac.k",
     "청주대학교: 404 Client Error: Not Found for url: https://cju.ac.kr/www/selectBbsNttList.do?bbsNo=883&key=4580&",
+    "호남대학교: HTTPConnectionPool(host='www.honam.ac.kr', port=80): Read timed out. (read timeout=40)",
+    "예수대학교: HTTPSConnectionPool(host='www.jesus.ac.kr', port=443): Max retries exceeded with url: /?menu=81 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.jesus.",
+    "대전신학대학교: HTTPSConnectionPool(host='www.daejeon.ac.kr', port=443): Max retries exceeded with url: /bbs/board.php?bo_table=A01_03 (Caused by ConnectTimeoutError(<HTTPSConn",
+    "송원대학교: HTTPSConnectionPool(host='www.songwon.ac.kr', port=443): Max retries exceeded with url: /sb/SE_Board.asp?action=read&SEQ=102&pgKey=238&boardID=recruit (Caused b",
     "제주국제대학교: HTTPSConnectionPool(host='www.jeju.ac.kr', port=443): Max retries exceeded with url: /square/careers.htm (Caused by SSLError(SSLError(1, '[SSL: SSLV3_ALERT_HAND",
     "진주교육대학교: HTTPSConnectionPool(host='www.cue.ac.kr', port=443): Max retries exceeded with url: /kor/CMS/Board/Board.do?mCode=MN297 (Caused by SSLError(SSLError(1, '[SSL: S",
-    "거제대학교: HTTPSConnectionPool(host='www.koje.ac.kr', port=443): Max retries exceeded with url: /www/board/25 (Caused by SSLError(SSLError(1, '[SSL: SSLV3_ALERT_HANDSHAKE_",
+    "청운대학교: HTTPSConnectionPool(host='www.chungwoon.ac.kr', port=443): Max retries exceeded with url: /home/selectBbsNttList.do?key=820&bbsNo=44 (Caused by ConnectTimeoutEr",
     "광주보건대학교: HTTPSConnectionPool(host='www.ghu.ac.kr', port=443): Max retries exceeded with url: /Department/HealthAdmin/Notice (Caused by SSLError(SSLError(1, '[SSL: WRONG_",
-    "부산여자대학교: HTTPSConnectionPool(host='www.bwc.ac.kr', port=443): Max retries exceeded with url: /sch/sub04/sub0404_list.asp (Caused by SSLError(SSLError(1, '[SSL: SSLV3_ALE"
+    "전주기전대학: HTTPSConnectionPool(host='www.kijeon.ac.kr', port=443): Max retries exceeded with url: /kor/CMS/Board/Board.do?mCode=MN163 (Caused by ConnectTimeoutError(<HTTPS",
+    "대구보건대학교: HTTPSConnectionPool(host='www.dhc.ac.kr', port=443): Max retries exceeded with url: /dhc/community/board_view.jsp?pg=1&intDepth=0&viewPgNum=01&strBoardID=mNotic",
+    "대전과학기술대학교: HTTPSConnectionPool(host='www.dst.ac.kr', port=443): Max retries exceeded with url: /kor/CMS/Board/Board.do?mCode=MN308 (Caused by ConnectTimeoutError(<HTTPSCon",
+    "동아보건대학교: HTTPSConnectionPool(host='www.duh.ac.kr', port=443): Max retries exceeded with url: /main/bbs.htm?code=_1&id=33681&b_no=10 (Caused by ConnectTimeoutError(<HTTPS",
+    "두원공과대학교: HTTPSConnectionPool(host='www.doowon.ac.kr', port=443): Max retries exceeded with url: /sites/kr/index.do (Caused by ConnectTimeoutError(<HTTPSConnection(host='",
+    "부산여자대학교: HTTPSConnectionPool(host='www.bwc.ac.kr', port=443): Max retries exceeded with url: /sch/sub04/sub0404_list.asp (Caused by SSLError(SSLError(1, '[SSL: SSLV3_ALE",
+    "삼육보건대학교: HTTPSConnectionPool(host='www.shu.ac.kr', port=443): Max retries exceeded with url: /cms/FrCon/index.do?MENU_ID=790 (Caused by ConnectTimeoutError(<HTTPSConnect",
+    "전남과학대학교: 400 Client Error: Bad Request for url: https://www.cntu.ac.kr/menu.es?mid=a20601040000",
+    "부산예술대학교: HTTPSConnectionPool(host='www.pia.ac.kr', port=443): Max retries exceeded with url: /page/board/board.php?TREE_NO=1231&DEPTH=3 (Caused by ConnectTimeoutError(<H",
+    "한국폴리텍 IV 대학 충남캠퍼스: www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
+    "한국폴리텍 V 대학 광주캠퍼스: www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
+    "한국폴리텍 V 대학 전북캠퍼스: www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
+    "한국폴리텍 V 대학 전남캠퍼스: www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
+    "한국폴리텍 V 대학 익산캠퍼스: www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
+    "한국폴리텍 VII 대학 부산캠퍼스: www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
+    "한국폴리텍 특성화대학 반도체융합캠퍼스: www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
+    "한국폴리텍 특성화대학 항공캠퍼스: www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
+    "청암대학교: HTTPSConnectionPool(host='ca.ac.kr', port=443): Max retries exceeded with url: /boardList.do?boardId=CA_32&pageId=www45 (Caused by ConnectTimeoutError(<HTTPSCon",
+    "한국폴리텍 VI 대학 영주캠퍼스: www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
+    "기독간호대학교: HTTPSConnectionPool(host='ccn.ac.kr', port=443): Max retries exceeded with url: /board.jsp?sID=0501 (Caused by ConnectTimeoutError(<HTTPSConnection(host='ccn.ac",
+    "한국폴리텍 특성화대학 로봇캠퍼스: www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
+    "한국폴리텍 II 대학 화성캠퍼스: www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)",
+    "한국폴리텍 VII 대학 동부산캠퍼스: www.kopo.ac.kr 접속 불가(앞선 요청 시간 초과, 건너뜀)"
   ],
   "jobs": [
     {
@@ -903,31 +954,6 @@
       "chk": "2026-12-26"
     },
     {
-      "school": "부산외국어대학교",
-      "title": "[부산외국어대학교] 2026년 12월「계약직 직원」채용 재공고 -진로취업팀-",
-      "url": "https://www.bufs.ac.kr/bbs/board.php?bo_table=notice_rec&wr_id=425",
-      "date": "2026-12-24",
-      "reason": "행정",
-      "deadline": "2027-01-04",
-      "category": "대학(행정직)",
-      "region": "부산",
-      "first_seen": "2026-12-24",
-      "chk": "2026-12-24",
-      "ocr": true,
-      "info": {
-        "type": "계약직",
-        "way": "이메일·우편·방문",
-        "docs": "메 한함 x 몬라인"
-      },
-      "dl_tried": 5,
-      "info_ver": 3,
-      "dl_ver": 9,
-      "lk_ver": 2,
-      "also": [
-        "https://www.bufs.ac.kr/bbs/board.php?bo_table=notice_rec&wr_id=421"
-      ]
-    },
-    {
       "school": "경북대학교",
       "title": "4단계 BK21 사업 대학원 무역학과 행정원 채용 공고",
       "url": "https://www.knu.ac.kr/wbbs/wbbs/bbs/btin/viewBtin.action?bbs_cde=&btin.bbs_cde=&btin.doc_no=1339112&btin.appl_no=000000&btin.page=/>&btin.search_type=&btin.search_text=&popupDeco=&btin.note_div=row&menu_idx=220",
@@ -1052,6 +1078,31 @@
       "lk_ver": 2
     },
     {
+      "school": "부산외국어대학교",
+      "title": "[부산외국어대학교] 2026년 12월「계약직 직원」채용 재공고 -진로취업팀-",
+      "url": "https://www.bufs.ac.kr/bbs/board.php?bo_table=notice_rec&wr_id=425",
+      "date": "2026-12-24",
+      "reason": "행정",
+      "deadline": "2027-01-04",
+      "category": "대학(행정직)",
+      "region": "부산",
+      "first_seen": "2026-12-24",
+      "chk": "2026-12-24",
+      "ocr": true,
+      "info": {
+        "type": "계약직",
+        "way": "이메일·우편·방문",
+        "docs": "메 한함 x 몬라인"
+      },
+      "dl_tried": 5,
+      "info_ver": 3,
+      "dl_ver": 9,
+      "lk_ver": 2,
+      "also": [
+        "https://www.bufs.ac.kr/bbs/board.php?bo_table=notice_rec&wr_id=421"
+      ]
+    },
+    {
       "school": "가천대학교",
       "category": "대학(행정직)",
       "title": "가천대학교 한의학과 일반조교(해부경혈학 담당) 모집",
@@ -1138,25 +1189,6 @@
       "chk": "2026-12-26"
     },
     {
-      "school": "충남대 문헌정보학과(사서 공고 모음)",
-      "title": "[전북] 고창 영선중학교 기간제교원(사서교사) 채용 공고",
-      "url": "https://lis.cnu.ac.kr/lis/notice/notice-job.do?mode=view&articleNo=606780&article.offset=0&articleLimit=10",
-      "date": "",
-      "reason": "목록",
-      "deadline": "2026-12-30",
-      "category": "대학",
-      "first_seen": "2026-12-23",
-      "dl_tried": 5,
-      "info": {
-        "type": "기간제",
-        "way": "이메일·우편·방문"
-      },
-      "dl_ver": 9,
-      "lk_ver": 2,
-      "info_ver": 3,
-      "chk": "2026-12-26"
-    },
-    {
       "school": "대한적십자사",
       "category": "공기업",
       "title": "(경남혈액원)비정규직 대체인력 사무보조원 채용 재공고",
@@ -1233,62 +1265,6 @@
       "lk_ver": 2,
       "info_ver": 3,
       "chk": "2026-12-23"
-    },
-    {
-      "school": "성균관대학교",
-      "title": "성균관대학교 소프트웨어융합대학 자체계약직원 채용(~12월31일 15:00)",
-      "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=143081&srCategoryId1=20&article.offset=0&articleLimit=10",
-      "date": "2026-12-23",
-      "reason": "행정",
-      "deadline": "2026-12-31",
-      "category": "대학(행정직)",
-      "region": "서울",
-      "first_seen": "2026-12-23",
-      "chk": "2026-12-23",
-      "info": {
-        "type": "계약직",
-        "way": "이메일·우편"
-      },
-      "dl_tried": 5,
-      "info_ver": 3,
-      "dl_ver": 9,
-      "lk_ver": 2
-    },
-    {
-      "school": "성균관대학교",
-      "title": "[채용/모집] 성균관대학교 정보및지능시스템 연구실 연구비 관리 행정직원 채용 공고",
-      "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=143077&srCategoryId1=20&article.offset=0&articleLimit=10",
-      "date": "2026-12-23",
-      "reason": "행정",
-      "deadline": "2027-01-03",
-      "category": "대학(행정직)",
-      "region": "서울",
-      "first_seen": "2026-12-23",
-      "chk": "2026-12-23",
-      "dl_hint": {
-        "len": 5283,
-        "snip": [
-          "화 증명발급 대표홈페이지 수정 요청 AI 서비스 제안 접수 성균광장 People 공지사항 SKKU 캘린더 성균신문고 묻고답하기 칭찬마당 학교 역사자료 기증 대학원 바로가기 GIVE 검색 검색어 검색 검색어 Campu",
-          "화 증명발급 대표홈페이지 수정 요청 AI 서비스 제안 접수 성균광장 People 공지사항 - 전체 - 학사 - 입학 - 취업 - 채용/모집 - 장학 - 행사/세미나 - 일반 SKKU 캘린더 성균신문고 묻고답하기 - ",
-          "NS 공유 : 첨부파일 ( 1 ) (양식) 행정업무 지원서_이름.hwp 전체다운로드 게시글 내용 성균관대학교 소프트웨어학과 정보 및 지능시스템 연구실 제반 업무를 담당할 행정직원을 아래와 같이 모집하오니 관심 있는 ",
-          " - 관련 업무 유경험자 및 장기근속 가능자우대 4. 모집기간 및 지원방법 - 접수기간: 2027년 1월 3일까지 - 지원방법: 이메일 접수(min80@skku.edu) - 메일제목: [행정 업무 지원]_지원자 이름"
-        ],
-        "att": [
-          "프로필",
-          "첨부파일 ( 1  )",
-          "(양식) 행정업무 지원서_이름.hwp"
-        ]
-      },
-      "info": {
-        "type": "인턴",
-        "n": "1명",
-        "term": "1년 단위 계약(",
-        "way": "이메일·우편"
-      },
-      "dl_tried": 5,
-      "info_ver": 3,
-      "dl_ver": 9,
-      "lk_ver": 2
     },
     {
       "school": "부산대학교 공과대학 전기전자공학부 반도체공학전공",
@@ -1436,26 +1412,6 @@
       "lk_ver": 2
     },
     {
-      "school": "동아대학교",
-      "title": "[미술학과] 학사조교 채용 공고",
-      "url": "https://www.donga.ac.kr/article/bbs-65/8584231?from=%2Fcommunity%2Frecruitment",
-      "date": "2026-12-23",
-      "reason": "행정",
-      "deadline": "2026-12-30",
-      "category": "대학(행정직)",
-      "region": "부산",
-      "first_seen": "2026-12-26",
-      "chk": "2026-12-26",
-      "info": {
-        "term": "2027년 03월 01일 ~ 2028년 02월 28일 다",
-        "way": "이메일·우편"
-      },
-      "dl_tried": 5,
-      "info_ver": 3,
-      "dl_ver": 9,
-      "lk_ver": 2
-    },
-    {
       "school": "세종대학교",
       "title": "[미래교육원교학과] 행정조교 모집(~12/31)",
       "url": "https://www.sejong.ac.kr/kor/intro/notice8.do?mode=view&articleNo=898503&article.offset=0&articleLimit=10",
@@ -1538,6 +1494,81 @@
       "lk_ver": 2,
       "info_ver": 3,
       "chk": "2026-12-24"
+    },
+    {
+      "school": "충남대 문헌정보학과(사서 공고 모음)",
+      "title": "[전북] 고창 영선중학교 기간제교원(사서교사) 채용 공고",
+      "url": "https://lis.cnu.ac.kr/lis/notice/notice-job.do?mode=view&articleNo=606780&article.offset=0&articleLimit=10",
+      "date": "",
+      "reason": "목록",
+      "deadline": "2026-12-30",
+      "category": "대학",
+      "first_seen": "2026-12-23",
+      "dl_tried": 5,
+      "info": {
+        "type": "기간제",
+        "way": "이메일·우편·방문"
+      },
+      "dl_ver": 9,
+      "lk_ver": 2,
+      "info_ver": 3,
+      "chk": "2026-12-26"
+    },
+    {
+      "school": "성균관대학교",
+      "title": "성균관대학교 소프트웨어융합대학 자체계약직원 채용(~12월31일 15:00)",
+      "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=143081&srCategoryId1=20&article.offset=0&articleLimit=10",
+      "date": "2026-12-23",
+      "reason": "행정",
+      "deadline": "2026-12-31",
+      "category": "대학(행정직)",
+      "region": "서울",
+      "first_seen": "2026-12-23",
+      "chk": "2026-12-23",
+      "info": {
+        "type": "계약직",
+        "way": "이메일·우편"
+      },
+      "dl_tried": 5,
+      "info_ver": 3,
+      "dl_ver": 9,
+      "lk_ver": 2
+    },
+    {
+      "school": "성균관대학교",
+      "title": "[채용/모집] 성균관대학교 정보및지능시스템 연구실 연구비 관리 행정직원 채용 공고",
+      "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=143077&srCategoryId1=20&article.offset=0&articleLimit=10",
+      "date": "2026-12-23",
+      "reason": "행정",
+      "deadline": "2027-01-03",
+      "category": "대학(행정직)",
+      "region": "서울",
+      "first_seen": "2026-12-23",
+      "chk": "2026-12-23",
+      "dl_hint": {
+        "len": 5283,
+        "snip": [
+          "화 증명발급 대표홈페이지 수정 요청 AI 서비스 제안 접수 성균광장 People 공지사항 SKKU 캘린더 성균신문고 묻고답하기 칭찬마당 학교 역사자료 기증 대학원 바로가기 GIVE 검색 검색어 검색 검색어 Campu",
+          "화 증명발급 대표홈페이지 수정 요청 AI 서비스 제안 접수 성균광장 People 공지사항 - 전체 - 학사 - 입학 - 취업 - 채용/모집 - 장학 - 행사/세미나 - 일반 SKKU 캘린더 성균신문고 묻고답하기 - ",
+          "NS 공유 : 첨부파일 ( 1 ) (양식) 행정업무 지원서_이름.hwp 전체다운로드 게시글 내용 성균관대학교 소프트웨어학과 정보 및 지능시스템 연구실 제반 업무를 담당할 행정직원을 아래와 같이 모집하오니 관심 있는 ",
+          " - 관련 업무 유경험자 및 장기근속 가능자우대 4. 모집기간 및 지원방법 - 접수기간: 2027년 1월 3일까지 - 지원방법: 이메일 접수(min80@skku.edu) - 메일제목: [행정 업무 지원]_지원자 이름"
+        ],
+        "att": [
+          "프로필",
+          "첨부파일 ( 1  )",
+          "(양식) 행정업무 지원서_이름.hwp"
+        ]
+      },
+      "info": {
+        "type": "인턴",
+        "n": "1명",
+        "term": "1년 단위 계약(",
+        "way": "이메일·우편"
+      },
+      "dl_tried": 5,
+      "info_ver": 3,
+      "dl_ver": 9,
+      "lk_ver": 2
     },
     {
       "school": "서울특별시교육청 서울특별시중부교육지원청 장충중학교",
@@ -1706,29 +1737,6 @@
       "chk": "2026-12-23"
     },
     {
-      "school": "성균관대학교",
-      "title": "체력증진센터 임시직원 채용",
-      "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=143055&srCategoryId1=20&article.offset=0&articleLimit=10",
-      "date": "2026-12-22",
-      "reason": "행정",
-      "deadline": "2026-12-28",
-      "category": "대학(행정직)",
-      "region": "서울",
-      "first_seen": "2026-12-22",
-      "chk": "2026-12-26",
-      "info": {
-        "type": "인턴",
-        "n": "1명",
-        "term": "2027.1.1. ~ 2027.12.31.(1년간) 2",
-        "way": "이메일",
-        "docs": "가 허위인 경우 채용이 취소됩니다. (4) 지원시 제출해주신 서류파일은 채용절차 이후 폐기됩니다. (5) 기"
-      },
-      "dl_tried": 5,
-      "info_ver": 3,
-      "dl_ver": 9,
-      "lk_ver": 2
-    },
-    {
       "school": "국립경국대학교",
       "category": "대학(행정직)",
       "title": "2026년 12차 국립경국대학교 글로컬대학 기간제 계약직원 공개채용 채용 공고",
@@ -1876,26 +1884,6 @@
       "lk_ver": 2
     },
     {
-      "school": "동아대학교",
-      "title": "[건강관리학과] 학사조교 채용 공고 UPDATED",
-      "url": "https://www.donga.ac.kr/article/bbs-65/8584221?from=%2Fcommunity%2Frecruitment",
-      "date": "2026-12-22",
-      "reason": "행정",
-      "deadline": "2026-12-27",
-      "category": "대학(행정직)",
-      "region": "부산",
-      "first_seen": "2026-12-26",
-      "chk": "2026-12-26",
-      "info": {
-        "term": "2027년 01월 01일 ~ 2028년 02월 28일 다",
-        "way": "이메일·우편"
-      },
-      "dl_tried": 5,
-      "info_ver": 3,
-      "dl_ver": 9,
-      "lk_ver": 2
-    },
-    {
       "school": "한성대학교",
       "title": "한성공지 [채용] AI응용학과 행정조교 모집 공고",
       "url": "https://www.hansung.ac.kr/bbs/hansung/2127/226898/artclView.do",
@@ -2005,6 +1993,29 @@
       "also": [
         "https://www.inhatc.ac.kr/bbs/kr/19/111825/artclView.do"
       ]
+    },
+    {
+      "school": "성균관대학교",
+      "title": "체력증진센터 임시직원 채용",
+      "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=143055&srCategoryId1=20&article.offset=0&articleLimit=10",
+      "date": "2026-12-22",
+      "reason": "행정",
+      "deadline": "2026-12-28",
+      "category": "대학(행정직)",
+      "region": "서울",
+      "first_seen": "2026-12-22",
+      "chk": "2026-12-26",
+      "info": {
+        "type": "인턴",
+        "n": "1명",
+        "term": "2027.1.1. ~ 2027.12.31.(1년간) 2",
+        "way": "이메일",
+        "docs": "가 허위인 경우 채용이 취소됩니다. (4) 지원시 제출해주신 서류파일은 채용절차 이후 폐기됩니다. (5) 기"
+      },
+      "dl_tried": 5,
+      "info_ver": 3,
+      "dl_ver": 9,
+      "lk_ver": 2
     },
     {
       "school": "경희대학교",
@@ -2235,32 +2246,6 @@
       "lk_ver": 2
     },
     {
-      "school": "서강대학교",
-      "category": "대학(행정직)",
-      "title": "2027년 서강대학교 정규직 신입직원 채용 공고",
-      "region": "서울",
-      "url": "https://www.sogang.ac.kr/ko/detail/552180?bbsConfigFk=1",
-      "date": "2026-12-21",
-      "reason": "행정",
-      "deadline": "",
-      "first_seen": "2026-12-22",
-      "dl_tried": 5,
-      "info": {
-        "type": "정규직"
-      },
-      "dl_hint": {
-        "len": 1568,
-        "snip": [],
-        "att": [
-          "프로필"
-        ]
-      },
-      "dl_ver": 9,
-      "lk_ver": 2,
-      "info_ver": 3,
-      "chk": "2026-12-26"
-    },
-    {
       "school": "화성의과학대학교",
       "title": "화성의과학대학교 직원 채용 공고(일반행정)",
       "url": "https://www.hsmu.ac.kr/web/contents/HSMU40105000.do",
@@ -2284,6 +2269,32 @@
           "4 71 화성의과학대학교 직원 채용(일반행정)(수정)(마감) 최솔지 2026-06-09 263 70 화성의과학대학교 직원 채용 공고(일반행정/입시)(수정)(마감) 최솔지 2026-05-19 181 / 총 페이지 8 "
         ],
         "att": []
+      },
+      "dl_ver": 9,
+      "lk_ver": 2,
+      "info_ver": 3,
+      "chk": "2026-12-26"
+    },
+    {
+      "school": "서강대학교",
+      "category": "대학(행정직)",
+      "title": "2027년 서강대학교 정규직 신입직원 채용 공고",
+      "region": "서울",
+      "url": "https://www.sogang.ac.kr/ko/detail/552180?bbsConfigFk=1",
+      "date": "2026-12-21",
+      "reason": "행정",
+      "deadline": "",
+      "first_seen": "2026-12-22",
+      "dl_tried": 5,
+      "info": {
+        "type": "정규직"
+      },
+      "dl_hint": {
+        "len": 1568,
+        "snip": [],
+        "att": [
+          "프로필"
+        ]
       },
       "dl_ver": 9,
       "lk_ver": 2,
@@ -2481,28 +2492,6 @@
       "chk": "2026-12-26"
     },
     {
-      "school": "성균관대학교",
-      "title": "[채용공고] 성균관대학교 배터리학과 예산·학사 담당 직원 모집 (기간제 계약직)",
-      "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142971&srCategoryId1=20&article.offset=0&articleLimit=10",
-      "date": "2026-12-18",
-      "reason": "행정",
-      "deadline": "2026-12-27",
-      "category": "대학(행정직)",
-      "region": "서울",
-      "first_seen": "2026-12-18",
-      "chk": "2026-12-26",
-      "info": {
-        "type": "기간제",
-        "n": "1명",
-        "term": "은 임용일로부터 1년) 재계약: 계약 만료 시",
-        "way": "이메일"
-      },
-      "dl_tried": 5,
-      "info_ver": 3,
-      "dl_ver": 9,
-      "lk_ver": 2
-    },
-    {
       "school": "강서대학교",
       "title": "2026학년도 정규직 직원(홍보·국제교류) 채용공고",
       "url": "https://gangseo.ac.kr/kcua/boardView?menuCode=BC0704&boardNum=21999&thisPage=1",
@@ -2561,6 +2550,28 @@
       ]
     },
     {
+      "school": "성균관대학교",
+      "title": "[채용공고] 성균관대학교 배터리학과 예산·학사 담당 직원 모집 (기간제 계약직)",
+      "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142971&srCategoryId1=20&article.offset=0&articleLimit=10",
+      "date": "2026-12-18",
+      "reason": "행정",
+      "deadline": "2026-12-27",
+      "category": "대학(행정직)",
+      "region": "서울",
+      "first_seen": "2026-12-18",
+      "chk": "2026-12-26",
+      "info": {
+        "type": "기간제",
+        "n": "1명",
+        "term": "은 임용일로부터 1년) 재계약: 계약 만료 시",
+        "way": "이메일"
+      },
+      "dl_tried": 5,
+      "info_ver": 3,
+      "dl_ver": 9,
+      "lk_ver": 2
+    },
+    {
       "school": "부산외국어대학교",
       "title": "2026년 제6차 산학협력단 직원 채용 재공고",
       "url": "https://www.bufs.ac.kr/bbs/board.php?bo_table=notice_rec&wr_id=424",
@@ -2578,27 +2589,6 @@
       },
       "info": {
         "way": "온라인"
-      },
-      "dl_tried": 5,
-      "info_ver": 3,
-      "dl_ver": 9,
-      "lk_ver": 2
-    },
-    {
-      "school": "아주대학교",
-      "title": "[2027.1.15.부] 학술정보팀 계약직(기록물 관리 전문요원) 채용 (~12.27까지)",
-      "url": "https://www.ajou.ac.kr/kr/guide/recruit.do?mode=view&articleNo=381221&article.offset=0&articleLimit=10",
-      "date": "2026-12-18",
-      "reason": "목록",
-      "deadline": "2026-12-27",
-      "region": "경기",
-      "category": "대학",
-      "first_seen": "2026-12-26",
-      "chk": "2026-12-26",
-      "info": {
-        "type": "계약직",
-        "n": "1명",
-        "way": "이메일·우편·온라인"
       },
       "dl_tried": 5,
       "info_ver": 3,
@@ -2713,43 +2703,6 @@
       "chk": "2026-12-23"
     },
     {
-      "school": "성균관대학교",
-      "title": "디지털교육혁신원 교육혁신팀 자체계약직원(PD 및 디자이너) 채용 공고 (3차)",
-      "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142612&srCategoryId1=20&article.offset=20&articleLimit=10",
-      "date": "2026-12-17",
-      "reason": "행정",
-      "deadline": "",
-      "category": "대학(행정직)",
-      "region": "서울",
-      "first_seen": "2026-12-17",
-      "chk": "2026-12-26",
-      "dl_hint": {
-        "len": 5796,
-        "snip": [
-          "화 증명발급 대표홈페이지 수정 요청 AI 서비스 제안 접수 성균광장 People 공지사항 SKKU 캘린더 성균신문고 묻고답하기 칭찬마당 학교 역사자료 기증 대학원 바로가기 GIVE 검색 검색어 검색 검색어 Campu",
-          "화 증명발급 대표홈페이지 수정 요청 AI 서비스 제안 접수 성균광장 People 공지사항 - 전체 - 학사 - 입학 - 취업 - 채용/모집 - 장학 - 행사/세미나 - 일반 SKKU 캘린더 성균신문고 묻고답하기 - ",
-          " 첨부파일 ( 1 ) 자체계약직원(PD, 디자이너) 지원서 양식_디지털교육혁신원 교육혁신팀.hwp 전체다운로드 게시글 내용 우리대학 교육혁신팀에서 근무할 자체계약직원을 다음과 같이 채용합니다. 1. 모집인원: 0명 ",
-          "인원: 0명 □ PD: 0명 □ 디자이너: 0명 ※ 지원서_지원분야의 직종 꼭 선택하시기 바랍니다. 2. 자격요건 □ PD - 전문학사학위 이상 소지자(영상학과) 또는 그에 준하는 교육기관 수료자 - 어도비 프리미어"
-        ],
-        "att": [
-          "프로필",
-          "첨부파일 ( 1  )",
-          "자체계약직원(PD, 디자이너) 지원서 양식_디지털교육혁신원 교육혁신팀.h"
-        ]
-      },
-      "info": {
-        "type": "계약직",
-        "n": "0명",
-        "term": "채용일로부터 1년 (평가 결과에 따라 1회에 한해 1년 연장 가능) 5",
-        "way": "이메일·우편",
-        "docs": "① 붙임 지원서(자기소개서 페이지 포함, 서명 필수) ② 학위증명서(사본) (해당자) ③ 포트폴리오"
-      },
-      "dl_tried": 5,
-      "info_ver": 3,
-      "dl_ver": 9,
-      "lk_ver": 2
-    },
-    {
       "school": "동양미래대학교",
       "title": "[직원채용] 계약직 일반직원 채용 공고 1",
       "url": "https://www.dongyang.ac.kr/bbs/dmu/700/252377/artclView.do",
@@ -2842,25 +2795,41 @@
       "lk_ver": 2
     },
     {
-      "school": "목원대학교",
-      "title": "2027학년도 목원대학교 신규직원 채용 공고(3월 1일자)",
-      "url": "https://www.mokwon.ac.kr/kr/html/sub06/0601.html?mode=V&no=6f9f05aa42c5ce2ace2ef6d7eb58d5e2&GotoPage=1",
-      "date": "2026-12-16",
-      "reason": "본문",
-      "deadline": "2026-12-30",
-      "region": "대전",
-      "category": "대학",
-      "first_seen": "2026-12-16",
+      "school": "성균관대학교",
+      "title": "디지털교육혁신원 교육혁신팀 자체계약직원(PD 및 디자이너) 채용 공고 (3차)",
+      "url": "https://www.skku.edu/skku/campus/skk_comm/notice01.do?mode=view&articleNo=142612&srCategoryId1=20&article.offset=20&articleLimit=10",
+      "date": "2026-12-17",
+      "reason": "행정",
+      "deadline": "",
+      "category": "대학(행정직)",
+      "region": "서울",
+      "first_seen": "2026-12-17",
       "chk": "2026-12-26",
+      "dl_hint": {
+        "len": 5796,
+        "snip": [
+          "화 증명발급 대표홈페이지 수정 요청 AI 서비스 제안 접수 성균광장 People 공지사항 SKKU 캘린더 성균신문고 묻고답하기 칭찬마당 학교 역사자료 기증 대학원 바로가기 GIVE 검색 검색어 검색 검색어 Campu",
+          "화 증명발급 대표홈페이지 수정 요청 AI 서비스 제안 접수 성균광장 People 공지사항 - 전체 - 학사 - 입학 - 취업 - 채용/모집 - 장학 - 행사/세미나 - 일반 SKKU 캘린더 성균신문고 묻고답하기 - ",
+          " 첨부파일 ( 1 ) 자체계약직원(PD, 디자이너) 지원서 양식_디지털교육혁신원 교육혁신팀.hwp 전체다운로드 게시글 내용 우리대학 교육혁신팀에서 근무할 자체계약직원을 다음과 같이 채용합니다. 1. 모집인원: 0명 ",
+          "인원: 0명 □ PD: 0명 □ 디자이너: 0명 ※ 지원서_지원분야의 직종 꼭 선택하시기 바랍니다. 2. 자격요건 □ PD - 전문학사학위 이상 소지자(영상학과) 또는 그에 준하는 교육기관 수료자 - 어도비 프리미어"
+        ],
+        "att": [
+          "프로필",
+          "첨부파일 ( 1  )",
+          "자체계약직원(PD, 디자이너) 지원서 양식_디지털교육혁신원 교육혁신팀.h"
+        ]
+      },
       "info": {
-        "way": "이메일·온라인",
-        "docs": "제출기간 1차 서류제출 (지원서 작성 시 제출서류) ▪ (필수)직원 채용지원서 및 자기소개서(온라인"
+        "type": "계약직",
+        "n": "0명",
+        "term": "채용일로부터 1년 (평가 결과에 따라 1회에 한해 1년 연장 가능) 5",
+        "way": "이메일·우편",
+        "docs": "① 붙임 지원서(자기소개서 페이지 포함, 서명 필수) ② 학위증명서(사본) (해당자) ③ 포트폴리오"
       },
       "dl_tried": 5,
       "info_ver": 3,
       "dl_ver": 9,
-      "lk_ver": 2,
-      "conf": "low"
+      "lk_ver": 2
     },
     {
       "school": "KAIST",
@@ -3013,6 +2982,27 @@
       "lk_ver": 2
     },
     {
+      "school": "목원대학교",
+      "title": "2027학년도 목원대학교 신규직원 채용 공고(3월 1일자)",
+      "url": "https://www.mokwon.ac.kr/kr/html/sub06/0601.html?mode=V&no=6f9f05aa42c5ce2ace2ef6d7eb58d5e2&GotoPage=1",
+      "date": "2026-12-16",
+      "reason": "본문",
+      "deadline": "2026-12-30",
+      "region": "대전",
+      "category": "대학",
+      "first_seen": "2026-12-16",
+      "chk": "2026-12-26",
+      "info": {
+        "way": "이메일·온라인",
+        "docs": "제출기간 1차 서류제출 (지원서 작성 시 제출서류) ▪ (필수)직원 채용지원서 및 자기소개서(온라인"
+      },
+      "dl_tried": 5,
+      "info_ver": 3,
+      "dl_ver": 9,
+      "lk_ver": 2,
+      "conf": "low"
+    },
+    {
       "school": "한국보건의료인국가시험원",
       "category": "정출연·연구소",
       "title": "2026년도 제6차 한국보건의료인국가시험원 대체인력(기간제직원) 채용 공고",
@@ -3140,32 +3130,6 @@
       ]
     },
     {
-      "school": "동국대학교",
-      "title": "동국대학교 중앙도서관 학술정보서비스팀 직원(한시계약직) 채용 공고(~12/28(월) 오후 12시)",
-      "url": "https://www.dongguk.edu/article/EMPLHIRE/detail/26767307",
-      "date": "2026-12-15",
-      "reason": "본문",
-      "deadline": "2026-12-28",
-      "region": "서울",
-      "category": "대학",
-      "first_seen": "2026-12-26",
-      "chk": "2026-12-26",
-      "info": {
-        "type": "계약직",
-        "cert": "사서자격증 필요",
-        "pay": "연봉 약 2,630만원",
-        "way": "우편·온라인"
-      },
-      "dl_tried": 5,
-      "info_ver": 3,
-      "dl_ver": 9,
-      "lk_ver": 2,
-      "conf": "low",
-      "also": [
-        "https://www.dongguk.edu/article/EMPLHIRE/detail/26767307"
-      ]
-    },
-    {
       "school": "한국자동차연구원",
       "category": "정출연·연구소",
       "title": "2027년 2월 별정직(계약직) 채용 공고",
@@ -3217,6 +3181,32 @@
       "info_ver": 3,
       "dl_ver": 9,
       "lk_ver": 2
+    },
+    {
+      "school": "동국대학교",
+      "title": "동국대학교 중앙도서관 학술정보서비스팀 직원(한시계약직) 채용 공고(~12/28(월) 오후 12시)",
+      "url": "https://www.dongguk.edu/article/EMPLHIRE/detail/26767307",
+      "date": "2026-12-15",
+      "reason": "본문",
+      "deadline": "2026-12-28",
+      "region": "서울",
+      "category": "대학",
+      "first_seen": "2026-12-26",
+      "chk": "2026-12-26",
+      "info": {
+        "type": "계약직",
+        "cert": "사서자격증 필요",
+        "pay": "연봉 약 2,630만원",
+        "way": "우편·온라인"
+      },
+      "dl_tried": 5,
+      "info_ver": 3,
+      "dl_ver": 9,
+      "lk_ver": 2,
+      "conf": "low",
+      "also": [
+        "https://www.dongguk.edu/article/EMPLHIRE/detail/26767307"
+      ]
     },
     {
       "school": "선박해양플랜트연구소",
@@ -3323,26 +3313,6 @@
       "also": [
         "https://job.alio.go.kr/recruitview.do?idx=308038"
       ]
-    },
-    {
-      "school": "동아대학교",
-      "title": "[지식서비스경영학과] 지식서비스경영학과 학사조교 채용 공고 UPDATED",
-      "url": "https://www.donga.ac.kr/article/bbs-65/8584088?from=%2Fcommunity%2Frecruitment",
-      "date": "2026-12-14",
-      "reason": "행정",
-      "deadline": "2027-01-04",
-      "category": "대학(행정직)",
-      "region": "부산",
-      "first_seen": "2026-12-26",
-      "chk": "2026-12-26",
-      "info": {
-        "term": "2027년 1월 16일 ~ 2028년 2월 28일 나",
-        "way": "이메일·우편"
-      },
-      "dl_tried": 5,
-      "info_ver": 3,
-      "dl_ver": 9,
-      "lk_ver": 2
     },
     {
       "school": "인하공업전문대학",
@@ -3598,6 +3568,39 @@
       "chk": "2026-12-26"
     },
     {
+      "school": "상명대학교",
+      "title": "[기타채용] 상명대학교 천안산학협력단 창업보육센터 한시계약직원 채용 재공고",
+      "url": "https://www.smu.ac.kr/kor/intro/recruitment.do?mode=view&articleNo=771045&article.offset=0&articleLimit=10",
+      "date": "2026-12-08",
+      "reason": "행정",
+      "deadline": "",
+      "category": "대학(행정직)",
+      "region": "서울",
+      "first_seen": "2026-12-26"
+    },
+    {
+      "school": "국민대학교",
+      "title": "[경영대학 교학팀] 계약직원 모집 2026.12.07 총무팀 이지연",
+      "url": "https://www.kookmin.ac.kr/user/kmuNews/notice/10/12703/view.do?currentPageNo=1",
+      "date": "2026-12-07",
+      "reason": "행정",
+      "deadline": "",
+      "category": "대학(행정직)",
+      "region": "서울",
+      "first_seen": "2026-12-26"
+    },
+    {
+      "school": "한국농수산대학교",
+      "title": "2026년 한국농수산대학교 일반직공무원(전산주사보) 경력경쟁채용시험 공고",
+      "url": "https://www.af.ac.kr/board/post/view.do?boardUid=ff808081944e945801944ebdd9530069&menuUid=ff80808193de90040193e16eba64008b&postUid=8a148fb2a0c7c16001a24edadaf004e9",
+      "date": "2026-12-07",
+      "reason": "행정",
+      "deadline": "",
+      "category": "대학(행정직)",
+      "region": "전북",
+      "first_seen": "2026-12-26"
+    },
+    {
       "school": "연세대학교",
       "title": "연세대학교 대학직장예비군연대 계약직원(사무원) 모집 공고 직원 채용",
       "url": "https://www.yonsei.ac.kr/bbs/sc/68/944808/artclView.do",
@@ -3607,14 +3610,9 @@
       "category": "대학(행정직)",
       "region": "서울",
       "first_seen": "2026-12-24",
-      "chk": "2026-12-24",
+      "chk": "2026-12-26",
       "info": {
-        "type": "계약직",
-        "pay": "연봉 약 2,760 만원",
-        "n": "1명",
-        "term": "1 년 (1 년 계약 종료 후 평가결과에 따라 11 개월 연장계약 가능 ",
-        "way": "이메일·방문",
-        "docs": "의 내용이 사실과 다른 경우 합격을 취소함 다"
+        "type": "계약직"
       },
       "dl_tried": 5,
       "info_ver": 3,
