@@ -1137,6 +1137,14 @@ def dedupe(rows):
         o = ORG_STRIP.sub("", j["school"])
         hit = None
         for i, k in enumerate(out):
+            if t and toks[i] and (j.get("reason") == "전국") != (k.get("reason") == "전국"):
+                # 모음 게시판 글과 학교 자체 공고: 같은 학교이고 부서(…팀·센터 등) 이름이 같으면 같은 공고로 본다
+                ko_ = ORG_STRIP.sub("", k["school"])
+                if o and ko_ and (o in ko_ or ko_ in o):
+                    dept = [w for w in (t & toks[i]) if re.search(r"(팀|센터|처|실|단|부|과|원|관)$", w) and not re.search(r"대학|공고|채용|모집", w)]
+                    if dept and any("도서관" in w for w in (t & toks[i])):
+                        hit = i
+                        break
             if not t or not toks[i] or abs(len(t) - len(toks[i])) > 3:
                 continue
             jac = len(t & toks[i]) / len(t | toks[i])
